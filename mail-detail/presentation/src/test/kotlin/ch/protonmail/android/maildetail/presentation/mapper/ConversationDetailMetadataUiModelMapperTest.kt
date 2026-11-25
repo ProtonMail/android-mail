@@ -43,4 +43,12 @@ class ConversationDetailMetadataUiModelMapperTest {
         // Then
         assertTrue(actual.isStarred)
     }
+
+    @Test
+    fun `map conversation with a given subject to ui model with that subject`() {
+        // When
+        val actual = mapper.toUiModel(ConversationTestData.conversationWith3Messages, subject = "Message subject")
+        // Then
+        assertEquals("Message subject", actual.subject)
+    }
 }

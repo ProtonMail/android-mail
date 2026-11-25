@@ -675,20 +675,30 @@ class ConversationDetailViewModel @AssistedInject constructor(
                     }
                 }
 
+                val openedMessages = if (isSingleMessageModeEnabled) {
+                    conversationWithMessages.messages.filterMessage(initialScrollToMessageId)
+                } else {
+                    null
+                }
+
                 // Build metadata event
+                val conversation = conversationWithMessages.conversation
+                val subject = openedMessages?.head?.subject ?: conversation.subject
                 val metadataEvent = ConversationDetailEvent.ConversationData(
-                    conversationUiModel = conversationMetadataMapper.toUiModel(conversationWithMessages.conversation),
-                    hiddenMessagesBanner = conversationWithMessages.conversation.hiddenMessagesBanner.takeIf {
+                    conversationUiModel = conversationMetadataMapper.toUiModel(
+                        conversation = conversation,
+                        subject = subject
+                    ),
+                    hiddenMessagesBanner = conversation.hiddenMessagesBanner.takeIf {
                         isSingleMessageModeEnabled.not()
                     },
                     showAllMessages = showAllMessages
                 )
 
-                // Filter messages for single message mode
+                // Single message mode requires the opened message to be in the conversation
                 val displayMessages = when {
                     isSingleMessageModeEnabled -> {
-                        val message = conversationWithMessages.messages.filterMessage(initialScrollToMessageId)
-                        if (message == null) {
+                        if (openedMessages == null) {
                             Timber.tag("SingleMessageMode")
                                 .w("single message requested, message is not in convo $initialScrollToMessageId")
                             return@combine ConversationDataLoadingResult.Error(
@@ -696,7 +706,7 @@ class ConversationDetailViewModel @AssistedInject constructor(
                                 messagesEvent = ConversationDetailEvent.ErrorLoadingSingleMessage
                             )
                         }
-                        message
+                        openedMessages
                     }
 
                     else -> conversationWithMessages.messages.messages
