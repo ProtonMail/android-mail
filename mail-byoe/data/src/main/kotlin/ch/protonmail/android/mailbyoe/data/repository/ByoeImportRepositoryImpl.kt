@@ -33,6 +33,7 @@ import timber.log.Timber
 import uniffi.mail_uniffi.ByoeImportsImportStatusesResult
 import uniffi.mail_uniffi.ByoeImportsWatchImportsResult
 import uniffi.mail_uniffi.LiveQueryCallback
+import java.lang.ref.Reference
 import javax.inject.Inject
 import uniffi.mail_uniffi.ByoeImportError as RustByoeImportError
 import uniffi.mail_uniffi.ByoeImportState as RustByoeImportState
@@ -82,6 +83,9 @@ class ByoeImportRepositoryImpl @Inject constructor(
             (watch as? ByoeImportsWatchImportsResult.Ok)?.v1?.disconnect()
             watch.destroy()
             imports.destroy()
+            // The imports only hold the session weakly. Once it is garbage collected every read fails, so it is
+            // kept reachable until the flow closes.
+            Reference.reachabilityFence(session)
         }
     }
 }
