@@ -26,10 +26,11 @@ import javax.inject.Inject
 class ConversationDetailMetadataUiModelMapper @Inject constructor() :
     Mapper<Conversation, ConversationDetailMetadataUiModel> {
 
-    fun toUiModel(conversation: Conversation) = ConversationDetailMetadataUiModel(
-        conversationId = conversation.conversationId,
-        subject = conversation.subject,
-        isStarred = conversation.isStarred,
-        messageCount = conversation.numMessages
-    )
+    fun toUiModel(conversation: Conversation, subject: String = conversation.subject) =
+        ConversationDetailMetadataUiModel(
+            conversationId = conversation.conversationId,
+            subject = subject,
+            isStarred = conversation.isStarred,
+            messageCount = conversation.numMessages
+        )
 }

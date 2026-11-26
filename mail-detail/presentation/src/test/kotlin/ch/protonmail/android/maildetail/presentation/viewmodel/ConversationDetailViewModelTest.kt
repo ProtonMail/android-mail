@@ -597,6 +597,67 @@ internal class ConversationDetailViewModelTest {
     }
 
     @Test
+    fun `uses the opened message subject when isSingleMessageModeEnabled is true`() = runTest {
+        // Given
+        val labelId = LabelIdSample.Inbox
+        coEvery { resolveSystemLabelId(any(), labelId) } returns SystemLabelId.Inbox.right()
+        coEvery {
+            getDetailBottomBarActions(UserIdSample.Primary, any(), any<MessageId>(), any())
+        } returns listOf(Action.Archive, Action.MarkUnread).right()
+        coEvery { observeConversationWithMessages(userId, conversationId, labelId, any(), any()) } returns flowOf(
+            ConversationWithMessages(
+                conversation = ConversationSample.WeatherForecast,
+                messages = ConversationMessages(
+                    nonEmptyListOf(MessageSample.AugWeatherForecast, MessageSample.Invoice),
+                    MessageSample.AugWeatherForecast.messageId
+                )
+            ).right()
+        )
+        every {
+            conversationMetadataMapper.toUiModel(ConversationSample.WeatherForecast, MessageSample.Invoice.subject)
+        } returns ConversationDetailMetadataUiModelSample.WeatherForecast
+
+        // When
+        createViewModel(
+            labelId,
+            isSingleMessageModeEnabled = true,
+            initialScrollToMessageId = MessageIdUiModel(MessageSample.Invoice.messageId.id)
+        )
+        advanceUntilIdle()
+
+        // Then
+        verify {
+            conversationMetadataMapper.toUiModel(ConversationSample.WeatherForecast, MessageSample.Invoice.subject)
+        }
+    }
+
+    @Test
+    fun `uses the conversation subject when the single message is not in the conversation`() = runTest {
+        // Given
+        val labelId = LabelIdSample.Inbox
+        coEvery { resolveSystemLabelId(any(), labelId) } returns SystemLabelId.Inbox.right()
+        coEvery {
+            getDetailBottomBarActions(UserIdSample.Primary, any(), any<MessageId>(), any())
+        } returns listOf(Action.Archive, Action.MarkUnread).right()
+
+        // When
+        createViewModel(
+            labelId,
+            isSingleMessageModeEnabled = true,
+            initialScrollToMessageId = MessageIdUiModel("missing-message-id")
+        )
+        advanceUntilIdle()
+
+        // Then
+        verify {
+            conversationMetadataMapper.toUiModel(
+                ConversationSample.WeatherForecast,
+                ConversationSample.WeatherForecast.subject
+            )
+        }
+    }
+
+    @Test
     fun `reloads a search result from All Mail when the opened label no longer contains it`() = runTest {
         // Given
         val almostAllMail = LabelId("15")
