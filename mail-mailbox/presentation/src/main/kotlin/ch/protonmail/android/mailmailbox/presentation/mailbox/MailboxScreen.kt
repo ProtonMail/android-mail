@@ -802,6 +802,7 @@ private fun MailboxSwipeRefresh(
     }
 
     val isRefreshing = listDataState?.refreshOngoing ?: false
+    val isByoeStorageBannerVisible = isByoeStorageBannerVisible()
 
     MailboxPullToRefreshBox(
         modifier = modifier,
@@ -829,7 +830,14 @@ private fun MailboxSwipeRefresh(
             is MailboxScreenState.Empty -> MailboxEmpty(
                 viewState,
                 unreadFilterState,
-                topBarHeight
+                topBarHeight,
+                banner = {
+                    // The banner is about the import, not the messages, so an empty Inbox shows it too.
+                    val isInInbox = viewState is MailboxListState.Data.ViewMode && viewState.isInInboxLabel()
+                    if (isInInbox && isByoeStorageBannerVisible) {
+                        MailboxByoeStorageBanner(onNavigateToUpselling = actions.onNavigateToUpselling)
+                    }
+                }
             )
 
             is MailboxScreenState.OfflineWithData -> {
@@ -1153,7 +1161,8 @@ private fun MailboxError(modifier: Modifier = Modifier, errorMessage: String) {
 private fun MailboxEmpty(
     listState: MailboxListState,
     unreadFilterState: UnreadFilterState,
-    topBarHeight: Dp
+    topBarHeight: Dp,
+    banner: @Composable () -> Unit = {}
 ) {
     val (illustration, title, description) = MailboxEmptyUiModelMapper
         .toEmptyMailboxUiModel(unreadFilterState, listState)
@@ -1161,7 +1170,8 @@ private fun MailboxEmpty(
     MailboxStaticContent(
         modifier = Modifier
             .testTag(MailboxScreenTestTags.MailboxEmptyRoot),
-        topBarHeight = topBarHeight
+        topBarHeight = topBarHeight,
+        header = banner
     ) {
         Image(
             modifier = Modifier.testTag(MailboxScreenTestTags.MailboxEmptyImage),
@@ -1190,6 +1200,7 @@ private fun MailboxEmpty(
 private fun MailboxStaticContent(
     topBarHeight: Dp,
     modifier: Modifier = Modifier,
+    header: @Composable () -> Unit = {},
     content: @Composable ColumnScope.() -> Unit
 ) {
     val configuration = LocalConfiguration.current
@@ -1212,6 +1223,7 @@ private fun MailboxStaticContent(
                 .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            header()
             // Wrap content in Spacers with 1f weight to keep it centered (while allowing PTR properly)
             Spacer(modifier = Modifier.weight(1f))
             content()
