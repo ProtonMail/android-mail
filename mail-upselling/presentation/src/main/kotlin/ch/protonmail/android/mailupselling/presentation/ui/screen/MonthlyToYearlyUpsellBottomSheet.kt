@@ -228,7 +228,7 @@ private fun MonthlyToYearlyUpsellBottomSheetContent(
         Spacer(modifier = Modifier.height(ProtonDimens.Spacing.Small))
         Text(
             modifier = Modifier.padding(horizontal = ProtonDimens.Spacing.Huge),
-            text = stringResource(R.string.upselling_monthly_to_yearly_subtitle, offer.yearly.header.title),
+            text = stringResource(R.string.upselling_monthly_to_yearly_subtitle, stringResource(offer.plan.nameRes)),
             style = ProtonTheme.typography.bodyLargeNorm,
             color = UpsellingLayoutValues.subtitleColor,
             textAlign = TextAlign.Center
@@ -250,8 +250,8 @@ private fun MonthlyToYearlyUpsellBottomSheetContent(
             )
             Column(verticalArrangement = Arrangement.spacedBy(ProtonDimens.Spacing.Standard)) {
                 PriceRow(
-                    name = stringResource(R.string.upselling_monthly_to_yearly_one_year),
-                    badge = stringResource(R.string.upselling_monthly_to_yearly_currently),
+                    name = stringResource(R.string.upselling_monthly_to_yearly_you_currently_pay),
+                    badge = null,
                     price = monthlyPerYear,
                     secondaryPrice = perMonth,
                     secondaryPeriod = stringResource(R.string.upselling_month),
@@ -408,6 +408,12 @@ private val UpsellVariantPlan.illustrationRes: Int
     get() = when (this) {
         UpsellVariantPlan.MAIL_PLUS -> R.drawable.illustration_monthly_to_yearly_plus
         UpsellVariantPlan.UNLIMITED -> R.drawable.illustration_monthly_to_yearly_unlimited
+    }
+
+private val UpsellVariantPlan.nameRes: Int
+    get() = when (this) {
+        UpsellVariantPlan.MAIL_PLUS -> R.string.upselling_mail_plus_plan
+        UpsellVariantPlan.UNLIMITED -> R.string.upselling_unlimited_plan
     }
 
 internal class MonthlyToYearlyOfferPreviewProvider : PreviewParameterProvider<MonthlyToYearlyOffer> {

@@ -85,7 +85,7 @@ private fun MonthlyToYearlyUpsellItem(
                 Image(
                     modifier = Modifier.size(ProtonDimens.IconSize.ExtraLarge),
                     painter = painterResource(id = R.drawable.illustration_monthly_to_yearly_settings_item),
-                    contentDescription = null
+                    contentDescription = text
                 )
             },
             onClick = onClick
