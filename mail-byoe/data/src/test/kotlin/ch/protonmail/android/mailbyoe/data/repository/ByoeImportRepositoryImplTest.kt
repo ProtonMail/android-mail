@@ -41,9 +41,11 @@ import uniffi.mail_uniffi.Id
 import uniffi.mail_uniffi.LiveQueryCallback
 import uniffi.mail_uniffi.MailUserSession
 import uniffi.mail_uniffi.WatchHandle
+import java.lang.ref.WeakReference
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 import uniffi.mail_uniffi.ByoeImportError as RustByoeImportError
 import uniffi.mail_uniffi.ByoeImportState as RustByoeImportState
 import uniffi.mail_uniffi.ByoeImportStatus as RustByoeImportStatus
@@ -96,6 +98,26 @@ internal class ByoeImportRepositoryImplTest {
 
             // Then
             assertEquals(emptyList(), awaitItem())
+        }
+    }
+
+    @Test
+    fun `given memory is reclaimed, when observing, then the user session is kept`() = runTest {
+        // Given
+        var session = WeakReference<MailUserSessionWrapper>(null)
+        coEvery { userSessionRepository.getUserSession(userId) } answers {
+            MailUserSessionWrapper(rustSession).also { session = WeakReference(it) }
+        }
+        coEvery { byoeImports.importStatuses() } returns ByoeImportsImportStatusesResult.Ok(emptyList())
+
+        repository.observeImportStatuses(userId).test {
+            awaitItem()
+
+            // When
+            System.gc()
+
+            // Then
+            assertNotNull(session.get())
         }
     }
 

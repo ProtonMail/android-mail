@@ -38,5 +38,5 @@ internal fun gmailConnectionUrl(
     autoConnect: Boolean
 ): String = "https://account.$apiHost/lite?action=byoe-mobile&app-version=$appVersion" +
     (if (autoConnect) "&autoconnect=1&importEmails=${if (importEmails) 1 else 0}" else "") +
-    "&redirect=${URLEncoder.encode(GmailConnectionCallback.REDIRECT_URI, Charsets.UTF_8)}" +
+    "&redirect=${URLEncoder.encode(GmailConnectionCallback.REDIRECT_URI, Charsets.UTF_8.name())}" +
     "#selector=${fork.selector.value}&sk=${fork.payloadKey}&pv=${fork.payloadVersion}&pt=${fork.payloadType}"
