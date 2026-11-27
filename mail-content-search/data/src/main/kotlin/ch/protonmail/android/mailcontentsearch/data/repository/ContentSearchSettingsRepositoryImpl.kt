@@ -22,6 +22,8 @@ import arrow.core.Either
 import arrow.core.flatten
 import ch.protonmail.android.mailcommon.domain.coroutines.IODispatcher
 import ch.protonmail.android.mailcommon.domain.model.DataError
+import ch.protonmail.android.mailcontentsearch.data.mapper.toSearchChangeSource
+import ch.protonmail.android.mailcontentsearch.domain.model.ContentSearchChangeSource
 import ch.protonmail.android.mailcontentsearch.domain.repository.ContentSearchSettingsRepository
 import ch.protonmail.android.mailsession.data.usecase.ExecuteWithUserSession
 import ch.protonmail.android.mailsession.data.wrapper.SyncServiceWrapper
@@ -61,10 +63,13 @@ class ContentSearchSettingsRepositoryImpl @Inject constructor(
         .distinctUntilChanged()
         .flowOn(ioDispatcher)
 
-    override suspend fun setEnabled(userId: UserId, enabled: Boolean): Either<DataError, Unit> =
-        executeWithUserSession(userId) { wrapper ->
-            syncService.setEnabled(wrapper, enabled)
-        }.flatten().also { result ->
-            result.onRight { enabledChanges.tryEmit(userId) }
-        }
+    override suspend fun setEnabled(
+        userId: UserId,
+        enabled: Boolean,
+        source: ContentSearchChangeSource
+    ): Either<DataError, Unit> = executeWithUserSession(userId) { wrapper ->
+        syncService.setEnabled(wrapper, enabled, source.toSearchChangeSource())
+    }.flatten().also { result ->
+        result.onRight { enabledChanges.tryEmit(userId) }
+    }
 }

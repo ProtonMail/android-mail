@@ -22,8 +22,9 @@ import app.cash.turbine.test
 import arrow.core.left
 import arrow.core.right
 import ch.protonmail.android.mailcommon.domain.model.DataError
-import ch.protonmail.android.mailsession.data.wrapper.SyncServiceWrapper
+import ch.protonmail.android.mailcontentsearch.domain.model.ContentSearchChangeSource
 import ch.protonmail.android.mailsession.data.usecase.ExecuteWithUserSession
+import ch.protonmail.android.mailsession.data.wrapper.SyncServiceWrapper
 import ch.protonmail.android.mailsession.domain.repository.UserSessionRepository
 import ch.protonmail.android.mailsession.domain.wrapper.MailUserSessionWrapper
 import io.mockk.coEvery
@@ -36,6 +37,7 @@ import me.proton.core.domain.entity.UserId
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import uniffi.mail_uniffi.MailUserSession
+import uniffi.mail_uniffi.SearchChangeSource
 
 internal class ContentSearchSettingsRepositoryImplTest {
 
@@ -97,14 +99,14 @@ internal class ContentSearchSettingsRepositoryImplTest {
     @Test
     fun `setEnabled forwards the value to the sync service`() = runTest {
         // Given
-        coEvery { syncServiceWrapper.setEnabled(wrapper, true) } returns Unit.right()
+        coEvery { syncServiceWrapper.setEnabled(wrapper, true, SearchChangeSource.PROMPT) } returns Unit.right()
 
         // When
-        val result = repository.setEnabled(userId, true)
+        val result = repository.setEnabled(userId, true, ContentSearchChangeSource.Prompt)
 
         // Then
         assertEquals(Unit.right(), result)
-        coVerify { syncServiceWrapper.setEnabled(wrapper, true) }
+        coVerify { syncServiceWrapper.setEnabled(wrapper, true, SearchChangeSource.PROMPT) }
     }
 
     @Test

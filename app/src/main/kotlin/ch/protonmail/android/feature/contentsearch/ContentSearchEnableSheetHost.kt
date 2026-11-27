@@ -30,6 +30,7 @@ import androidx.compose.runtime.setValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ch.protonmail.android.design.compose.component.ProtonModalBottomSheetLayout
+import ch.protonmail.android.mailcontentsearch.domain.model.ContentSearchChangeSource
 import ch.protonmail.android.mailcontentsearch.presentation.bottomsheet.ContentSearchBottomSheet
 import ch.protonmail.android.mailcontentsearch.presentation.bottomsheet.ContentSearchBottomSheetState
 import kotlinx.coroutines.launch
@@ -77,7 +78,11 @@ internal fun ContentSearchEnableSheetHost(
                 isMobileDataEnabled = isMobileDataEnabled,
                 actions = ContentSearchBottomSheet.Actions(
                     onDismiss = {
-                        viewModel.submit(HomeContentSearchBottomSheetViewAction.EnableForPrimaryUser)
+                        viewModel.submit(
+                            HomeContentSearchBottomSheetViewAction.EnableForPrimaryUser(
+                                source = ContentSearchChangeSource.Prompt
+                            )
+                        )
                         preventDismissal = false
                         scope.launch { modalSheetState.hide() }.invokeOnCompletion {
                             showSheet = false

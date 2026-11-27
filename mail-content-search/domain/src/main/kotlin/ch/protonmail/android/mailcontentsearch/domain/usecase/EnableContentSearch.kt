@@ -20,6 +20,7 @@ package ch.protonmail.android.mailcontentsearch.domain.usecase
 
 import arrow.core.Either
 import ch.protonmail.android.mailcommon.domain.model.DataError
+import ch.protonmail.android.mailcontentsearch.domain.model.ContentSearchChangeSource
 import ch.protonmail.android.mailcontentsearch.domain.repository.ContentSearchSettingsRepository
 import me.proton.core.domain.entity.UserId
 import javax.inject.Inject
@@ -30,5 +31,6 @@ class EnableContentSearch @Inject constructor(
 
     // Symmetric to [DisableContentSearch]: Rust holds the per-account flag, so flipping it there is
     // the whole operation.
-    suspend operator fun invoke(userId: UserId): Either<DataError, Unit> = settingsRepository.setEnabled(userId, true)
+    suspend operator fun invoke(userId: UserId, source: ContentSearchChangeSource): Either<DataError, Unit> =
+        settingsRepository.setEnabled(userId, true, source)
 }

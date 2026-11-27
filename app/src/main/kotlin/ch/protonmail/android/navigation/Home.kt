@@ -93,6 +93,7 @@ import ch.protonmail.android.mailcommon.presentation.model.ActionResult
 import ch.protonmail.android.mailcomposer.domain.model.MessageSendingStatus
 import ch.protonmail.android.mailcomposer.domain.model.SendErrorReason
 import ch.protonmail.android.mailcomposer.presentation.mapper.SendErrorReasonMapper
+import ch.protonmail.android.mailcontentsearch.domain.model.ContentSearchChangeSource
 import ch.protonmail.android.mailcontentsearch.presentation.bottomsheet.ContentSearchBottomSheet
 import ch.protonmail.android.maildetail.presentation.model.RawMessageDataType
 import ch.protonmail.android.maildetail.presentation.ui.ConversationDetail
@@ -514,7 +515,9 @@ fun Home(
 
     // Dismissing the content search sheet opts the user in, so every dismissal path starts indexing.
     val onContentSearchSheetDismissed: () -> Unit = {
-        contentSearchBottomSheetViewModel.submit(HomeContentSearchBottomSheetViewAction.EnableForPrimaryUser)
+        contentSearchBottomSheetViewModel.submit(
+            HomeContentSearchBottomSheetViewAction.EnableForPrimaryUser(ContentSearchChangeSource.Onboarding)
+        )
         onBottomSheetDismissed()
         preventBottomSheetDismissal = false
     }

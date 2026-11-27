@@ -20,6 +20,7 @@ package ch.protonmail.android.feature.contentsearch
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import ch.protonmail.android.mailcontentsearch.domain.model.ContentSearchChangeSource
 import ch.protonmail.android.mailcontentsearch.domain.model.ContentSearchPrompt
 import ch.protonmail.android.mailcontentsearch.domain.usecase.DismissContentSearchPrompt
 import ch.protonmail.android.mailcontentsearch.domain.usecase.EnableContentSearch
@@ -74,24 +75,26 @@ class HomeContentSearchBottomSheetViewModel @Inject constructor(
             HomeContentSearchBottomSheetViewAction.Dismiss ->
                 mutableState.value = ContentSearchBottomSheetState.Hide
 
-            HomeContentSearchBottomSheetViewAction.EnableForPrimaryUser -> enableContentSearchForPrimaryUser()
+            is HomeContentSearchBottomSheetViewAction.EnableForPrimaryUser ->
+                enableContentSearchForPrimaryUser(action.source)
+
             is HomeContentSearchBottomSheetViewAction.ToggleMobileData -> toggleMobileData(action.enabled)
         }
     }
 
-    private fun enableContentSearchForPrimaryUser() {
+    private fun enableContentSearchForPrimaryUser(source: ContentSearchChangeSource) {
         viewModelScope.launch {
             mobileDataWriteJob?.join()
 
             val userId = observePrimaryUserId().filterNotNull().first()
-            enableContentSearch(userId)
+            enableContentSearch(userId, source)
                 .onRight {
                     startContentIndexingForUser(userId)
                     // The search screen's set-up banner only hides itself for now when tapped.
                     // Confirming here is what answers it for good.
                     dismissContentSearchPrompt(userId, ContentSearchPrompt.SetUpOffer)
                 }
-                .onLeft { Timber.e("content-search: could not enable from the spotlight sheet for $userId") }
+                .onLeft { Timber.e("content-search: could not enable from the $source sheet for $userId") }
         }
     }
 

@@ -21,6 +21,7 @@ package ch.protonmail.android.mailcontentsearch.domain.usecase
 import arrow.core.left
 import arrow.core.right
 import ch.protonmail.android.mailcommon.domain.model.DataError
+import ch.protonmail.android.mailcontentsearch.domain.model.ContentSearchChangeSource
 import ch.protonmail.android.mailcontentsearch.domain.repository.ContentSearchSettingsRepository
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -34,27 +35,29 @@ internal class DisableContentSearchTest {
 
     private val userId = UserId("user-1")
     private val settingsRepository = mockk<ContentSearchSettingsRepository> {
-        coEvery { setEnabled(userId, false) } returns Unit.right()
+        coEvery { setEnabled(userId, false, ContentSearchChangeSource.Settings) } returns Unit.right()
     }
     private val disableContentSearch = DisableContentSearch(settingsRepository)
 
     @Test
     fun `turns off content search for the account`() = runTest {
         // When
-        val result = disableContentSearch(userId)
+        val result = disableContentSearch(userId, ContentSearchChangeSource.Settings)
 
         // Then
-        coVerify(exactly = 1) { settingsRepository.setEnabled(userId, false) }
+        coVerify(exactly = 1) { settingsRepository.setEnabled(userId, false, ContentSearchChangeSource.Settings) }
         assertEquals(Unit.right(), result)
     }
 
     @Test
     fun `surfaces the failure when the flag could not be written`() = runTest {
         // Given
-        coEvery { settingsRepository.setEnabled(userId, false) } returns DataError.Local.Unknown.left()
+        coEvery {
+            settingsRepository.setEnabled(userId, false, ContentSearchChangeSource.Settings)
+        } returns DataError.Local.Unknown.left()
 
         // When
-        val result = disableContentSearch(userId)
+        val result = disableContentSearch(userId, ContentSearchChangeSource.Settings)
 
         // Then
         assertEquals(DataError.Local.Unknown.left(), result)

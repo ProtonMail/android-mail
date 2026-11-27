@@ -23,6 +23,7 @@ import arrow.core.left
 import arrow.core.right
 import ch.protonmail.android.mailcommon.domain.model.DataError
 import ch.protonmail.android.mailcontentsearch.domain.model.ContentIndexingStartOutcome
+import ch.protonmail.android.mailcontentsearch.domain.model.ContentSearchChangeSource
 import ch.protonmail.android.mailcontentsearch.domain.model.ContentSearchPrompt
 import ch.protonmail.android.mailcontentsearch.domain.usecase.DismissContentSearchPrompt
 import ch.protonmail.android.mailcontentsearch.domain.usecase.EnableContentSearch
@@ -57,8 +58,9 @@ internal class HomeContentSearchBottomSheetViewModelTest {
     private val mockSetAllowContentSearchOnMobileData = mockk<SetAllowContentSearchOnMobileData>(
         relaxUnitFun = true
     )
+    private val source = ContentSearchChangeSource.Onboarding
     private val mockEnableContentSearch = mockk<EnableContentSearch> {
-        coEvery { this@mockk.invoke(userId) } returns Unit.right()
+        coEvery { this@mockk.invoke(userId, any()) } returns Unit.right()
     }
     private val mockStartContentIndexingForUser = mockk<StartContentIndexingForUser> {
         coEvery { this@mockk.invoke(userId) } returns ContentIndexingStartOutcome.Started.right()
@@ -141,11 +143,23 @@ internal class HomeContentSearchBottomSheetViewModelTest {
         val viewModel = buildViewModel()
 
         // When
-        viewModel.submit(HomeContentSearchBottomSheetViewAction.EnableForPrimaryUser)
+        viewModel.submit(HomeContentSearchBottomSheetViewAction.EnableForPrimaryUser(source))
 
         // Then
-        coVerify(exactly = 1) { mockEnableContentSearch(userId) }
+        coVerify(exactly = 1) { mockEnableContentSearch(userId, source) }
         coVerify(exactly = 1) { mockStartContentIndexingForUser(userId) }
+    }
+
+    @Test
+    fun `enabling from the search screen's sheet passes the prompt source on`() = runTest {
+        // Given
+        val viewModel = buildViewModel()
+
+        // When
+        viewModel.submit(HomeContentSearchBottomSheetViewAction.EnableForPrimaryUser(ContentSearchChangeSource.Prompt))
+
+        // Then
+        coVerify(exactly = 1) { mockEnableContentSearch(userId, ContentSearchChangeSource.Prompt) }
     }
 
     @Test
@@ -154,7 +168,7 @@ internal class HomeContentSearchBottomSheetViewModelTest {
         val viewModel = buildViewModel()
 
         // When
-        viewModel.submit(HomeContentSearchBottomSheetViewAction.EnableForPrimaryUser)
+        viewModel.submit(HomeContentSearchBottomSheetViewAction.EnableForPrimaryUser(source))
 
         // Then
         coVerify(exactly = 1) { mockDismissContentSearchPrompt(userId, ContentSearchPrompt.SetUpOffer) }
@@ -163,11 +177,11 @@ internal class HomeContentSearchBottomSheetViewModelTest {
     @Test
     fun `failing to enable leaves the set-up offer unanswered`() = runTest {
         // Given
-        coEvery { mockEnableContentSearch(userId) } returns DataError.Local.Unknown.left()
+        coEvery { mockEnableContentSearch(userId, source) } returns DataError.Local.Unknown.left()
         val viewModel = buildViewModel()
 
         // When
-        viewModel.submit(HomeContentSearchBottomSheetViewAction.EnableForPrimaryUser)
+        viewModel.submit(HomeContentSearchBottomSheetViewAction.EnableForPrimaryUser(source))
 
         // Then
         coVerify(exactly = 0) { mockDismissContentSearchPrompt(any(), any()) }

@@ -31,6 +31,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeout
 import timber.log.Timber
+import uniffi.mail_uniffi.SearchChangeSource
 import uniffi.mail_uniffi.SyncEventStream
 import uniffi.mail_uniffi.SyncOrchestartorStartOutcome
 import uniffi.mail_uniffi.SyncOrchestartorStartStats
@@ -123,13 +124,16 @@ class SyncServiceWrapper(
         }
     }
 
-    suspend fun setEnabled(userSession: MailUserSessionWrapper, enabled: Boolean): Either<DataError, Unit> =
-        actorCall { service ->
-            when (val result = service.setEnabled(userSession.getRustUserSession(), enabled)) {
-                is VoidProtonResult.Error -> result.v1.toDataError().left()
-                VoidProtonResult.Ok -> Unit.right()
-            }
+    suspend fun setEnabled(
+        userSession: MailUserSessionWrapper,
+        enabled: Boolean,
+        source: SearchChangeSource
+    ): Either<DataError, Unit> = actorCall { service ->
+        when (val result = service.setEnabledFrom(userSession.getRustUserSession(), enabled, source)) {
+            is VoidProtonResult.Error -> result.v1.toDataError().left()
+            VoidProtonResult.Ok -> Unit.right()
         }
+    }
 
     /** The orchestrator's status across every account. Read-only, unlike [start]. */
     suspend fun status(): Either<DataError, SyncStatus> = actorCall { service ->

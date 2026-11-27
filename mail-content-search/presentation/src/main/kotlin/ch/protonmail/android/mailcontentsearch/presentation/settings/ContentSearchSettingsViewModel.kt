@@ -22,6 +22,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import ch.protonmail.android.mailcontentsearch.domain.model.ContentIndexingStartOutcome
 import ch.protonmail.android.mailcontentsearch.domain.model.ContentIndexingState
+import ch.protonmail.android.mailcontentsearch.domain.model.ContentSearchChangeSource
 import ch.protonmail.android.mailcontentsearch.domain.usecase.ClearContentSearchLocalData
 import ch.protonmail.android.mailcontentsearch.domain.usecase.DisableContentSearch
 import ch.protonmail.android.mailcontentsearch.domain.usecase.EnableContentSearch
@@ -200,11 +201,12 @@ class ContentSearchSettingsViewModel @Inject constructor(
         val result = if (newValue) {
             // Enable the account, then hand it to the orchestrator directly: otherwise it is only
             // picked up whenever the orchestrator next goes looking for a candidate.
-            enableContentSearch(userId).onRight { startContentIndexingForUser(userId) }
+            enableContentSearch(userId, ContentSearchChangeSource.Settings)
+                .onRight { startContentIndexingForUser(userId) }
         } else {
             // No stop: it is session-wide, and `find_next_suitable_user` skips a disabled account on
             // its own, so the other accounts keep indexing.
-            disableContentSearch(userId)
+            disableContentSearch(userId, ContentSearchChangeSource.Settings)
         }
         result.fold(
             ifLeft = { emitNewStateFor(Error.UpdateError) },
@@ -257,7 +259,7 @@ class ContentSearchSettingsViewModel @Inject constructor(
 
     private suspend fun handleClearLocalData() {
         val userId = currentUserId()
-        disableContentSearch(userId).onLeft {
+        disableContentSearch(userId, ContentSearchChangeSource.Settings).onLeft {
             emitNewStateFor(Error.UpdateError)
             return
         }

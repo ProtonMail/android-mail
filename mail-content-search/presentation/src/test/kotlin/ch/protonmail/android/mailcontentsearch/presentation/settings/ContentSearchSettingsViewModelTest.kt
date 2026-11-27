@@ -24,6 +24,7 @@ import ch.protonmail.android.mailcommon.domain.model.DataError
 import ch.protonmail.android.mailcommon.presentation.model.TextUiModel
 import ch.protonmail.android.mailcontentsearch.domain.model.ContentIndexingStartOutcome
 import ch.protonmail.android.mailcontentsearch.domain.model.ContentIndexingState
+import ch.protonmail.android.mailcontentsearch.domain.model.ContentSearchChangeSource
 import ch.protonmail.android.mailcontentsearch.domain.usecase.ClearContentSearchLocalData
 import ch.protonmail.android.mailcontentsearch.domain.usecase.DisableContentSearch
 import ch.protonmail.android.mailcontentsearch.domain.usecase.EnableContentSearch
@@ -80,6 +81,7 @@ internal class ContentSearchSettingsViewModelTest {
     }
     private val enableContentSearch = mockk<EnableContentSearch>()
     private val disableContentSearch = mockk<DisableContentSearch>()
+    private val source = ContentSearchChangeSource.Settings
     private val startContentIndexingForUser = mockk<StartContentIndexingForUser> {
         coEvery { this@mockk.invoke(userId) } returns ContentIndexingStartOutcome.Started.right()
     }
@@ -194,7 +196,7 @@ internal class ContentSearchSettingsViewModelTest {
 
         // Then
         coVerify { startContentIndexingForUser(userId) }
-        coVerify(exactly = 0) { enableContentSearch(userId) }
+        coVerify(exactly = 0) { enableContentSearch(userId, any()) }
     }
 
     @Test
@@ -501,7 +503,7 @@ internal class ContentSearchSettingsViewModelTest {
     fun `shows progress again after resetting local data on a previously completed account`() =
         runTest(mainDispatcherRule.testDispatcher.scheduler) {
             // Given
-            coEvery { disableContentSearch(userId) } returns Unit.right()
+            coEvery { disableContentSearch(userId, source) } returns Unit.right()
             coEvery { clearContentSearchLocalData(userId) } returns Unit.right()
             ownIndexingStatus.value = ContentIndexingState.Completed
             val viewModel = viewModel()
@@ -526,7 +528,7 @@ internal class ContentSearchSettingsViewModelTest {
     fun `reads the index size again after clearing local data`() =
         runTest(mainDispatcherRule.testDispatcher.scheduler) {
             // Given
-            coEvery { disableContentSearch(userId) } returns Unit.right()
+            coEvery { disableContentSearch(userId, source) } returns Unit.right()
             coEvery { clearContentSearchLocalData(userId) } returns Unit.right()
             coEvery { getContentSearchIndexSize(userId) } returnsMany listOf(1_024L, 0L)
             val viewModel = viewModel()
@@ -544,20 +546,20 @@ internal class ContentSearchSettingsViewModelTest {
     @Test
     fun `submit ToggleContentSearch on enables content search and hands the account to the orchestrator`() = runTest {
         // Given
-        coEvery { enableContentSearch(userId) } returns Unit.right()
+        coEvery { enableContentSearch(userId, source) } returns Unit.right()
 
         // When
         viewModel().submit(ContentSearchSettingsViewAction.ToggleContentSearch(enabled = true))
 
         // Then
-        coVerify { enableContentSearch(userId) }
+        coVerify { enableContentSearch(userId, source) }
         coVerify { startContentIndexingForUser(userId) }
     }
 
     @Test
     fun `submit ToggleContentSearch on does not start indexing when enabling fails`() = runTest {
         // Given
-        coEvery { enableContentSearch(userId) } returns DataError.Local.Unknown.left()
+        coEvery { enableContentSearch(userId, source) } returns DataError.Local.Unknown.left()
 
         // When
         viewModel().submit(ContentSearchSettingsViewAction.ToggleContentSearch(enabled = true))
@@ -569,13 +571,13 @@ internal class ContentSearchSettingsViewModelTest {
     @Test
     fun `submit ToggleContentSearch off disables content search`() = runTest {
         // Given
-        coEvery { disableContentSearch(userId) } returns Unit.right()
+        coEvery { disableContentSearch(userId, source) } returns Unit.right()
 
         // When
         viewModel().submit(ContentSearchSettingsViewAction.ToggleContentSearch(enabled = false))
 
         // Then
-        coVerify { disableContentSearch(userId) }
+        coVerify { disableContentSearch(userId, source) }
     }
 
     @Test
@@ -583,7 +585,7 @@ internal class ContentSearchSettingsViewModelTest {
         // Given
         coEvery { isContentSearchEnabled(userId) } returns false.right()
         every { observeContentSearchEnabled(userId) } returns flowOf(false)
-        coEvery { enableContentSearch(userId) } returns DataError.Local.Unknown.left()
+        coEvery { enableContentSearch(userId, source) } returns DataError.Local.Unknown.left()
 
         val viewModel = viewModel()
 
@@ -598,7 +600,7 @@ internal class ContentSearchSettingsViewModelTest {
     fun `submit ToggleContentSearch off keeps previous state when disabling fails`() = runTest {
         // Given
         coEvery { isContentSearchEnabled(userId) } returns true.right()
-        coEvery { disableContentSearch(userId) } returns DataError.Local.Unknown.left()
+        coEvery { disableContentSearch(userId, source) } returns DataError.Local.Unknown.left()
 
         val viewModel = viewModel()
 
@@ -629,27 +631,27 @@ internal class ContentSearchSettingsViewModelTest {
     @Test
     fun `submit ClearLocalData disables content search and clears the local data`() = runTest {
         // Given
-        coEvery { disableContentSearch(userId) } returns Unit.right()
+        coEvery { disableContentSearch(userId, source) } returns Unit.right()
         coEvery { clearContentSearchLocalData(userId) } returns Unit.right()
 
         // When
         viewModel().submit(ContentSearchSettingsViewAction.ClearLocalData)
 
         // Then
-        coVerify { disableContentSearch(userId) }
+        coVerify { disableContentSearch(userId, source) }
         coVerify { clearContentSearchLocalData(userId) }
     }
 
     @Test
     fun `submit ClearLocalData does not clear local data when disabling content search fails`() = runTest {
         // Given
-        coEvery { disableContentSearch(userId) } returns DataError.Local.Unknown.left()
+        coEvery { disableContentSearch(userId, source) } returns DataError.Local.Unknown.left()
 
         // When
         viewModel().submit(ContentSearchSettingsViewAction.ClearLocalData)
 
         // Then
-        coVerify { disableContentSearch(userId) }
+        coVerify { disableContentSearch(userId, source) }
         coVerify(exactly = 0) { clearContentSearchLocalData(userId) }
     }
 

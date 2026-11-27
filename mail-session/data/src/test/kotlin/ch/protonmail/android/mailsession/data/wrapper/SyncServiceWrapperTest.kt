@@ -34,6 +34,7 @@ import uniffi.mail_uniffi.MailBackgroundExecScope
 import uniffi.mail_uniffi.MailUserSession
 import uniffi.mail_uniffi.ProtonError
 import uniffi.mail_uniffi.SyncOrchestartorStartOutcome
+import uniffi.mail_uniffi.SearchChangeSource
 import uniffi.mail_uniffi.SyncOrchestartorStartStats
 import uniffi.mail_uniffi.SyncService
 import uniffi.mail_uniffi.SyncServiceIsEnabledResult
@@ -171,10 +172,12 @@ internal class SyncServiceWrapperTest {
     @Test
     fun `setEnabled maps a void result to unit`() = runTest {
         // Given
-        coEvery { syncService.setEnabled(rustUserSession, true) } returns VoidProtonResult.Ok
+        coEvery {
+            syncService.setEnabledFrom(rustUserSession, true, SearchChangeSource.SETTINGS_UI)
+        } returns VoidProtonResult.Ok
 
         // When
-        val result = wrapper.setEnabled(userSession, enabled = true)
+        val result = wrapper.setEnabled(userSession, enabled = true, source = SearchChangeSource.SETTINGS_UI)
 
         // Then
         assertEquals(Unit.right(), result)

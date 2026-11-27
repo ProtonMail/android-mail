@@ -18,12 +18,14 @@
 
 package ch.protonmail.android.feature.contentsearch
 
+import ch.protonmail.android.mailcontentsearch.domain.model.ContentSearchChangeSource
+
 sealed interface HomeContentSearchBottomSheetViewAction {
 
     /** Open the sheet for an account that has content search off. The spotlight asks for this. */
     data object RequestToEnable : HomeContentSearchBottomSheetViewAction
 
     data object Dismiss : HomeContentSearchBottomSheetViewAction
-    data object EnableForPrimaryUser : HomeContentSearchBottomSheetViewAction
+    data class EnableForPrimaryUser(val source: ContentSearchChangeSource) : HomeContentSearchBottomSheetViewAction
     data class ToggleMobileData(val enabled: Boolean) : HomeContentSearchBottomSheetViewAction
 }
