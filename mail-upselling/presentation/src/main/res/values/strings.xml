@@ -50,7 +50,7 @@
     <string name="upselling_monthly_to_yearly_subtitle">Lock-in a discount on %s</string>
     <string name="upselling_monthly_to_yearly_you_currently_pay">You currently pay</string>
     <string name="upselling_monthly_to_yearly_yearly_plan">12-month plan</string>
-    <string name="upselling_monthly_to_yearly_cta">Change and save %s</string>
+    <string name="upselling_monthly_to_yearly_cta">Save %s</string>
 
     <!-- Upselling: Plus to Unlimited themed titles -->
     <string name="upselling_pu_generic_title">Take your online privacy further with Proton Unlimited</string>
