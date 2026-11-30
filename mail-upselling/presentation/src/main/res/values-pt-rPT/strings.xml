@@ -21,10 +21,10 @@
   <string name="upselling_button_item_content_description">Botão Atualizar</string>
   <string name="upselling_close_button_content_description">Botão fechar</string>
   <!-- Upselling: Mailbox -->
-  <string name="upselling_mailbox_plus_description_override">Para desbloquear mais funcionalidades de armazenamento e premium.</string>
+  <string name="upselling_mailbox_plus_description_override">Para desbloquear mais funcionalidades de armazenamento e Premium.</string>
   <string name="upselling_mailbox_plus_title">Atualize para Mail Plus</string>
   <!-- Upselling: Social Proof -->
-  <string name="upselling_mailbox_plus_title_social_proof">Começar com o Mail Plus</string>
+  <string name="upselling_mailbox_plus_title_social_proof">Iniciar Mail Plus</string>
   <!-- Upselling: Mailbox Promo -->
   <string name="upselling_mailbox_plus_promo_description_override">Obtenha o melhor do Mail com esta oferta por tempo limitado</string>
   <string name="upselling_mailbox_plus_promo_title">Experimente o Mail Plus por %s</string>
@@ -32,8 +32,8 @@
   <string name="upselling_mailbox_plus_promo_skip">Ignorar oferta</string>
   <string name="upselling_mailbox_plus_promo_renewal">%s no 1.º mês, depois %s por mês</string>
   <!-- Upselling: Unlimited -->
-  <string name="upselling_unlimited_title">Atualizar para o Proton Unlimited</string>
-  <string name="upselling_do_not_show_again">Do not show again</string>
+  <string name="upselling_unlimited_title">Atualizar para Proton Unlimited</string>
+  <string name="upselling_do_not_show_again">Não voltar a mostrar</string>
   <string name="upselling_pu_choose_plan">Escolha o seu plano</string>
   <string name="upselling_pu_whats_included">O que está incluído</string>
   <string name="upselling_pu_cta">Obter o Proton Unlimited</string>
@@ -43,8 +43,7 @@
   <string name="upselling_monthly_to_yearly_sidebar_title">Poupe %s</string>
   <string name="upselling_monthly_to_yearly_title">Poupe mais com a faturação anual</string>
   <string name="upselling_monthly_to_yearly_subtitle">Garanta um desconto em %s</string>
-  <string name="upselling_monthly_to_yearly_one_year">1 ano</string>
-  <string name="upselling_monthly_to_yearly_currently">Atual</string>
+  <string name="upselling_monthly_to_yearly_you_currently_pay">Atualmente paga</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">Plano de 12 meses</string>
   <string name="upselling_monthly_to_yearly_cta">Mude e poupe %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
@@ -65,14 +64,14 @@
   <string name="upselling_pu_row_aliases_subtitle">Proteja a sua identidade</string>
   <string name="upselling_pu_row_drive_title">Aumente o seu armazenamento</string>
   <string name="upselling_pu_row_drive_subtitle">Obtenha 500 GB para armazenar ficheiros e fotos</string>
-  <string name="upselling_pu_row_vpn_browse_title">Navega em segurança</string>
-  <string name="upselling_pu_row_vpn_browse_subtitle">Aceda a uma VPN ultra-rápida</string>
-  <string name="upselling_pu_row_vpn_streaming_title">Desfrute do streaming sem limites</string>
-  <string name="upselling_pu_row_vpn_streaming_subtitle">Veja em streaming sem limites com o Proton VPN</string>
+  <string name="upselling_pu_row_vpn_browse_title">Navegue em segurança</string>
+  <string name="upselling_pu_row_vpn_browse_subtitle">Obtenha acesso a uma VPN ultra-rápida</string>
+  <string name="upselling_pu_row_vpn_streaming_title">Desbloqueie o conteúdo de transmissão</string>
+  <string name="upselling_pu_row_vpn_streaming_subtitle">Transmita livremente com o Proton VPN</string>
   <string name="upselling_pu_row_pass_title">Mantenha as suas palavras-passe seguras</string>
   <string name="upselling_pu_row_pass_subtitle">Proton Pass</string>
   <!-- Upselling: Contact Groups -->
-  <string name="upselling_contact_groups_plus_description_override">Envie e-mails de grupo com facilidade. Desfrute disto e de muito mais com o Mail Plus.</string>
+  <string name="upselling_contact_groups_plus_description_override">Envie \'\'e-mails\'\' de grupo com facilidade. Desfrute disto e de muito mais com o Mail Plus.</string>
   <string name="upselling_contact_groups_plus_title">Agrupe os seus contactos</string>
   <!-- Upselling: Labels -->
   <string name="upselling_labels_plus_description_override">Crie tudo o que precisa para se manter organizado. Obtenha isto e muito mais com o Mail Plus. </string>
@@ -84,23 +83,23 @@
   <string name="upselling_mobile_signature_plus_description_override">Personalize a sua assinatura móvel. Desfrute disto e de muito mais com o Mail Plus.</string>
   <string name="upselling_mobile_signature_plus_title">Personalize a sua assinatura</string>
   <!-- Upselling: Auto Delete -->
-  <string name="upselling_auto_delete_plus_description_override">Elimina spam e Lixo após 30 dias. Obtenha isto e muito mais com o Mail Plus.</string>
-  <string name="upselling_auto_delete_plus_title">Eliminação automática do Lixo</string>
+  <string name="upselling_auto_delete_plus_description_override">Elimina lixo eletrónico e lixo depois de 30 dias. Obtenha isto e muito mais com o Mail Plus.</string>
+  <string name="upselling_auto_delete_plus_title">Remoção automática do lixo</string>
   <!-- Upselling: Schedule Send -->
-  <string name="upselling_schedule_send_plus_description_override">Personalize quando um e-mail será enviado. Desfrute disto e de muito mais com o Mail Plus.</string>
+  <string name="upselling_schedule_send_plus_description_override">Personalize quando uma mensagem será enviada. Desfrute disto e de muito mais com o Mail Plus.</string>
   <string name="upselling_schedule_send_plus_title">Agende agora, envie mais tarde</string>
   <!-- Upselling: Snooze -->
   <string name="upselling_snooze_plus_description_override">Adie-o — e receba-o mais tarde. Desfrute disto e de muito mais com o Mail Plus.</string>
-  <string name="upselling_snooze_plus_title">Não é o momento ideal para este e-mail?</string>
+  <string name="upselling_snooze_plus_title">Não é o momento ideal para esta mensagem?</string>
   <!-- Upselling: Gmail import paused because storage is full -->
   <string name="upselling_byoe_storage_description_override">Atualize o plano para continuar a importar sem ficar sem espaço.</string>
   <string name="upselling_byoe_storage_title">Não deixe que a importação fique parada</string>
   <!-- Upselling: Gmail connection limit reached on a free plan -->
-  <string name="upselling_byoe_connection_limit_description_override">Atualize e transfira todo o Gmail para uma única caixa de entrada privada.</string>
+  <string name="upselling_byoe_connection_limit_description_override">Atualize e mova todo o Gmail para uma única caixa de entrada privada</string>
   <string name="upselling_byoe_connection_limit_title">Ligue até 3 endereços do Gmail</string>
   <!-- Proton product names, shown under their logos -->
   <!-- Upselling - Misc buttons -->
-  <string name="upselling_button_hint">Melhore o seu plano para ter total flexibilidade</string>
+  <string name="upselling_button_hint">Atualize para ter total flexibilidade</string>
   <string name="upselling_upgrade_plan_generic">Precisa de uma subscrição paga do Proton Mail para aceder a esta funcionalidade</string>
   <!-- Onboarding Upselling -->
   <!-- Comparison Table -->
@@ -113,17 +112,17 @@
   <string name="upselling_comparison_table_desktop_app">Acesso à aplicação para desktop</string>
   <string name="upselling_comparison_table_unlimited_folders_labels">Pastas e etiquetas ilimitadas</string>
   <string name="upselling_comparison_table_priority_support">Apoio ao cliente prioritário</string>
-  <string name="upselling_comparison_table_aliases">Aliases de hide-my-email</string>
+  <string name="upselling_comparison_table_aliases">Ocultar pseudónimos de Meu E-mail</string>
   <string name="upselling_comparison_table_folders_labels">Pastas e etiquetas</string>
-  <string name="upselling_comparison_table_premium_products">VPN premium, gestor de palavras-passe e armazenamento na nuvem</string>
+  <string name="upselling_comparison_table_premium_products">VPN Premium, gestor de palavras-passe e armazenamento na nuvem</string>
   <string name="upselling_comparison_table_dark_web_monitoring">Monitorização da Dark Web</string>
   <string name="upselling_comparison_table_premium_access">Acesso premium a Mail, VPN, Drive, Pass e Calendar</string>
-  <string name="upselling_comparison_table_unlimited_aliases">Aliases ilimitados para ocultar a sua identidade</string>
+  <string name="upselling_comparison_table_unlimited_aliases">Pseudónimos ilimitados para ocultar a sua identidade </string>
   <string name="upselling_comparison_table_ultrafast_vpn">VPN ultra-rápida com mais de 110 países</string>
   <string name="upselling_comparison_table_password_manager">Gestor de palavras-passe encriptado</string>
   <string name="upselling_comparison_table_threat_protection">Proteção avançada contra ameaças</string>
   <string name="upselling_comparison_table_unlimited_folders_filters_labels">Pastas, filtros e etiquetas ilimitados</string>
-  <string name="upselling_comparison_table_gmail_connections">Gmail connections</string>
+  <string name="upselling_comparison_table_gmail_connections">Conexões do Gmail</string>
   <!-- Rectangular plan buttons -->
   <string name="upselling_select_plan">Escolha a subscrição</string>
   <string name="upselling_select_plan_year">12 meses</string>

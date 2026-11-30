@@ -43,8 +43,7 @@
   <string name="upselling_monthly_to_yearly_sidebar_title">Estalvieu el %s</string>
   <string name="upselling_monthly_to_yearly_title">Estalvieu amb la facturació anual</string>
   <string name="upselling_monthly_to_yearly_subtitle">Assegureu-vos un descompte a %s</string>
-  <string name="upselling_monthly_to_yearly_one_year">1 any</string>
-  <string name="upselling_monthly_to_yearly_currently">Actualment</string>
+  <string name="upselling_monthly_to_yearly_you_currently_pay">Actualment pagueu</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">pla de 12 mesos</string>
   <string name="upselling_monthly_to_yearly_cta">Canviar i desar %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->

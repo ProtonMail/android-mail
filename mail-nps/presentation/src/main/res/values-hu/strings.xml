@@ -18,10 +18,10 @@
   -->
 <resources>
   <string name="nps_title">How likely are you to recommend Proton Mail to a friend or colleague?</string>
-  <string name="nps_subtext_low">0 = very unlikely</string>
-  <string name="nps_subtext_high">10 = very likely</string>
-  <string name="nps_comment_placeholder">Please let us know why you gave this rating.</string>
-  <string name="nps_share_button">Share anonymously</string>
+  <string name="nps_subtext_low">0 = nagyon valószínűtlen</string>
+  <string name="nps_subtext_high">10 = nagyon valószínű</string>
+  <string name="nps_comment_placeholder">Kérjük, írja meg miért adta ezt az értékelést.</string>
+  <string name="nps_share_button">Megosztás névtelenül</string>
   <string name="nps_privacy_note">We never send your name, email, or message contents.</string>
   <string name="nps_thank_you">Thanks for sharing. Your feedback helps us improve Proton Mail.</string>
   <string name="nps_score_content_description">Értékelés: %1$d</string>

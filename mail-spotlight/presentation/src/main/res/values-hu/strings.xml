@@ -59,9 +59,9 @@
   <string name="spotlight_screen_content_search_encryption_subtitle">Indexing happens on your device, encrypted with your key. Nothing is sent to Proton.</string>
   <string name="spotlight_screen_content_search_recent_searches_title">Pick up where you left off</string>
   <string name="spotlight_screen_content_search_recent_searches_subtitle">Quickly revisit recent searches and results. Stored on your device to preserve end-to-end encryption.</string>
-  <string name="spotlight_screen_whats_new_pill">What’s new</string>
-  <string name="spotlight_screen_content_search_button_continue">Continue</string>
-  <string name="spotlight_screen_content_search_button_turn_on">Turn on</string>
+  <string name="spotlight_screen_whats_new_pill">Újdonságok</string>
+  <string name="spotlight_screen_content_search_button_continue">Tovább</string>
+  <string name="spotlight_screen_content_search_button_turn_on">Bekapcsolás</string>
   <string name="spotlight_screen_content_search_button_not_now">Not now</string>
   <!-- How email content search works -->
   <string name="spotlight_screen_content_search_how_it_works_title">How content search works</string>

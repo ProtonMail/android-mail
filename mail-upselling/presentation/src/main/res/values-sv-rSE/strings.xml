@@ -43,8 +43,7 @@
   <string name="upselling_monthly_to_yearly_sidebar_title">Spara %s</string>
   <string name="upselling_monthly_to_yearly_title">Spara stort med årlig fakturering</string>
   <string name="upselling_monthly_to_yearly_subtitle">Lås in en rabatt på %s</string>
-  <string name="upselling_monthly_to_yearly_one_year">1 år</string>
-  <string name="upselling_monthly_to_yearly_currently">Nuvarande</string>
+  <string name="upselling_monthly_to_yearly_you_currently_pay">Du betalar för närvarande</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">12-month plan</string>
   <string name="upselling_monthly_to_yearly_cta">Ändra och spara %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
@@ -96,7 +95,7 @@
   <string name="upselling_byoe_storage_description_override">Uppgradera din prenumeration för att fortsätta importera utan att få slut på utrymme</string>
   <string name="upselling_byoe_storage_title">Låt inte din import stanna av</string>
   <!-- Upselling: Gmail connection limit reached on a free plan -->
-  <string name="upselling_byoe_connection_limit_description_override">Uppgradera och flytta hela din Gmail till en privat inkorg</string>
+  <string name="upselling_byoe_connection_limit_description_override">Uppgradera och flytta all din Gmail till en privat inkorg</string>
   <string name="upselling_byoe_connection_limit_title">Anslut upp till 3 Gmail-adresser</string>
   <!-- Proton product names, shown under their logos -->
   <!-- Upselling - Misc buttons -->

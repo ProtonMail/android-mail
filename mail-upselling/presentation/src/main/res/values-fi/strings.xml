@@ -43,8 +43,7 @@
   <string name="upselling_monthly_to_yearly_sidebar_title">Säästä %s</string>
   <string name="upselling_monthly_to_yearly_title">Save big with annual billing</string>
   <string name="upselling_monthly_to_yearly_subtitle">Lukitse alennus %s</string>
-  <string name="upselling_monthly_to_yearly_one_year">1 vuosi</string>
-  <string name="upselling_monthly_to_yearly_currently">Currently</string>
+  <string name="upselling_monthly_to_yearly_you_currently_pay">You currently pay</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">12 kuukauden tilaus</string>
   <string name="upselling_monthly_to_yearly_cta">Vaihda ja säästä %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
@@ -123,7 +122,7 @@
   <string name="upselling_comparison_table_password_manager">Salattu salasanahallinta</string>
   <string name="upselling_comparison_table_threat_protection">Edistynyt uhkasuojaus</string>
   <string name="upselling_comparison_table_unlimited_folders_filters_labels">Unlimited folders, filters, labels</string>
-  <string name="upselling_comparison_table_gmail_connections">Gmail connections</string>
+  <string name="upselling_comparison_table_gmail_connections">Gmail-yhteydet</string>
   <!-- Rectangular plan buttons -->
   <string name="upselling_select_plan">Valitse tilaus</string>
   <string name="upselling_select_plan_year">12 kuukautta</string>

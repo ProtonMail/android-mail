@@ -43,8 +43,7 @@
   <string name="upselling_monthly_to_yearly_sidebar_title">%s kazanın</string>
   <string name="upselling_monthly_to_yearly_title">Yıllık faturalama ile büyük kazanç sağlayın</string>
   <string name="upselling_monthly_to_yearly_subtitle">%s için indirim alın</string>
-  <string name="upselling_monthly_to_yearly_one_year">1 yıl</string>
-  <string name="upselling_monthly_to_yearly_currently">Şu anda</string>
+  <string name="upselling_monthly_to_yearly_you_currently_pay">Şu anda ödediğiniz</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">12 aylık tarife</string>
   <string name="upselling_monthly_to_yearly_cta">Değiştir ve %s kazan</string>
   <!-- Upselling: Plus to Unlimited themed titles -->

@@ -43,8 +43,7 @@
   <string name="upselling_monthly_to_yearly_sidebar_title">Tiết kiệm %s</string>
   <string name="upselling_monthly_to_yearly_title">Save big with annual billing</string>
   <string name="upselling_monthly_to_yearly_subtitle">Giữ ưu đãi giảm giá trên %s</string>
-  <string name="upselling_monthly_to_yearly_one_year">1 year</string>
-  <string name="upselling_monthly_to_yearly_currently">Currently</string>
+  <string name="upselling_monthly_to_yearly_you_currently_pay">You currently pay</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">12-month plan</string>
   <string name="upselling_monthly_to_yearly_cta">Thay đổi và tiết kiệm %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
@@ -123,7 +122,7 @@
   <string name="upselling_comparison_table_password_manager">Trình quản lý mật khẩu mã hóa</string>
   <string name="upselling_comparison_table_threat_protection">Bảo vệ chống mối đe dọa nâng cao</string>
   <string name="upselling_comparison_table_unlimited_folders_filters_labels">Không giới hạn thư mục, bộ lọc và nhãn</string>
-  <string name="upselling_comparison_table_gmail_connections">Gmail connections</string>
+  <string name="upselling_comparison_table_gmail_connections">Kết nối Gmail</string>
   <!-- Rectangular plan buttons -->
   <string name="upselling_select_plan">Chọn gói đăng ký</string>
   <string name="upselling_select_plan_year">12 tháng</string>

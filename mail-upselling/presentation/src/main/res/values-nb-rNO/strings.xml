@@ -33,7 +33,7 @@
   <string name="upselling_mailbox_plus_promo_renewal">%s for den første måneden, deretter %s per måned</string>
   <!-- Upselling: Unlimited -->
   <string name="upselling_unlimited_title">Oppgrader til Proton Unlimited</string>
-  <string name="upselling_do_not_show_again">Do not show again</string>
+  <string name="upselling_do_not_show_again">Ikke vis igjen</string>
   <string name="upselling_pu_choose_plan">Velg abonnementet ditt</string>
   <string name="upselling_pu_whats_included">Hva som er inkludert</string>
   <string name="upselling_pu_cta">Skaff deg Proton Unlimited</string>
@@ -43,8 +43,7 @@
   <string name="upselling_monthly_to_yearly_sidebar_title">Spar %s</string>
   <string name="upselling_monthly_to_yearly_title">Spar stort med årlig fakturering</string>
   <string name="upselling_monthly_to_yearly_subtitle">Lås rabatten på %s</string>
-  <string name="upselling_monthly_to_yearly_one_year">1 år</string>
-  <string name="upselling_monthly_to_yearly_currently">Gjeldende</string>
+  <string name="upselling_monthly_to_yearly_you_currently_pay">You currently pay</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">12 måneder</string>
   <string name="upselling_monthly_to_yearly_cta">Endre og spar %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
@@ -123,7 +122,7 @@
   <string name="upselling_comparison_table_password_manager">Kryptert passordbehandler</string>
   <string name="upselling_comparison_table_threat_protection">Avansert trusselbeskyttelse</string>
   <string name="upselling_comparison_table_unlimited_folders_filters_labels">Ubegrenset antall mapper, etiketter, filtre</string>
-  <string name="upselling_comparison_table_gmail_connections">Gmail connections</string>
+  <string name="upselling_comparison_table_gmail_connections">Gmail-tilkoblinger</string>
   <!-- Rectangular plan buttons -->
   <string name="upselling_select_plan">Velg abonnement</string>
   <string name="upselling_select_plan_year">12 måneder</string>

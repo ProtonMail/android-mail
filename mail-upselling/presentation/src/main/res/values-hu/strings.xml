@@ -33,19 +33,18 @@
   <string name="upselling_mailbox_plus_promo_renewal">Az 1. hónapban %s, utána havonta %s</string>
   <!-- Upselling: Unlimited -->
   <string name="upselling_unlimited_title">Váltson Proton Unlimited csomagra</string>
-  <string name="upselling_do_not_show_again">Do not show again</string>
+  <string name="upselling_do_not_show_again">Ne jelenjen meg újra</string>
   <string name="upselling_pu_choose_plan">Csomag kiválasztása</string>
   <string name="upselling_pu_whats_included">Mit tartalmaz?</string>
   <string name="upselling_pu_cta">Szerezze meg a Proton Unlimitedet</string>
   <!-- Upselling: Monthly to Yearly -->
   <string name="upselling_monthly_to_yearly_row_title">Éves fizetéssel %s kedvezmény</string>
-  <string name="upselling_monthly_to_yearly_row_subtitle">Change your billing cycle</string>
+  <string name="upselling_monthly_to_yearly_row_subtitle">A számlázási ciklus módosítása</string>
   <string name="upselling_monthly_to_yearly_sidebar_title">%s kedvezmény</string>
-  <string name="upselling_monthly_to_yearly_title">Save big with annual billing</string>
+  <string name="upselling_monthly_to_yearly_title">Jelentős megtakarítás az éves számlázással</string>
   <string name="upselling_monthly_to_yearly_subtitle">Biztosítsa be a kedvezményt a(z) %s csomagra</string>
-  <string name="upselling_monthly_to_yearly_one_year">1 year</string>
-  <string name="upselling_monthly_to_yearly_currently">Currently</string>
-  <string name="upselling_monthly_to_yearly_yearly_plan">12-month plan</string>
+  <string name="upselling_monthly_to_yearly_you_currently_pay">Jelenleg ennyit fizet</string>
+  <string name="upselling_monthly_to_yearly_yearly_plan">12 hónapos csomag</string>
   <string name="upselling_monthly_to_yearly_cta">Váltson, és takarítson meg %s-t</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
   <string name="upselling_pu_generic_title">Bővítse tovább online adatvédelmét a Proton Unlimiteddel</string>
@@ -123,7 +122,7 @@
   <string name="upselling_comparison_table_password_manager">Titkosított jelszókezelő</string>
   <string name="upselling_comparison_table_threat_protection">Fejlett védelem fenyegetések ellen</string>
   <string name="upselling_comparison_table_unlimited_folders_filters_labels">Unlimited folders, filters, labels</string>
-  <string name="upselling_comparison_table_gmail_connections">Gmail connections</string>
+  <string name="upselling_comparison_table_gmail_connections">Gmail-kapcsolatok</string>
   <!-- Rectangular plan buttons -->
   <string name="upselling_select_plan">Előfizetés kiválasztása</string>
   <string name="upselling_select_plan_year">12 hónap</string>

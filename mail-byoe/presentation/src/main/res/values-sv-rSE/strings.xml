@@ -25,11 +25,11 @@
   <!-- Shown when the Gmail connection succeeded -->
   <string name="byoe_gmail_connected_title">Gmail ansluten</string>
   <string name="byoe_gmail_connected_stay_on_top_title">Håll koll på din Gmail här</string>
-  <string name="byoe_gmail_connected_stay_on_top_body">Ta emot, läs och skicka utan att byta appar</string>
+  <string name="byoe_gmail_connected_stay_on_top_body">Ta emot, läs och skicka utan att byta app</string>
   <string name="byoe_gmail_connected_notifications_title">Slå av aviseringar i Gmail-appen</string>
-  <string name="byoe_gmail_connected_notifications_body">Så du blir bara aviserad en gång</string>
+  <string name="byoe_gmail_connected_notifications_body">Så att du bara blir aviserad en gång</string>
   <string name="byoe_gmail_connected_import_title">Importerar din e-post</string>
-  <string name="byoe_gmail_connected_import_body">Den körs i bakgrunden, så fortsätt gärna använda appen. Vi meddelar dig när den är klar.</string>
+  <string name="byoe_gmail_connected_import_body">Det körs i bakgrunden så du kan fortsätta att använda appen. Vi meddelar dig när det är klart.</string>
   <string name="byoe_gmail_connected_import_learn_more">Lär dig vad som blir importerat</string>
   <string name="byoe_gmail_connected_older_emails_title">Äldre e-post stannar i Gmail</string>
   <string name="byoe_gmail_connected_older_emails_body">Vill du ha dem här också? Importera när som helst i Inställningar.</string>
@@ -43,7 +43,7 @@
   <string name="byoe_import_info_folders_lead">Dina etiketter och mappar.</string>
   <string name="byoe_import_info_folders_body">De förs över precis som du ställde in dem i Gmail.</string>
   <string name="byoe_import_info_filters_lead">Filter och regler lämnas kvar.</string>
-  <string name="byoe_import_info_filters_body">Du kan ställa in nya i Inställningar</string>
+  <string name="byoe_import_info_filters_body">Du kan skapa nya i Inställningar</string>
   <!-- Snackbar in the mailbox once the user is back from the success page -->
   <string name="byoe_gmail_import_in_progress">Import pågår…</string>
   <!-- Mailbox banner while a Gmail import is paused because storage is full -->
@@ -63,11 +63,11 @@
   <string name="byoe_spotlight_connect_and_import">Anslut och importera</string>
   <string name="byoe_spotlight_connect">Anslut</string>
   <string name="byoe_spotlight_later">Inte nu</string>
-  <string name="byoe_spotlight_permissions_note">Nästa: Godkänn alla behörigheter. Proton ber aldrig om behörighet att redigera eller ta bort något i din Gmail</string>
+  <string name="byoe_spotlight_permissions_note">Nästa: godkänn alla behörigheter. Proton ber aldrig om behörighet att redigera eller ta bort något i din Gmail</string>
   <!-- BYOE intro and spotlight, Treatment 2 copy -->
   <string name="byoe_spotlight_treatment2_subtitle">Anslut din Gmail och vi hanterar resten.</string>
   <string name="byoe_spotlight_treatment2_benefit_gmail_address">Ta emot och skriv e-post med din Gmail-adress. Allt direkt i Proton Mail</string>
   <string name="byoe_spotlight_treatment2_benefit_no_edit">Vi kommer inte redigera eller ta bort din Gmail</string>
   <string name="byoe_spotlight_treatment2_benefit_disconnect">Koppla från när som helst, ingenting går sönder</string>
-  <string name="byoe_spotlight_treatment2_permissions_note">Nästa: Google kommer att be dig att godkänna alla behörigheter. Godkänn alla så anslutningen fungerar.</string>
+  <string name="byoe_spotlight_treatment2_permissions_note">Härnäst: Google kommer att be dig att godkänna alla behörigheter. Godkänn alla så anslutningen fungerar.</string>
 </resources>

@@ -43,8 +43,7 @@
   <string name="upselling_monthly_to_yearly_sidebar_title">Ušetrite %s</string>
   <string name="upselling_monthly_to_yearly_title">Ušetrite viac s ročnou fakturáciou</string>
   <string name="upselling_monthly_to_yearly_subtitle">Zabezpečte si zľavu na %s</string>
-  <string name="upselling_monthly_to_yearly_one_year">1 rok</string>
-  <string name="upselling_monthly_to_yearly_currently">Aktuálne</string>
+  <string name="upselling_monthly_to_yearly_you_currently_pay">V súčasnosti platíte</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">12-mesačný plán</string>
   <string name="upselling_monthly_to_yearly_cta">Zmeniť a učetriť %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->

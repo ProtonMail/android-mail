@@ -27,7 +27,7 @@
   <string name="byoe_gmail_connected_stay_on_top_title">Gmail をここでまとめて管理</string>
   <string name="byoe_gmail_connected_stay_on_top_body">アプリを切り替えずに受信、閲覧、送信</string>
   <string name="byoe_gmail_connected_notifications_title">Gmail アプリの通知をオフにする</string>
-  <string name="byoe_gmail_connected_notifications_body">通知が重複しないようにするため</string>
+  <string name="byoe_gmail_connected_notifications_body">通知は1回だけ届きます</string>
   <string name="byoe_gmail_connected_import_title">メールをインポート中</string>
   <string name="byoe_gmail_connected_import_body">インポートはバックグラウンドで実行されるため、そのままアプリをご利用いただけます。完了したらお知らせします。</string>
   <string name="byoe_gmail_connected_import_learn_more">インポートされる内容を確認する</string>

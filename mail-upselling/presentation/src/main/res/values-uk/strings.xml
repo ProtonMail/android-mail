@@ -33,7 +33,7 @@
   <string name="upselling_mailbox_plus_promo_renewal">%s за 1-й місяць, потім %s щомісяця</string>
   <!-- Upselling: Unlimited -->
   <string name="upselling_unlimited_title">Покращити до Proton Unlimited</string>
-  <string name="upselling_do_not_show_again">Do not show again</string>
+  <string name="upselling_do_not_show_again">Не показувати знову</string>
   <string name="upselling_pu_choose_plan">Виберіть тариф</string>
   <string name="upselling_pu_whats_included">Що включено</string>
   <string name="upselling_pu_cta">Отримати Proton Unlimited</string>
@@ -43,8 +43,7 @@
   <string name="upselling_monthly_to_yearly_sidebar_title">Заощадьте %s</string>
   <string name="upselling_monthly_to_yearly_title">Економте значні кошти завдяки щорічній оплаті</string>
   <string name="upselling_monthly_to_yearly_subtitle">Зафіксуйте знижку на %s</string>
-  <string name="upselling_monthly_to_yearly_one_year">1 рік</string>
-  <string name="upselling_monthly_to_yearly_currently">Наразі</string>
+  <string name="upselling_monthly_to_yearly_you_currently_pay">You currently pay</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">12-місячний план</string>
   <string name="upselling_monthly_to_yearly_cta">Змініть і заощадьте %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
@@ -123,7 +122,7 @@
   <string name="upselling_comparison_table_password_manager">Зашифрований менеджер паролів</string>
   <string name="upselling_comparison_table_threat_protection">Розширений захист від загроз</string>
   <string name="upselling_comparison_table_unlimited_folders_filters_labels">Необмежена кількість тек, фільтрів, міток</string>
-  <string name="upselling_comparison_table_gmail_connections">Gmail connections</string>
+  <string name="upselling_comparison_table_gmail_connections">З\'єднання з Gmail</string>
   <!-- Rectangular plan buttons -->
   <string name="upselling_select_plan">Оберіть передплату</string>
   <string name="upselling_select_plan_year">12 місяців</string>

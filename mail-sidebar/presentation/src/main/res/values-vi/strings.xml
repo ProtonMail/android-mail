@@ -18,7 +18,7 @@
   -->
 <resources>
   <string name="drawer_title_contacts">Danh bạ</string>
-  <string name="drawer_byoe_title">Sử dụng Gmail trong Proton Mail</string>
+  <string name="drawer_byoe_title">Sử dụng Gmail tại Proton Mail</string>
   <string name="drawer_byoe_subtitle">Đọc và gửi thư Gmail ngay tại đây mà không bị theo dõi.</string>
   <string name="drawer_byoe_get_started">Bắt đầu</string>
   <string name="drawer_byoe_dismiss">Bỏ qua</string>

@@ -43,8 +43,7 @@
   <string name="upselling_monthly_to_yearly_sidebar_title">Εξοικονομήστε %s</string>
   <string name="upselling_monthly_to_yearly_title">Κερδίστε σημαντικά με την ετήσια χρέωση</string>
   <string name="upselling_monthly_to_yearly_subtitle">Εξασφαλίστε μια έκπτωση στο %s</string>
-  <string name="upselling_monthly_to_yearly_one_year">1 έτος</string>
-  <string name="upselling_monthly_to_yearly_currently">Τρέχουσα</string>
+  <string name="upselling_monthly_to_yearly_you_currently_pay">Αυτή τη στιγμή πληρώνετε</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">Πλάνο 12 μηνών</string>
   <string name="upselling_monthly_to_yearly_cta">Αλλάξτε και εξοικονομήστε %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->

@@ -43,8 +43,7 @@
   <string name="upselling_monthly_to_yearly_sidebar_title">Hemat %s</string>
   <string name="upselling_monthly_to_yearly_title">Save big with annual billing</string>
   <string name="upselling_monthly_to_yearly_subtitle">Amankan diskon untuk %s</string>
-  <string name="upselling_monthly_to_yearly_one_year">1 year</string>
-  <string name="upselling_monthly_to_yearly_currently">Currently</string>
+  <string name="upselling_monthly_to_yearly_you_currently_pay">You currently pay</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">12-month plan</string>
   <string name="upselling_monthly_to_yearly_cta">Ubah dan hemat %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
@@ -123,7 +122,7 @@
   <string name="upselling_comparison_table_password_manager">Pengelola kata sandi terenkripsi</string>
   <string name="upselling_comparison_table_threat_protection">Perlindungan ancaman tingkat lanjut</string>
   <string name="upselling_comparison_table_unlimited_folders_filters_labels">Unlimited folders, filters, labels</string>
-  <string name="upselling_comparison_table_gmail_connections">Gmail connections</string>
+  <string name="upselling_comparison_table_gmail_connections">Koneksi Gmail</string>
   <!-- Rectangular plan buttons -->
   <string name="upselling_select_plan">Pilih langganan</string>
   <string name="upselling_select_plan_year">12 bulan</string>

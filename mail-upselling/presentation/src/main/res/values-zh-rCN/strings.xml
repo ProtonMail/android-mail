@@ -43,8 +43,7 @@
   <string name="upselling_monthly_to_yearly_sidebar_title">立省 %s</string>
   <string name="upselling_monthly_to_yearly_title">Save big with annual billing</string>
   <string name="upselling_monthly_to_yearly_subtitle">锁定 %s 的优惠</string>
-  <string name="upselling_monthly_to_yearly_one_year">1 year</string>
-  <string name="upselling_monthly_to_yearly_currently">Currently</string>
+  <string name="upselling_monthly_to_yearly_you_currently_pay">You currently pay</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">12-month plan</string>
   <string name="upselling_monthly_to_yearly_cta">更改并立省 %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
@@ -123,7 +122,7 @@
   <string name="upselling_comparison_table_password_manager">加密的密码管理器</string>
   <string name="upselling_comparison_table_threat_protection">高级威胁保护</string>
   <string name="upselling_comparison_table_unlimited_folders_filters_labels">Unlimited folders, filters, labels</string>
-  <string name="upselling_comparison_table_gmail_connections">Gmail connections</string>
+  <string name="upselling_comparison_table_gmail_connections">Gmail 连接数</string>
   <!-- Rectangular plan buttons -->
   <string name="upselling_select_plan">选择套餐</string>
   <string name="upselling_select_plan_year">12 个月</string>

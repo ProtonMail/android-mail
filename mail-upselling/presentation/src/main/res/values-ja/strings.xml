@@ -43,8 +43,7 @@
   <string name="upselling_monthly_to_yearly_sidebar_title">%s節約</string>
   <string name="upselling_monthly_to_yearly_title">年払いで大幅にお得</string>
   <string name="upselling_monthly_to_yearly_subtitle">%sの割引を確定</string>
-  <string name="upselling_monthly_to_yearly_one_year">1 年</string>
-  <string name="upselling_monthly_to_yearly_currently">現在のご契約</string>
+  <string name="upselling_monthly_to_yearly_you_currently_pay">現在の支払い方法</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">12か月プラン</string>
   <string name="upselling_monthly_to_yearly_cta">変更して%s節約</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
@@ -93,7 +92,7 @@
   <string name="upselling_snooze_plus_description_override">スヌーズすれば、メールを後で配信できます。Mail Plusで、これらやその他の機能をお楽しみください。</string>
   <string name="upselling_snooze_plus_title">このメールを送信するタイミングが悪いですか？</string>
   <!-- Upselling: Gmail import paused because storage is full -->
-  <string name="upselling_byoe_storage_description_override">プランをアップグレードすると、容量不足を気にせずインポートを続けられます。</string>
+  <string name="upselling_byoe_storage_description_override">プランをアップグレードすると、容量不足を気にせずインポートを続けられます</string>
   <string name="upselling_byoe_storage_title">インポートを止めないようにしましょう</string>
   <!-- Upselling: Gmail connection limit reached on a free plan -->
   <string name="upselling_byoe_connection_limit_description_override">アップグレードして、すべての Gmail を 1 つのプライベートな受信トレイにまとめましょう。</string>
@@ -123,7 +122,7 @@
   <string name="upselling_comparison_table_password_manager">暗号化済みのパスワードマネージャー</string>
   <string name="upselling_comparison_table_threat_protection">高度な脅威保護</string>
   <string name="upselling_comparison_table_unlimited_folders_filters_labels">フォルダー、フィルター、ラベルが無制限</string>
-  <string name="upselling_comparison_table_gmail_connections">Gmail connections</string>
+  <string name="upselling_comparison_table_gmail_connections">Gmail 接続</string>
   <!-- Rectangular plan buttons -->
   <string name="upselling_select_plan">サブスクリプションを選択</string>
   <string name="upselling_select_plan_year">12ヶ月</string>

@@ -43,8 +43,7 @@
   <string name="upselling_monthly_to_yearly_sidebar_title">Risparmia il %s</string>
   <string name="upselling_monthly_to_yearly_title">Risparmia notevolmente con la fatturazione annuale</string>
   <string name="upselling_monthly_to_yearly_subtitle">Blocca uno sconto su %s</string>
-  <string name="upselling_monthly_to_yearly_one_year">1 anno</string>
-  <string name="upselling_monthly_to_yearly_currently">Attualmente</string>
+  <string name="upselling_monthly_to_yearly_you_currently_pay">Attualmente paghi</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">piano di 12 mesi</string>
   <string name="upselling_monthly_to_yearly_cta">Cambia e risparmia il %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->

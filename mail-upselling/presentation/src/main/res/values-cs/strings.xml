@@ -33,7 +33,7 @@
   <string name="upselling_mailbox_plus_promo_renewal">%s za 1. měsíc, poté %s měsíčně</string>
   <!-- Upselling: Unlimited -->
   <string name="upselling_unlimited_title">Přejděte na Proton Unlimited</string>
-  <string name="upselling_do_not_show_again">Do not show again</string>
+  <string name="upselling_do_not_show_again">Znovu nezobrazovat</string>
   <string name="upselling_pu_choose_plan">Vyberte svůj tarif</string>
   <string name="upselling_pu_whats_included">Co je v ceně</string>
   <string name="upselling_pu_cta">Získejte Proton Unlimited</string>
@@ -43,8 +43,7 @@
   <string name="upselling_monthly_to_yearly_sidebar_title">Ušetřete %s</string>
   <string name="upselling_monthly_to_yearly_title">Ušetřete hodně s roční platbou</string>
   <string name="upselling_monthly_to_yearly_subtitle">Zajistit si slevu na %s</string>
-  <string name="upselling_monthly_to_yearly_one_year">1 rok</string>
-  <string name="upselling_monthly_to_yearly_currently">Aktuálně</string>
+  <string name="upselling_monthly_to_yearly_you_currently_pay">V současné době platíte</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">12měsíční tarif</string>
   <string name="upselling_monthly_to_yearly_cta">Změnit a uložit %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
@@ -123,7 +122,7 @@
   <string name="upselling_comparison_table_password_manager">Šifrovaný správce hesel</string>
   <string name="upselling_comparison_table_threat_protection">Pokročilá ochrana před hrozbami</string>
   <string name="upselling_comparison_table_unlimited_folders_filters_labels">Neomezený počet složek, štítků</string>
-  <string name="upselling_comparison_table_gmail_connections">Gmail connections</string>
+  <string name="upselling_comparison_table_gmail_connections">Připojené účty Gmail</string>
   <!-- Rectangular plan buttons -->
   <string name="upselling_select_plan">Zvolte předplatné</string>
   <string name="upselling_select_plan_year">12 měsíců</string>

@@ -82,7 +82,7 @@
   <string name="composer_sender_changed_dialog_confirm_button">D\'acord</string>
   <!-- Message sending without subject dialog -->
   <string name="composer_send_without_subject_dialog_title">Redacta</string>
-  <string name="composer_send_without_subject_dialog_text">Enviar missatge sense assumpte?</string>
+  <string name="composer_send_without_subject_dialog_text">Voleu enviar el missatge sense assumpte?</string>
   <string name="composer_send_without_subject_dialog_confirm_button">Sí</string>
   <string name="composer_send_without_subject_dialog_reject_button">No</string>
   <!-- Message sending error dialog -->

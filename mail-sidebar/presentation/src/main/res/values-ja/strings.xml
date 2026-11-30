@@ -18,7 +18,7 @@
   -->
 <resources>
   <string name="drawer_title_contacts">連絡先</string>
-  <string name="drawer_byoe_title">Proton Mail で Gmail を使用</string>
+  <string name="drawer_byoe_title">Proton MailでGmailを使用</string>
   <string name="drawer_byoe_subtitle">トラッキングなしで、Gmail のメールをここで読んだり送信したりできます。</string>
   <string name="drawer_byoe_get_started">はじめましょう</string>
   <string name="drawer_byoe_dismiss">却下</string>

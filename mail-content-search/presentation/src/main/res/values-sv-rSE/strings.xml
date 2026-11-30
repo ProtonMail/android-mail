@@ -16,13 +16,13 @@
   <string name="mail_settings_content_search_indexing_section">Indexerar</string>
   <string name="mail_settings_content_search_indexing_percentage">%1$s%%</string>
   <string name="mail_settings_content_search_indexing_in_progress">Pågår</string>
-  <string name="mail_settings_content_search_indexing_up_to_date">Up to date</string>
+  <string name="mail_settings_content_search_indexing_up_to_date">Aktuell</string>
   <string name="mail_settings_content_search_indexing_paused">Pausad</string>
   <string name="mail_settings_content_search_indexing_pause">Paus</string>
   <string name="mail_settings_content_search_indexing_resume">Återuppta</string>
   <string name="mail_settings_content_search_indexing_description">Recent emails are indexed first. All indexed messages are searchable while indexing is ongoing.</string>
   <string name="mail_settings_content_search_on_this_device_section">På denna enhet</string>
-  <string name="mail_settings_content_search_index_size">Index size</string>
+  <string name="mail_settings_content_search_index_size">Indexstorlek</string>
   <string name="mail_settings_content_search_clear_data_button">Rensa lokalt sökindex</string>
   <string name="mail_settings_content_search_clear_data_description">Om du rensar lokal sökdata kommer det att inaktivera innehållssökning för meddelanden. Du kan aktivera det igen när som helst.</string>
   <string name="mail_settings_content_search_clear_data_dialog_title">Rensa lokalt sökindex</string>
@@ -57,7 +57,7 @@
     <item quantity="one">%1$d resultat</item>
     <item quantity="other">%1$d resultat</item>
   </plurals>
-  <string name="content_search_min_query_length_notice">Type 3 or more characters to see all results.</string>
+  <string name="content_search_min_query_length_notice">Skriv 3 eller fler tecken för att se alla resultat.</string>
   <!-- Search history -->
   <string name="content_search_recent_searches_title">Recent mail searches</string>
   <string name="content_search_clear_recent_searches">Rensa allt</string>
