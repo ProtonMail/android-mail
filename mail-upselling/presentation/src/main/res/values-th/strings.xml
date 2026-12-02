@@ -33,19 +33,19 @@
   <string name="upselling_mailbox_plus_promo_renewal">%s สำหรับเดือนที่ 1 จากนั้น %s ต่อเดือน</string>
   <!-- Upselling: Unlimited -->
   <string name="upselling_unlimited_title">อัปเกรดเป็น Proton Unlimited</string>
-  <string name="upselling_do_not_show_again">Do not show again</string>
+  <string name="upselling_do_not_show_again">ไม่ต้องแสดงอีก</string>
   <string name="upselling_pu_choose_plan">เลือกแผน</string>
   <string name="upselling_pu_whats_included">มีอะไรบ้าง</string>
   <string name="upselling_pu_cta">รับ Proton Unlimited</string>
   <!-- Upselling: Monthly to Yearly -->
   <string name="upselling_monthly_to_yearly_row_title">ชำระรายปีและประหยัด %s</string>
-  <string name="upselling_monthly_to_yearly_row_subtitle">Change your billing cycle</string>
+  <string name="upselling_monthly_to_yearly_row_subtitle">เปลี่ยนรอบการชำระเงิน</string>
   <string name="upselling_monthly_to_yearly_sidebar_title">ประหยัด %s</string>
-  <string name="upselling_monthly_to_yearly_title">Save big with annual billing</string>
+  <string name="upselling_monthly_to_yearly_title">ประหยัดมากขึ้นด้วยการชำระเงินรายปี</string>
   <string name="upselling_monthly_to_yearly_subtitle">ล็อกส่วนลดสำหรับ %s</string>
-  <string name="upselling_monthly_to_yearly_you_currently_pay">You currently pay</string>
-  <string name="upselling_monthly_to_yearly_yearly_plan">12-month plan</string>
-  <string name="upselling_monthly_to_yearly_cta">เปลี่ยนและประหยัด %s</string>
+  <string name="upselling_monthly_to_yearly_you_currently_pay">ยอดที่ชำระอยู่ในปัจจุบัน</string>
+  <string name="upselling_monthly_to_yearly_yearly_plan">แผน 12 เดือน</string>
+  <string name="upselling_monthly_to_yearly_cta">ประหยัด %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
   <string name="upselling_pu_generic_title">ยกระดับความเป็นส่วนตัวออนไลน์ไปอีกขั้นด้วย Proton Unlimited</string>
   <string name="upselling_pu_threat_protection_title">ปกป้องบัญชีจากภัยคุกคามด้วย Proton Sentinel</string>

@@ -33,19 +33,19 @@
   <string name="upselling_mailbox_plus_promo_renewal">%s untuk bulan pertama, lalu %s per bulan</string>
   <!-- Upselling: Unlimited -->
   <string name="upselling_unlimited_title">Tingkatkan ke Proton Unlimited</string>
-  <string name="upselling_do_not_show_again">Do not show again</string>
+  <string name="upselling_do_not_show_again">Jangan tampilkan lagi</string>
   <string name="upselling_pu_choose_plan">Pilih paket Anda</string>
   <string name="upselling_pu_whats_included">Apa yang termasuk</string>
   <string name="upselling_pu_cta">Dapatkan Proton Unlimited</string>
   <!-- Upselling: Monthly to Yearly -->
   <string name="upselling_monthly_to_yearly_row_title">Bayar tahunan dan hemat %s</string>
-  <string name="upselling_monthly_to_yearly_row_subtitle">Change your billing cycle</string>
+  <string name="upselling_monthly_to_yearly_row_subtitle">Ubah siklus tagihan</string>
   <string name="upselling_monthly_to_yearly_sidebar_title">Hemat %s</string>
-  <string name="upselling_monthly_to_yearly_title">Save big with annual billing</string>
+  <string name="upselling_monthly_to_yearly_title">Hemat lebih banyak dengan tagihan tahunan</string>
   <string name="upselling_monthly_to_yearly_subtitle">Amankan diskon untuk %s</string>
-  <string name="upselling_monthly_to_yearly_you_currently_pay">You currently pay</string>
-  <string name="upselling_monthly_to_yearly_yearly_plan">12-month plan</string>
-  <string name="upselling_monthly_to_yearly_cta">Ubah dan hemat %s</string>
+  <string name="upselling_monthly_to_yearly_you_currently_pay">Anda saat ini membayar</string>
+  <string name="upselling_monthly_to_yearly_yearly_plan">Paket 12 bulan</string>
+  <string name="upselling_monthly_to_yearly_cta">Hemat %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
   <string name="upselling_pu_generic_title">Tingkatkan privasi daring Anda dengan Proton Unlimited</string>
   <string name="upselling_pu_threat_protection_title">Lindungi akun Anda dari ancaman dengan Proton Sentinel</string>

@@ -33,19 +33,19 @@
   <string name="upselling_mailbox_plus_promo_renewal">%s przez pierwszy miesiąc, a potem %s miesięcznie</string>
   <!-- Upselling: Unlimited -->
   <string name="upselling_unlimited_title">Przejdź na Proton Unlimited</string>
-  <string name="upselling_do_not_show_again">Do not show again</string>
+  <string name="upselling_do_not_show_again">Nie pokazuj ponownie</string>
   <string name="upselling_pu_choose_plan">Wybierz plan</string>
   <string name="upselling_pu_whats_included">Co zawiera</string>
   <string name="upselling_pu_cta">Wybierz plan Proton Unlimited</string>
   <!-- Upselling: Monthly to Yearly -->
-  <string name="upselling_monthly_to_yearly_row_title">Zapałać rocznie i oszczędź %s</string>
+  <string name="upselling_monthly_to_yearly_row_title">Zapłać rocznie i oszczędź %s</string>
   <string name="upselling_monthly_to_yearly_row_subtitle">Zmień cykl rozliczeniowy</string>
   <string name="upselling_monthly_to_yearly_sidebar_title">Zaoszczędź %s</string>
   <string name="upselling_monthly_to_yearly_title">Zaoszczędź w planie rocznym</string>
   <string name="upselling_monthly_to_yearly_subtitle">Zagwarantuj sobie zniżkę na %s</string>
-  <string name="upselling_monthly_to_yearly_you_currently_pay">You currently pay</string>
+  <string name="upselling_monthly_to_yearly_you_currently_pay">Obecnie płacisz</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">Plan roczny</string>
-  <string name="upselling_monthly_to_yearly_cta">Zmień i zaoszczędź %s</string>
+  <string name="upselling_monthly_to_yearly_cta">Zaoszczędź %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
   <string name="upselling_pu_generic_title">Rozszerz swoją prywatność online dzięki planowi Proton Unlimited</string>
   <string name="upselling_pu_threat_protection_title">Chroń swoje konto przed zagrożeniami dzięki funkcji Proton Sentinel</string>
@@ -132,7 +132,7 @@
   <string name="upselling_onboarding_choose_plan_monthly">Miesięcznie</string>
   <string name="upselling_onboarding_choose_plan_yearly">Rocznie</string>
   <string name="upselling_onboarding_best_value">Najlepsza oferta</string>
-  <string name="upselling_onboarding_yearly_savings">Zapałać rocznie i oszczędź %s</string>
+  <string name="upselling_onboarding_yearly_savings">Zapłać rocznie i oszczędź %s</string>
   <string name="upselling_onboarding_entitlements_show_more">Pokaż więcej</string>
   <string name="upselling_onboarding_entitlements_show_less">Pokaż mniej</string>
   <string name="upselling_onboarding_button_continue_free">Kontynuuj z planem Free</string>

@@ -43,9 +43,9 @@
   <string name="upselling_monthly_to_yearly_sidebar_title">Эканомія %s</string>
   <string name="upselling_monthly_to_yearly_title">Эканомце яшчэ больш са штогадовай аплатай</string>
   <string name="upselling_monthly_to_yearly_subtitle">Атрымайце скідку ў памеры %s</string>
-  <string name="upselling_monthly_to_yearly_you_currently_pay">You currently pay</string>
+  <string name="upselling_monthly_to_yearly_you_currently_pay">У цяперашні час плаціце</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">Тарыфны план на 12 месяцаў</string>
-  <string name="upselling_monthly_to_yearly_cta">Змяніце і зэканомце %s</string>
+  <string name="upselling_monthly_to_yearly_cta">Эканомія %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
   <string name="upselling_pu_generic_title">Палепшыце сваю прыватнасць у інтэрнэце з Proton Unlimited</string>
   <string name="upselling_pu_threat_protection_title">Абараніце свой уліковы запіс ад пагроз з дапамогай Proton Sentinel</string>

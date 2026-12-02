@@ -45,7 +45,7 @@
   <string name="upselling_monthly_to_yearly_subtitle">Zajistit si slevu na %s</string>
   <string name="upselling_monthly_to_yearly_you_currently_pay">V současné době platíte</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">12měsíční tarif</string>
-  <string name="upselling_monthly_to_yearly_cta">Změnit a uložit %s</string>
+  <string name="upselling_monthly_to_yearly_cta">Ušetřete %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
   <string name="upselling_pu_generic_title">Zvyšte úroveň svého online soukromí s Proton Unlimited</string>
   <string name="upselling_pu_threat_protection_title">Chraňte svůj účet před hrozbami pomocí programu Proton Sentinel</string>

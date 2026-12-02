@@ -33,19 +33,19 @@
   <string name="upselling_mailbox_plus_promo_renewal">%s за 1-й месяц, затем %s в месяц</string>
   <!-- Upselling: Unlimited -->
   <string name="upselling_unlimited_title">Перейти на Proton Unlimited</string>
-  <string name="upselling_do_not_show_again">Do not show again</string>
+  <string name="upselling_do_not_show_again">Больше не показывать</string>
   <string name="upselling_pu_choose_plan">Выберите свой тариф</string>
   <string name="upselling_pu_whats_included">Что включено</string>
   <string name="upselling_pu_cta">Подключить Proton Unlimited</string>
   <!-- Upselling: Monthly to Yearly -->
   <string name="upselling_monthly_to_yearly_row_title">Оплачивайте ежегодно и экономьте %s</string>
-  <string name="upselling_monthly_to_yearly_row_subtitle">Change your billing cycle</string>
+  <string name="upselling_monthly_to_yearly_row_subtitle">Смените платёжный цикл</string>
   <string name="upselling_monthly_to_yearly_sidebar_title">Сэкономьте %s</string>
-  <string name="upselling_monthly_to_yearly_title">Save big with annual billing</string>
+  <string name="upselling_monthly_to_yearly_title">Экономьте больше с годовой оплатой</string>
   <string name="upselling_monthly_to_yearly_subtitle">Зафиксируйте скидку на %s</string>
-  <string name="upselling_monthly_to_yearly_you_currently_pay">You currently pay</string>
-  <string name="upselling_monthly_to_yearly_yearly_plan">12-month plan</string>
-  <string name="upselling_monthly_to_yearly_cta">Смените план и сэкономьте %s</string>
+  <string name="upselling_monthly_to_yearly_you_currently_pay">Сейчас вы платите</string>
+  <string name="upselling_monthly_to_yearly_yearly_plan">Тариф на 12 месяцев</string>
+  <string name="upselling_monthly_to_yearly_cta">Сэкономить %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
   <string name="upselling_pu_generic_title">Повысьте уровень конфиденциальности онлайн с Proton Unlimited</string>
   <string name="upselling_pu_threat_protection_title">Защитите аккаунт от угроз с Proton Sentinel</string>

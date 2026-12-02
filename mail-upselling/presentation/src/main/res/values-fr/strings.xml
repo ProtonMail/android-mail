@@ -40,12 +40,12 @@
   <!-- Upselling: Monthly to Yearly -->
   <string name="upselling_monthly_to_yearly_row_title">Payez annuellement et économisez %s</string>
   <string name="upselling_monthly_to_yearly_row_subtitle">Modifiez votre cycle de facturation</string>
-  <string name="upselling_monthly_to_yearly_sidebar_title">Économisez %s </string>
+  <string name="upselling_monthly_to_yearly_sidebar_title">Économisez %s</string>
   <string name="upselling_monthly_to_yearly_title">Économisez davantage en optant pour la facturation annuelle</string>
   <string name="upselling_monthly_to_yearly_subtitle">Profitez d’une réduction sur %s</string>
   <string name="upselling_monthly_to_yearly_you_currently_pay">Vous payez actuellement</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">Abonnement de 12 mois</string>
-  <string name="upselling_monthly_to_yearly_cta">Modifiez et économisez %s</string>
+  <string name="upselling_monthly_to_yearly_cta">Économisez %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
   <string name="upselling_pu_generic_title">Protégez davantage votre vie privée en ligne avec Proton Unlimited</string>
   <string name="upselling_pu_threat_protection_title">Protégez votre compte contre les menaces avec Proton Sentinel</string>

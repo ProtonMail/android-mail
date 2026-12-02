@@ -45,7 +45,7 @@
   <string name="upselling_monthly_to_yearly_subtitle">Biztosítsa be a kedvezményt a(z) %s csomagra</string>
   <string name="upselling_monthly_to_yearly_you_currently_pay">Jelenleg ennyit fizet</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">12 hónapos csomag</string>
-  <string name="upselling_monthly_to_yearly_cta">Váltson, és takarítson meg %s-t</string>
+  <string name="upselling_monthly_to_yearly_cta">%s kedvezmény</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
   <string name="upselling_pu_generic_title">Bővítse tovább online adatvédelmét a Proton Unlimiteddel</string>
   <string name="upselling_pu_threat_protection_title">Védje fiókját a fenyegetésektől a Proton Sentinel segítségével</string>

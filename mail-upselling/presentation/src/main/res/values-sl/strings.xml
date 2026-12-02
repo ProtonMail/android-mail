@@ -33,7 +33,7 @@
   <string name="upselling_mailbox_plus_promo_renewal">%s za prvi mesec, nato %s na mesec</string>
   <!-- Upselling: Unlimited -->
   <string name="upselling_unlimited_title">Nadgradite na Proton Unlimited</string>
-  <string name="upselling_do_not_show_again">Do not show again</string>
+  <string name="upselling_do_not_show_again">Ne prikaži več</string>
   <string name="upselling_pu_choose_plan">Izberite svoj paket</string>
   <string name="upselling_pu_whats_included">Kaj je vključeno</string>
   <string name="upselling_pu_cta">Pridobite Proton Unlimited</string>
@@ -43,9 +43,9 @@
   <string name="upselling_monthly_to_yearly_sidebar_title">Prihranite %s</string>
   <string name="upselling_monthly_to_yearly_title">Prihranite več z letnim plačilom.</string>
   <string name="upselling_monthly_to_yearly_subtitle">Zagotovite si popust v višini %s.</string>
-  <string name="upselling_monthly_to_yearly_you_currently_pay">You currently pay</string>
+  <string name="upselling_monthly_to_yearly_you_currently_pay">Trenutno plačujete</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">12-mesečna naročnina</string>
-  <string name="upselling_monthly_to_yearly_cta">Spremenite paket in prihranite %s.</string>
+  <string name="upselling_monthly_to_yearly_cta">Prihrani %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
   <string name="upselling_pu_generic_title">Nadgradite svojo spletno zasebnost s Proton Unlimited</string>
   <string name="upselling_pu_threat_protection_title">Zaščitite svoj račun pred grožnjami s Proton Sentinel</string>

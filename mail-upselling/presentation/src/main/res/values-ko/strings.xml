@@ -33,19 +33,19 @@
   <string name="upselling_mailbox_plus_promo_renewal">첫 달 %s, 이후 매월 %s</string>
   <!-- Upselling: Unlimited -->
   <string name="upselling_unlimited_title">Proton Unlimited로 업그레이드</string>
-  <string name="upselling_do_not_show_again">Do not show again</string>
+  <string name="upselling_do_not_show_again">다시 보지 않기</string>
   <string name="upselling_pu_choose_plan">플랜을 선택하세요</string>
   <string name="upselling_pu_whats_included">포함된 항목</string>
   <string name="upselling_pu_cta">Proton Unlimited로 업그레이드</string>
   <!-- Upselling: Monthly to Yearly -->
   <string name="upselling_monthly_to_yearly_row_title">연간 결제로 %s를 절약하세요</string>
-  <string name="upselling_monthly_to_yearly_row_subtitle">Change your billing cycle</string>
+  <string name="upselling_monthly_to_yearly_row_subtitle">결제일 변경</string>
   <string name="upselling_monthly_to_yearly_sidebar_title">%s 절약</string>
-  <string name="upselling_monthly_to_yearly_title">Save big with annual billing</string>
+  <string name="upselling_monthly_to_yearly_title">연간 결제로 크게 절약하세요</string>
   <string name="upselling_monthly_to_yearly_subtitle">%s에 대한 할인을 확정하세요</string>
-  <string name="upselling_monthly_to_yearly_you_currently_pay">You currently pay</string>
-  <string name="upselling_monthly_to_yearly_yearly_plan">12-month plan</string>
-  <string name="upselling_monthly_to_yearly_cta">변경하고 %s 절약하세요</string>
+  <string name="upselling_monthly_to_yearly_you_currently_pay">현재 결제:</string>
+  <string name="upselling_monthly_to_yearly_yearly_plan">12개월 요금제</string>
+  <string name="upselling_monthly_to_yearly_cta">%s 절약</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
   <string name="upselling_pu_generic_title">Proton Unlimited로 더 나은 온라인 프라이버시를 경험하세요</string>
   <string name="upselling_pu_threat_protection_title">Proton Sentinel로 계정을 위협으로부터 보호하세요</string>

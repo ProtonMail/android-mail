@@ -45,7 +45,7 @@
   <string name="upselling_monthly_to_yearly_subtitle">Verzeker u van een korting op %s</string>
   <string name="upselling_monthly_to_yearly_you_currently_pay">U betaalt momenteel</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">Abonnement van 12 maanden</string>
-  <string name="upselling_monthly_to_yearly_cta">Wijzig en sla op %s</string>
+  <string name="upselling_monthly_to_yearly_cta">Bespaar %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
   <string name="upselling_pu_generic_title">Verbeter uw online privacy verder met Proton Unlimited</string>
   <string name="upselling_pu_threat_protection_title">Bescherm uw account tegen bedreigingen met Proton Sentinel</string>

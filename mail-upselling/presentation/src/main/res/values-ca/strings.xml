@@ -33,7 +33,7 @@
   <string name="upselling_mailbox_plus_promo_renewal">%s per al primer mes, després %s al mes</string>
   <!-- Upselling: Unlimited -->
   <string name="upselling_unlimited_title">Milloreu a Proton Unlimited</string>
-  <string name="upselling_do_not_show_again">No ho torneu a mostrar</string>
+  <string name="upselling_do_not_show_again">No ho tornis a mostrar</string>
   <string name="upselling_pu_choose_plan">Trieu un pla</string>
   <string name="upselling_pu_whats_included">Què s\'hi inclou</string>
   <string name="upselling_pu_cta">Aconseguiu el Proton Unlimited</string>
@@ -45,7 +45,7 @@
   <string name="upselling_monthly_to_yearly_subtitle">Assegureu-vos un descompte a %s</string>
   <string name="upselling_monthly_to_yearly_you_currently_pay">Actualment pagueu</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">pla de 12 mesos</string>
-  <string name="upselling_monthly_to_yearly_cta">Canviar i desar %s</string>
+  <string name="upselling_monthly_to_yearly_cta">Estalvieu el %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
   <string name="upselling_pu_generic_title">Aneu un pas més enllà en la privacitat en línia amb el Proton Unlimited</string>
   <string name="upselling_pu_threat_protection_title">Protegiu el compte d\'amenaces amb el Proton Sentinel</string>

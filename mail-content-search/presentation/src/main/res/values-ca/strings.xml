@@ -62,9 +62,9 @@
   <string name="content_search_recent_searches_title">Cerques de correu recents</string>
   <string name="content_search_clear_recent_searches">Neteja-ho tot</string>
   <string name="content_search_previously_found_title">Trobats anteriorment</string>
-  <string name="content_search_dismiss_recent_search_content_description">Suprimeix «%1$s» de les cerques recents</string>
+  <string name="content_search_dismiss_recent_search_content_description">Esborra «%1$s» de les cerques recents</string>
   <!-- Indexing progress -->
-  <string name="content_search_indexing_progress">S\'estan indexant els correus • %1$d%%</string>
+  <string name="content_search_indexing_progress">S\'està indexant el correu, %1$d%%</string>
   <string name="content_search_indexing_interrupted">S\'ha interromput la indexació • %1$d%%</string>
   <string name="content_search_indexing_progress_content_description">S\'està indexant el correu, %1$d%%</string>
   <string name="content_search_indexing_interrupted_content_description">S\'ha interromput la indexació, %1$d%%</string>

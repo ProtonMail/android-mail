@@ -33,19 +33,19 @@
   <string name="upselling_mailbox_plus_promo_renewal">%s ensimmäisen kuukauden ajan, sitten %s kuukaudessa</string>
   <!-- Upselling: Unlimited -->
   <string name="upselling_unlimited_title">Päivitä Proton Unlimited -tilaukseen</string>
-  <string name="upselling_do_not_show_again">Do not show again</string>
+  <string name="upselling_do_not_show_again">Älä näytä uudelleen</string>
   <string name="upselling_pu_choose_plan">Valitse tilauksesi</string>
   <string name="upselling_pu_whats_included">Sisältää</string>
   <string name="upselling_pu_cta">Hanki Proton Unlimited</string>
   <!-- Upselling: Monthly to Yearly -->
   <string name="upselling_monthly_to_yearly_row_title">Maksa vuosittain ja säästä %s</string>
-  <string name="upselling_monthly_to_yearly_row_subtitle">Change your billing cycle</string>
+  <string name="upselling_monthly_to_yearly_row_subtitle">Muuta laskutuskauttasi</string>
   <string name="upselling_monthly_to_yearly_sidebar_title">Säästä %s</string>
-  <string name="upselling_monthly_to_yearly_title">Save big with annual billing</string>
+  <string name="upselling_monthly_to_yearly_title">Säästä enemmän vuosilaskutuksella</string>
   <string name="upselling_monthly_to_yearly_subtitle">Lukitse alennus %s</string>
-  <string name="upselling_monthly_to_yearly_you_currently_pay">You currently pay</string>
+  <string name="upselling_monthly_to_yearly_you_currently_pay">Maksat tällä hetkellä</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">12 kuukauden tilaus</string>
-  <string name="upselling_monthly_to_yearly_cta">Vaihda ja säästä %s</string>
+  <string name="upselling_monthly_to_yearly_cta">Säästä %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
   <string name="upselling_pu_generic_title">Vie verkkoyksityisyyttäsi pidemmälle Proton Unlimitedilla</string>
   <string name="upselling_pu_threat_protection_title">Suojaa tilisi uhilta Proton Sentinelillä</string>

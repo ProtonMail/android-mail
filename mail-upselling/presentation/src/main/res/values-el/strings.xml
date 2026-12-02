@@ -45,7 +45,7 @@
   <string name="upselling_monthly_to_yearly_subtitle">Εξασφαλίστε μια έκπτωση στο %s</string>
   <string name="upselling_monthly_to_yearly_you_currently_pay">Αυτή τη στιγμή πληρώνετε</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">Πλάνο 12 μηνών</string>
-  <string name="upselling_monthly_to_yearly_cta">Αλλάξτε και εξοικονομήστε %s</string>
+  <string name="upselling_monthly_to_yearly_cta">Εξοικονομήστε %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
   <string name="upselling_pu_generic_title">Αναβαθμίστε την ιδιωτικότητά σας στο διαδίκτυο με το Proton Unlimited</string>
   <string name="upselling_pu_threat_protection_title">Προστατέψτε τον λογαριασμό σας από απειλές με το Proton Sentinel</string>

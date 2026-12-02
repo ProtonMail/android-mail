@@ -39,13 +39,13 @@
   <string name="upselling_pu_cta">取得 Proton Unlimited</string>
   <!-- Upselling: Monthly to Yearly -->
   <string name="upselling_monthly_to_yearly_row_title">按年付費，節省 %s</string>
-  <string name="upselling_monthly_to_yearly_row_subtitle">Change your billing cycle</string>
+  <string name="upselling_monthly_to_yearly_row_subtitle">變更帳單週期</string>
   <string name="upselling_monthly_to_yearly_sidebar_title">節省 %s</string>
-  <string name="upselling_monthly_to_yearly_title">Save big with annual billing</string>
+  <string name="upselling_monthly_to_yearly_title">按年付費，省下更多</string>
   <string name="upselling_monthly_to_yearly_subtitle">鎖定 %s 的折扣</string>
   <string name="upselling_monthly_to_yearly_you_currently_pay">您目前付款</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">12個月的方案</string>
-  <string name="upselling_monthly_to_yearly_cta">變更並節省 %s</string>
+  <string name="upselling_monthly_to_yearly_cta">節省 %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
   <string name="upselling_pu_generic_title">使用 Proton Unlimited 讓您的線上隱私更上一層樓</string>
   <string name="upselling_pu_threat_protection_title">使用 Proton Sentinel 保護您的帳號免受威脅</string>

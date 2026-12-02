@@ -43,9 +43,9 @@
   <string name="upselling_monthly_to_yearly_sidebar_title">Spar %s</string>
   <string name="upselling_monthly_to_yearly_title">Spar stort med årlig fakturering</string>
   <string name="upselling_monthly_to_yearly_subtitle">Lås rabatten på %s</string>
-  <string name="upselling_monthly_to_yearly_you_currently_pay">You currently pay</string>
+  <string name="upselling_monthly_to_yearly_you_currently_pay">Du betaler for øyeblikket</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">12 måneder</string>
-  <string name="upselling_monthly_to_yearly_cta">Endre og spar %s</string>
+  <string name="upselling_monthly_to_yearly_cta">Spar %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
   <string name="upselling_pu_generic_title">Ta personvernet ditt videre med Proton Unlimited</string>
   <string name="upselling_pu_threat_protection_title">Beskytt kontoen mot trusler med Proton Sentinel</string>

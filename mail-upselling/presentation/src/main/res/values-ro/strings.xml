@@ -45,7 +45,7 @@
   <string name="upselling_monthly_to_yearly_subtitle">Asigurați-vă o reducere la %s</string>
   <string name="upselling_monthly_to_yearly_you_currently_pay">Acum plătiți</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">Plan 12 luni</string>
-  <string name="upselling_monthly_to_yearly_cta">Modificare și salvare %s</string>
+  <string name="upselling_monthly_to_yearly_cta">Economisiți %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
   <string name="upselling_pu_generic_title">Îmbunătățiți-vă confidențialitatea online cu Proton Unlimited</string>
   <string name="upselling_pu_threat_protection_title">Protejați-vă contul de amenințări cu Proton Sentinel</string>

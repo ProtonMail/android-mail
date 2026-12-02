@@ -45,7 +45,7 @@
   <string name="upselling_monthly_to_yearly_subtitle">%sの割引を確定</string>
   <string name="upselling_monthly_to_yearly_you_currently_pay">現在の支払い方法</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">12か月プラン</string>
-  <string name="upselling_monthly_to_yearly_cta">変更して%s節約</string>
+  <string name="upselling_monthly_to_yearly_cta">%s節約</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
   <string name="upselling_pu_generic_title">Proton Unlimitedでオンラインプライバシーをさらに強化</string>
   <string name="upselling_pu_threat_protection_title">Proton Sentinelでアカウントを脅威から保護する</string>

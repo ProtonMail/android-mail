@@ -45,7 +45,7 @@
   <string name="upselling_monthly_to_yearly_subtitle">%s için indirim alın</string>
   <string name="upselling_monthly_to_yearly_you_currently_pay">Şu anda ödediğiniz</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">12 aylık tarife</string>
-  <string name="upselling_monthly_to_yearly_cta">Değiştir ve %s kazan</string>
+  <string name="upselling_monthly_to_yearly_cta">%s tasarruf et</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
   <string name="upselling_pu_generic_title">Proton Unlimited ile çevrim içi gizliliğinizi bir adım öteye taşıyın</string>
   <string name="upselling_pu_threat_protection_title">Proton Sentinel ile hesabınızı tehditlere karşı koruyun</string>

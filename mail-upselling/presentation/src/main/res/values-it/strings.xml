@@ -45,7 +45,7 @@
   <string name="upselling_monthly_to_yearly_subtitle">Blocca uno sconto su %s</string>
   <string name="upselling_monthly_to_yearly_you_currently_pay">Attualmente paghi</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">piano di 12 mesi</string>
-  <string name="upselling_monthly_to_yearly_cta">Cambia e risparmia il %s</string>
+  <string name="upselling_monthly_to_yearly_cta">Risparmia il %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
   <string name="upselling_pu_generic_title">Proteggi ulteriormente la tua privacy online con Proton Unlimited.</string>
   <string name="upselling_pu_threat_protection_title">Proteggi il tuo account dalle minacce con Proton Sentinel</string>
