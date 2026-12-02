@@ -25,12 +25,10 @@ import androidx.annotation.Keep
 import ch.protonmail.android.mailsettings.presentation.websettings.UpsellJsHelper.UpsellFoldersActionName
 import ch.protonmail.android.mailsettings.presentation.websettings.UpsellJsHelper.UpsellLabelsActionName
 import ch.protonmail.android.mailupselling.domain.model.UpsellingEntryPoint
-import ch.protonmail.android.mailupselling.presentation.model.UpsellingVisibility
 
 @Keep
 class WebSettingsJavaScriptInterface(
-    private val onUpsell: (UpsellingEntryPoint.Feature, UpsellingVisibility) -> Unit,
-    private val upsellingVisibility: UpsellingVisibility
+    private val onUpsell: (UpsellingEntryPoint.Feature) -> Unit
 ) {
 
     @JavascriptInterface
@@ -39,10 +37,10 @@ class WebSettingsJavaScriptInterface(
         Handler(Looper.getMainLooper()).post {
             when (message) {
                 UpsellLabelsActionName ->
-                    onUpsell(UpsellingEntryPoint.Feature.Folders, upsellingVisibility)
+                    onUpsell(UpsellingEntryPoint.Feature.Folders)
 
                 UpsellFoldersActionName ->
-                    onUpsell(UpsellingEntryPoint.Feature.Folders, upsellingVisibility)
+                    onUpsell(UpsellingEntryPoint.Feature.Folders)
             }
         }
     }

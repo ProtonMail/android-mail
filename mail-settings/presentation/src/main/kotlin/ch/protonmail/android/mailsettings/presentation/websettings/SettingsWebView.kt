@@ -27,15 +27,21 @@ import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
+import android.widget.Toast
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import ch.protonmail.android.mailsettings.presentation.R
 import ch.protonmail.android.mailsettings.presentation.websettings.UpsellJsHelper.UpsellInterfaceName
 import ch.protonmail.android.mailsettings.presentation.websettings.UpsellJsHelper.upsellJavascriptCode
 import ch.protonmail.android.mailupselling.domain.model.UpsellingEntryPoint
@@ -57,7 +63,8 @@ fun SettingWebView(
 ) {
 
     val isSystemInDarkTheme = isSystemInDarkTheme()
-    val isUpsellEligible = state.upsellingVisibility != UpsellingVisibility.Hidden
+    val context = LocalContext.current
+    val fallbackText = stringResource(R.string.upselling_upgrade_plan_generic)
 
     // Resolve system theme only if the URL contains the placeholder
     val resolvedUrl = remember(state) {
@@ -69,8 +76,19 @@ fun SettingWebView(
         }
     }
 
+    val currentVisibility by rememberUpdatedState(state.upsellingVisibility)
+    val currentOnUpsell by rememberUpdatedState(onUpsell)
+
     val jsInterface = remember {
-        WebSettingsJavaScriptInterface(onUpsell, state.upsellingVisibility)
+        WebSettingsJavaScriptInterface { entryPoint ->
+            when (val visibility = currentVisibility) {
+                is UpsellingVisibility.Hidden ->
+                    Toast.makeText(context, fallbackText, Toast.LENGTH_SHORT).show()
+
+                is UpsellingVisibility.Promotional -> currentOnUpsell(entryPoint, visibility)
+                is UpsellingVisibility.Normal -> currentOnUpsell(entryPoint, visibility)
+            }
+        }
     }
 
     val client = remember(state) {
@@ -79,10 +97,8 @@ fun SettingWebView(
             override fun onPageFinished(view: WebView?, url: String?) {
                 super.onPageFinished(view, url)
 
-                if (isUpsellEligible) {
-                    // Evaluate custom JS to make the Upsell compatible with the existing iOS support from the webview.
-                    view?.evaluateJavascript(upsellJavascriptCode, null)
-                }
+                // Evaluate custom JS to make the Upsell compatible with the existing iOS support from the webview.
+                view?.evaluateJavascript(upsellJavascriptCode, null)
             }
 
             override fun onReceivedSslError(
@@ -159,9 +175,7 @@ fun SettingWebView(
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                         it.settings.isAlgorithmicDarkeningAllowed = true
                     }
-                    if (isUpsellEligible) {
-                        it.addJavascriptInterface(jsInterface, UpsellInterfaceName)
-                    }
+                    it.addJavascriptInterface(jsInterface, UpsellInterfaceName)
 
                     val cookieManager = CookieManager.getInstance()
                     cookieManager.setAcceptThirdPartyCookies(it, true)
