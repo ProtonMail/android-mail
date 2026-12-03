@@ -131,7 +131,14 @@ class GetMessageBodyWithClickableLinks @Inject constructor(
         /**
          * Exclude links that are in the description of an <a> tag
          */
-        private const val NEGATIVE_LOOKAHEAD = """(?![^<]*</a>)"""
+        private const val NEGATIVE_LOOKAHEAD_IN_ANCHOR = """(?![^<]*</a>)"""
+
+        /**
+         * Exclude links that are inside an html tag, e.g. an attribute value that does not directly
+         * follow the opening quote, such as `href="\n\n https://proton.me\n"` (common in newsletters).
+         * Such a link is followed by a closing '>' before any '<'.
+         */
+        private const val NEGATIVE_LOOKAHEAD_IN_TAG = """(?![^<>]*>)"""
 
         /**
          * Pattern to match urls in a block of text
@@ -145,7 +152,8 @@ class GetMessageBodyWithClickableLinks @Inject constructor(
             .append(DOMAIN)
             .append(")")
             .append(PATH)
-            .append(NEGATIVE_LOOKAHEAD)
+            .append(NEGATIVE_LOOKAHEAD_IN_ANCHOR)
+            .append(NEGATIVE_LOOKAHEAD_IN_TAG)
             .toString()
     }
 }
