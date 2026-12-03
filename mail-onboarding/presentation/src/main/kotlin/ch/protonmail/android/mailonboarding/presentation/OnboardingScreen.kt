@@ -159,7 +159,7 @@ private fun OnboardingScreen(
 
     var isSwipingToUpsellingPage by remember { mutableStateOf(false) }
 
-    LaunchedEffect(pagerState, viewCount) {
+    LaunchedEffect(pagerState, viewCount, isEligibleForUpselling) {
         snapshotFlow {
             Triple(pagerState.currentPage, pagerState.targetPage, viewCount)
         }
