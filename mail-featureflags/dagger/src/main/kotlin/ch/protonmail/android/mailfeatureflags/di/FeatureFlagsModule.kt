@@ -83,6 +83,7 @@ import ch.protonmail.android.mailfeatureflags.domain.model.MonthlyToYearlyUpsell
 import ch.protonmail.android.mailfeatureflags.domain.model.MonthlyToYearlyUpsellOptOut
 import ch.protonmail.android.mailfeatureflags.domain.model.NpsEnabledInApp
 import ch.protonmail.android.mailfeatureflags.domain.model.NpsUserTargeted
+import ch.protonmail.android.mailfeatureflags.domain.model.OnboardingUpsellExperiment
 import ch.protonmail.android.mailfeatureflags.domain.model.OnboardingUpsellingEnabled
 import ch.protonmail.android.mailfeatureflags.domain.model.PlusToUnlimitedUpsellExperiment
 import ch.protonmail.android.mailfeatureflags.domain.model.PlusToUnlimitedUpsellOptOut
@@ -276,6 +277,11 @@ object FeatureFlagsModule {
     @IntoSet
     @Singleton
     fun provideObdnUpsellEnabledDefinition(): FeatureFlagDefinition = OnboardingUpsellingEnabled
+
+    @Provides
+    @IntoSet
+    @Singleton
+    fun provideOnboardingUpsellExperimentDef(): FeatureFlagDefinition = OnboardingUpsellExperiment
 
     @Provides
     @IntoSet

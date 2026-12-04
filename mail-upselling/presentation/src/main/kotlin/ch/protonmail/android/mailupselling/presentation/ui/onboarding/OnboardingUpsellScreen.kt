@@ -62,6 +62,7 @@ import ch.protonmail.android.design.compose.theme.ProtonTheme
 import ch.protonmail.android.mailupselling.presentation.R
 import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingPlanUpgradeUiModel
 import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingPlanUpgradesListUiModel
+import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingUpsellLayout
 import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingUpsellState
 import ch.protonmail.android.mailupselling.presentation.ui.UpsellingLayoutValues
 import ch.protonmail.android.mailupselling.presentation.viewmodel.OnboardingUpsellViewModel
@@ -69,7 +70,7 @@ import ch.protonmail.android.uicomponents.BottomNavigationBarSpacer
 import ch.protonmail.android.uicomponents.bottomsheet.BottomSheetAnimatedContent
 
 @Composable
-fun OnboardingUpsellScreen(onDismiss: () -> Unit, onError: (String) -> Unit) {
+fun OnboardingUpsellScreen(actions: OnboardingUpsellScreen.Actions) {
     val viewModel = hiltViewModel<OnboardingUpsellViewModel>()
     val state by viewModel.state.collectAsStateWithLifecycle()
 
@@ -77,9 +78,15 @@ fun OnboardingUpsellScreen(onDismiss: () -> Unit, onError: (String) -> Unit) {
     LaunchedEffect(state) {
         when (val current = state) {
             is OnboardingUpsellState.Error,
-            is OnboardingUpsellState.UnsupportedFlow -> onDismiss()
+            is OnboardingUpsellState.UnsupportedFlow -> actions.onDismiss()
 
-            is OnboardingUpsellState.Data -> viewModel.onPlansShown(current)
+            is OnboardingUpsellState.Data ->
+                if (current.layout is OnboardingUpsellLayout.SingleOffer) {
+                    actions.onOpenSingleOffer()
+                } else {
+                    viewModel.onPlansShown(current)
+                }
+
             is OnboardingUpsellState.Loading -> Unit
         }
     }
@@ -88,21 +95,25 @@ fun OnboardingUpsellScreen(onDismiss: () -> Unit, onError: (String) -> Unit) {
         state = state,
         loadingState = OnboardingUpsellState.Loading,
         errorStates = setOf(OnboardingUpsellState.Error, OnboardingUpsellState.UnsupportedFlow),
-        animationKey = { state is OnboardingUpsellState.Data }
+        animationKey = { it is OnboardingUpsellState.Data && it.layout !is OnboardingUpsellLayout.SingleOffer }
     ) { currentState ->
         when (currentState) {
-            is OnboardingUpsellState.Data -> OnboardingUpsellScreen(
-                state = currentState,
-                onDismiss = onDismiss,
-                paidPlanActions = PaidPlanCardContent.Actions(
-                    onDismiss = onDismiss,
-                    onError = onError,
-                    onUpgradeAttempt = viewModel::recordUpgradeAttempt,
-                    onSuccess = viewModel::recordUpgradeSuccess
+            is OnboardingUpsellState.Data -> if (currentState.layout !is OnboardingUpsellLayout.SingleOffer) {
+                OnboardingUpsellScreen(
+                    state = currentState,
+                    onDismiss = actions.onDismiss,
+                    paidPlanActions = PaidPlanCardContent.Actions(
+                        onDismiss = actions.onDismiss,
+                        onError = actions.onError,
+                        onUpgradeAttempt = viewModel::recordUpgradeAttempt,
+                        onSuccess = viewModel::recordUpgradeSuccess
+                    )
                 )
-            )
+            } else {
+                OnboardingUpsellLoadingScreen(actions.onDismiss)
+            }
 
-            is OnboardingUpsellState.Loading -> OnboardingUpsellLoadingScreen(onDismiss)
+            is OnboardingUpsellState.Loading -> OnboardingUpsellLoadingScreen(actions.onDismiss)
 
             is OnboardingUpsellState.Error,
             is OnboardingUpsellState.UnsupportedFlow -> {
@@ -281,7 +292,8 @@ fun OnboardingUpsellScreenPreview() {
                         OnboardingUpsellPreviewData.unlimitedYearly,
                         OnboardingUpsellPreviewData.freePlan
                     )
-                )
+                ),
+                OnboardingUpsellLayout.PlanCards
             ),
             onDismiss = {},
             paidPlanActions = PaidPlanCardContent.Actions(
@@ -305,3 +317,12 @@ fun OnboardingUpsellLoadingScreenPreview() {
 
 private const val YEARLY_TAB_INDEX = 0
 private const val MONTHLY_TAB_INDEX = 1
+
+object OnboardingUpsellScreen {
+
+    data class Actions(
+        val onDismiss: () -> Unit,
+        val onOpenSingleOffer: () -> Unit,
+        val onError: (String) -> Unit
+    )
+}

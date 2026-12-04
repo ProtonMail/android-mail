@@ -70,6 +70,7 @@ internal class PlanUpgradeIconUiMapper @Inject constructor() {
                 UpsellingEntryPoint.Feature.ByoeStorage,
                 UpsellingEntryPoint.Feature.ByoeConnectionLimit -> R.drawable.illustration_upselling_byoe_storage
 
+                UpsellingEntryPoint.Feature.PostOnboarding,
                 UpsellingEntryPoint.Feature.PlusUnlimited,
                 UpsellingEntryPoint.Feature.Sidebar,
                 UpsellingEntryPoint.Feature.Navbar -> R.drawable.illustration_upselling_mailbox

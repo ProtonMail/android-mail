@@ -33,6 +33,7 @@ import ch.protonmail.android.mailupselling.domain.model.PlanUpgradeCycle
 import ch.protonmail.android.mailupselling.domain.usecase.ResolvePlanBeforeUpgrade
 import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingPlanUpgradeUiModel
 import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingPlanUpgradesListUiModel
+import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingUpsellLayout
 import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingUpsellState
 import ch.protonmail.android.mailupselling.presentation.model.planupgrades.PlanUpgradeInstanceUiModel
 import ch.protonmail.android.mailupselling.presentation.model.planupgrades.PlanUpgradeVariant
@@ -93,7 +94,8 @@ internal class OnboardingUpsellTelemetryTrackerTest {
             OnboardingPlanUpgradesListUiModel(
                 monthlyPlans = emptyList(),
                 yearlyPlans = listOf(unlimitedYearly, mailPlusYearly)
-            )
+            ),
+            OnboardingUpsellLayout.PlanCards
         )
 
         // When
@@ -124,7 +126,7 @@ internal class OnboardingUpsellTelemetryTrackerTest {
         upsellEntryPoint = UpsellEntryPoint.POST_ONBOARDING,
         planBeforeUpgrade = "free",
         modalVariant = modalVariant,
-        upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailAndroidV7UpsellPlanExperiment"),
+        upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailMobileOnboardingUpsellExperiment"),
         promoCampaign = promoCampaign
     )
 }

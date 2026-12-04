@@ -22,22 +22,32 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import arrow.core.getOrElse
 import ch.protonmail.android.design.compose.viewmodel.stopTimeoutMillis
+import ch.protonmail.android.mailcommon.domain.coroutines.AppScope
 import ch.protonmail.android.mailevents.domain.AppEventBroadcaster
 import ch.protonmail.android.mailevents.domain.model.AppEvent
 import ch.protonmail.android.mailfeatureflags.domain.annotation.IsOnboardingUpsellEnabled
 import ch.protonmail.android.mailfeatureflags.domain.model.FeatureFlag
 import ch.protonmail.android.mailsession.domain.model.hasSubscription
+import ch.protonmail.android.mailsession.domain.repository.EventLoopRepository
 import ch.protonmail.android.mailsession.domain.usecase.ObservePrimaryUser
+import ch.protonmail.android.mailsession.domain.usecase.ObservePrimaryUserId
+import ch.protonmail.android.mailupselling.domain.model.OnboardingUpsellVariant
 import ch.protonmail.android.mailupselling.domain.usecase.GetOnboardingPlanUpgrades
+import ch.protonmail.android.mailupselling.domain.usecase.GetOnboardingUpsellVariant
+import ch.protonmail.android.mailupselling.domain.usecase.ResetPlanUpgradesCache
 import ch.protonmail.android.mailupselling.presentation.OnboardingUpsellingReducer
 import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingPlanUpgradeUiModel
 import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingUpsellOperation.OnboardingUpsellEvent
 import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingUpsellState
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import me.proton.core.domain.entity.UserId
 import javax.inject.Inject
 
 @HiltViewModel
@@ -45,10 +55,17 @@ internal class OnboardingUpsellViewModel @Inject constructor(
     observePrimaryUser: ObservePrimaryUser,
     private val onboardingUpsellReducer: OnboardingUpsellingReducer,
     private val getOnboardingPlanUpgrades: GetOnboardingPlanUpgrades,
+    private val getOnboardingUpsellVariant: GetOnboardingUpsellVariant,
     @IsOnboardingUpsellEnabled private val isUpsellEnabled: FeatureFlag<Boolean>,
     private val appEventBroadcaster: AppEventBroadcaster,
-    private val telemetryTracker: OnboardingUpsellTelemetryTracker
+    private val telemetryTracker: OnboardingUpsellTelemetryTracker,
+    private val observePrimaryUserId: ObservePrimaryUserId,
+    private val eventLoopRepository: EventLoopRepository,
+    private val resetPlanUpgradesCache: ResetPlanUpgradesCache,
+    @AppScope private val appScope: CoroutineScope
 ) : ViewModel() {
+
+    private val variantByUser = mutableMapOf<UserId, OnboardingUpsellVariant>()
 
     val state: StateFlow<OnboardingUpsellState> = observePrimaryUser()
         .mapLatest { userResult ->
@@ -78,8 +95,9 @@ internal class OnboardingUpsellViewModel @Inject constructor(
 
             appEventBroadcaster.emit(AppEvent.SubscriptionOnboardingShown)
 
+            val variant = variantByUser.getOrPut(userId) { getOnboardingUpsellVariant(userId) }
             onboardingUpsellReducer.newStateFrom(
-                OnboardingUpsellEvent.DataLoaded(userId, productDetails)
+                OnboardingUpsellEvent.DataLoaded(userId, productDetails, variant)
             )
         }
         .stateIn(
@@ -93,4 +111,10 @@ internal class OnboardingUpsellViewModel @Inject constructor(
     fun recordUpgradeAttempt(plan: OnboardingPlanUpgradeUiModel.Paid) = telemetryTracker.recordUpgradeAttempt(plan)
 
     fun recordUpgradeSuccess(plan: OnboardingPlanUpgradeUiModel.Paid) = telemetryTracker.recordUpgradeSuccess(plan)
+
+    fun onPurchaseSuccess() = appScope.launch {
+        val userId = observePrimaryUserId().first() ?: return@launch
+        eventLoopRepository.triggerAndWait(userId)
+        resetPlanUpgradesCache()
+    }
 }

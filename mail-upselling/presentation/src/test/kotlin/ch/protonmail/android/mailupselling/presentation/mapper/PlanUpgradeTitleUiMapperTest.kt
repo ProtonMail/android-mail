@@ -144,6 +144,23 @@ internal class PlanUpgradeTitleUiMapperTest {
     }
 
     @Test
+    fun `should map the post onboarding intro offer to the promo title with its price`() {
+        // When
+        val actual = mapper.toUiModel(
+            initialPrice = initialPrice,
+            upsellingEntryPoint = UpsellingEntryPoint.Feature.PostOnboarding,
+            variant = PlanUpgradeVariant.IntroductoryPrice,
+            theme = null
+        )
+
+        // Then
+        val expected = PlanUpgradeTitleUiModel(
+            TextUiModel(R.string.upselling_mailbox_plus_promo_title, initialPrice.highlightedPrice.getShorthandFormat())
+        )
+        assertEquals(expected, actual)
+    }
+
+    @Test
     fun `should map to the theme title when a theme is given`() {
         // Given
         val theme = UpsellContentTheme.Drive

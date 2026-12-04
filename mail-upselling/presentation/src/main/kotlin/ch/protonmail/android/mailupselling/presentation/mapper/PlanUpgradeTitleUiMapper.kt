@@ -63,6 +63,7 @@ internal class PlanUpgradeTitleUiMapper @Inject constructor() {
             UpsellingEntryPoint.Feature.Snooze -> R.string.upselling_snooze_plus_title
             UpsellingEntryPoint.Feature.ByoeStorage -> R.string.upselling_byoe_storage_title
             UpsellingEntryPoint.Feature.ByoeConnectionLimit -> R.string.upselling_byoe_connection_limit_title
+            UpsellingEntryPoint.Feature.PostOnboarding,
             UpsellingEntryPoint.Feature.PlusUnlimited,
             UpsellingEntryPoint.Feature.Sidebar,
             UpsellingEntryPoint.Feature.Navbar -> if (variant == PlanUpgradeVariant.IntroductoryPrice) {
@@ -72,12 +73,13 @@ internal class PlanUpgradeTitleUiMapper @Inject constructor() {
             }
         }
 
-        val isNavbarOrSidebar = upsellingEntryPoint in listOf(
+        val showsPriceInTitle = upsellingEntryPoint in listOf(
             UpsellingEntryPoint.Feature.Navbar,
-            UpsellingEntryPoint.Feature.Sidebar
+            UpsellingEntryPoint.Feature.Sidebar,
+            UpsellingEntryPoint.Feature.PostOnboarding
         )
 
-        val textUiModel = if (isNavbarOrSidebar && variant == PlanUpgradeVariant.IntroductoryPrice) {
+        val textUiModel = if (showsPriceInTitle && variant == PlanUpgradeVariant.IntroductoryPrice) {
             TextUiModel.TextResWithArgs(stringResource, listOf(initialPrice.highlightedPrice.getShorthandFormat()))
         } else {
             TextUiModel(stringResource)

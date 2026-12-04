@@ -25,9 +25,14 @@ import ch.protonmail.android.mailcommon.domain.model.DataError
 import ch.protonmail.android.mailevents.domain.AppEventBroadcaster
 import ch.protonmail.android.mailevents.domain.model.AppEvent
 import ch.protonmail.android.mailfeatureflags.domain.model.FeatureFlag
+import ch.protonmail.android.mailsession.domain.repository.EventLoopRepository
 import ch.protonmail.android.mailsession.domain.usecase.ObservePrimaryUser
+import ch.protonmail.android.mailsession.domain.usecase.ObservePrimaryUserId
+import ch.protonmail.android.mailupselling.domain.model.OnboardingUpsellVariant
 import ch.protonmail.android.mailupselling.domain.usecase.GetOnboardingPlanUpgrades
 import ch.protonmail.android.mailupselling.domain.usecase.GetOnboardingPlansError
+import ch.protonmail.android.mailupselling.domain.usecase.GetOnboardingUpsellVariant
+import ch.protonmail.android.mailupselling.domain.usecase.ResetPlanUpgradesCache
 import ch.protonmail.android.mailupselling.presentation.OnboardingUpsellingReducer
 import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingUpsellOperation.OnboardingUpsellEvent
 import ch.protonmail.android.test.utils.rule.MainDispatcherRule
@@ -40,6 +45,8 @@ import io.mockk.every
 import io.mockk.just
 import io.mockk.mockk
 import io.mockk.runs
+import io.mockk.verify
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import me.proton.android.core.payment.domain.model.ProductOfferDetail
@@ -55,18 +62,36 @@ internal class OnboardingUpsellViewModelTest {
     private val observePrimaryUser = mockk<ObservePrimaryUser>()
     private val reducer = mockk<OnboardingUpsellingReducer>(relaxed = true)
     private val getOnboardingPlanUpgrades = mockk<GetOnboardingPlanUpgrades>()
+    private val getOnboardingUpsellVariant = mockk<GetOnboardingUpsellVariant> {
+        coEvery { this@mockk(any()) } returns OnboardingUpsellVariant.FreeVisible
+    }
     private val appEventBroadcaster = mockk<AppEventBroadcaster>()
 
     private val isUpsellEnabled = mockk<FeatureFlag<Boolean>>()
     private val telemetryTracker = mockk<OnboardingUpsellTelemetryTracker>()
+    private val observePrimaryUserId = mockk<ObservePrimaryUserId> {
+        every { this@mockk() } returns flowOf(UserTestData.Primary.userId)
+    }
+    private val eventLoopRepository = mockk<EventLoopRepository> {
+        coEvery { triggerAndWait(any()) } just runs
+    }
+    private val resetPlanUpgradesCache = mockk<ResetPlanUpgradesCache> {
+        every { this@mockk() } just runs
+    }
+    private val appScope = CoroutineScope(mainDispatcherRule.testDispatcher)
 
     private fun viewModel() = OnboardingUpsellViewModel(
         observePrimaryUser,
         reducer,
         getOnboardingPlanUpgrades,
+        getOnboardingUpsellVariant,
         isUpsellEnabled,
         appEventBroadcaster,
-        telemetryTracker
+        telemetryTracker,
+        observePrimaryUserId,
+        eventLoopRepository,
+        resetPlanUpgradesCache,
+        appScope
     )
 
     @AfterTest
@@ -156,7 +181,11 @@ internal class OnboardingUpsellViewModelTest {
         }
 
         // Then
-        coVerify { reducer.newStateFrom(OnboardingUpsellEvent.DataLoaded(user.userId, expectedList)) }
+        coVerify {
+            reducer.newStateFrom(
+                OnboardingUpsellEvent.DataLoaded(user.userId, expectedList, OnboardingUpsellVariant.FreeVisible)
+            )
+        }
         confirmVerified(reducer)
     }
 
@@ -178,5 +207,42 @@ internal class OnboardingUpsellViewModelTest {
         // Then
         coVerify(exactly = 1) { appEventBroadcaster.emit(AppEvent.SubscriptionOnboardingShown) }
         confirmVerified(appEventBroadcaster)
+    }
+
+    @Test
+    fun `should read the variant once when the user updates`() = runTest {
+        // Given
+        val user = UserTestData.Primary.copy(subscribed = 0)
+        val expectedList = listOf<ProductOfferDetail>(mockk())
+        every { observePrimaryUser() } returns flowOf(user.right(), user.copy(usedSpace = 1L).right())
+        coEvery { appEventBroadcaster.emit(any()) } just runs
+        coEvery { getOnboardingPlanUpgrades(user.userId) } returns expectedList.right()
+        coEvery { isUpsellEnabled.get() } returns true
+
+        // When
+        viewModel().state.test {
+            cancelAndIgnoreRemainingEvents()
+        }
+
+        // Then
+        coVerify(exactly = 1) { getOnboardingUpsellVariant(user.userId) }
+        coVerify(exactly = 2) {
+            reducer.newStateFrom(
+                OnboardingUpsellEvent.DataLoaded(user.userId, expectedList, OnboardingUpsellVariant.FreeVisible)
+            )
+        }
+    }
+
+    @Test
+    fun `refreshes the account and clears the plans cache after a purchase`() = runTest {
+        // Given
+        every { observePrimaryUser() } returns flowOf(null)
+
+        // When
+        viewModel().onPurchaseSuccess().join()
+
+        // Then
+        coVerify { eventLoopRepository.triggerAndWait(UserTestData.Primary.userId) }
+        verify { resetPlanUpgradesCache() }
     }
 }

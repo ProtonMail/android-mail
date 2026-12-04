@@ -27,9 +27,10 @@ import ch.protonmail.android.navigation.model.Destination
 fun NavGraphBuilder.addOnboarding(
     exitAction: () -> Unit,
     onUpsellingError: (String) -> Unit,
+    onOpenSingleOffer: () -> Unit,
     onExploreGmail: (ByoeTreatment) -> Unit
 ) {
     composable(route = Destination.Screen.Onboarding.MainScreen.route) {
-        OnboardingScreen(OnboardingScreen.Actions(exitAction, onUpsellingError, onExploreGmail))
+        OnboardingScreen(OnboardingScreen.Actions(exitAction, onUpsellingError, onOpenSingleOffer, onExploreGmail))
     }
 }

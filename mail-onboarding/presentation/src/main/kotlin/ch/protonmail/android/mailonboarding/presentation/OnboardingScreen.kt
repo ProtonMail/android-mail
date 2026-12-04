@@ -75,7 +75,13 @@ fun OnboardingScreen(actions: OnboardingScreen.Actions, viewModel: OnboardingVie
                     viewModel.submit(OnboardingAction.PageShown(ByoeOnboardingStep.Upsell))
                 }
             }
-            OnboardingUpsellScreen(exitAction, actions.onUpsellingError)
+            OnboardingUpsellScreen(
+                OnboardingUpsellScreen.Actions(
+                    onDismiss = exitAction,
+                    onOpenSingleOffer = actions.onOpenSingleOffer,
+                    onError = actions.onUpsellingError
+                )
+            )
         }
 
         hasCompletedOnboarding && state is OnboardingState.NoUpsell -> exitAction()
@@ -234,6 +240,7 @@ object OnboardingScreen {
     data class Actions(
         val exitAction: () -> Unit,
         val onUpsellingError: (String) -> Unit,
+        val onOpenSingleOffer: () -> Unit,
         val onExploreGmail: (ByoeTreatment) -> Unit
     )
 }

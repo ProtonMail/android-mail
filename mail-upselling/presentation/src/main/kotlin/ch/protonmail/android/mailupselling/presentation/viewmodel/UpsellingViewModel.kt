@@ -30,6 +30,7 @@ import ch.protonmail.android.mailevents.domain.AppEventBroadcaster
 import ch.protonmail.android.mailevents.domain.model.AppEvent
 import ch.protonmail.android.mailfeatureflags.domain.annotation.IsSdkUpgradesPurchaseEnabled
 import ch.protonmail.android.mailfeatureflags.domain.model.FeatureFlag
+import ch.protonmail.android.mailfeatureflags.domain.model.OnboardingUpsellExperiment
 import ch.protonmail.android.mailfeatureflags.domain.model.PlusToUnlimitedUpsellExperiment
 import ch.protonmail.android.mailfeatureflags.domain.model.UpsellPlanExperiment
 import ch.protonmail.android.mailsession.domain.model.gainedSubscriptionSince
@@ -154,10 +155,10 @@ internal class UpsellingViewModel @Inject constructor(
         get() = currentVariant?.toOfferId()
 
     private val experimentFlagKey
-        get() = if (entryPoint == UpsellingEntryPoint.Feature.PlusUnlimited) {
-            PlusToUnlimitedUpsellExperiment.key
-        } else {
-            UpsellPlanExperiment.key
+        get() = when (entryPoint) {
+            UpsellingEntryPoint.Feature.PlusUnlimited -> PlusToUnlimitedUpsellExperiment.key
+            UpsellingEntryPoint.Feature.PostOnboarding -> OnboardingUpsellExperiment.key
+            else -> UpsellPlanExperiment.key
         }
 
     val entryPoint = savedStateHandle
@@ -378,6 +379,7 @@ internal class UpsellingViewModel @Inject constructor(
             UpsellingEntryPoint.Feature.ByoeStorage -> UpsellEntryPoint.MAILBOX_TOP_BAR
             // The SDK has no BYOE connection limit entry point yet, so this reuses the top bar one.
             UpsellingEntryPoint.Feature.ByoeConnectionLimit -> UpsellEntryPoint.MAILBOX_TOP_BAR
+            UpsellingEntryPoint.Feature.PostOnboarding -> UpsellEntryPoint.POST_ONBOARDING
         }
     }
 

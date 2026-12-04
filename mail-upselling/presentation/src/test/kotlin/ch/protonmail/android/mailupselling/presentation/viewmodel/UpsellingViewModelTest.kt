@@ -285,6 +285,38 @@ internal class UpsellingViewModelTest {
     }
 
     @Test
+    fun `should report the onboarding experiment flag for the onboarding single offer`() = runTest {
+        // Given
+        every {
+            savedStateHandle.get<String>(UpsellingEntryPointKey)
+        } returns Json.encodeToString<UpsellingEntryPoint>(UpsellingEntryPoint.Feature.PostOnboarding)
+        every {
+            savedStateHandle.get<String>(UpsellingTriggerKey)
+        } returns Json.encodeToString(UpsellingTrigger.PostOnboarding)
+        coEvery { observePlanUpgrades(UpsellingEntryPoint.Feature.PostOnboarding) } returns flowOf(listOf(mockk()))
+        coEvery { upsellingContentReducer.newStateFrom(any()) } returns mockk<UpsellingScreenContentState.Data> {
+            every { plans } returns mockk { every { variant } returns PlanUpgradeVariant.Normal.MailPlus }
+        }
+
+        // When
+        viewModel().state.test { awaitItem() }
+
+        // Then
+        coVerify(exactly = 1) {
+            recordUpsellShown(
+                UserIdTestData.userId,
+                GeneralDimensions(
+                    upsellEntryPoint = UpsellEntryPoint.POST_ONBOARDING,
+                    planBeforeUpgrade = "free",
+                    modalVariant = UpsellModalVariant.COMPARISON_PLUS,
+                    upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailMobileOnboardingUpsellExperiment"),
+                    promoCampaign = null
+                )
+            )
+        }
+    }
+
+    @Test
     fun `should return loading error when plans fetching returns an empty list`() = runTest {
         // Given
         coEvery { observePlanUpgrades(any()) } returns flowOf(emptyList())

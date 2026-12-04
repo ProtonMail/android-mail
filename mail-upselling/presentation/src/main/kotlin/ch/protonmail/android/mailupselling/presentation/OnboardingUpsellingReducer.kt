@@ -18,7 +18,14 @@
 
 package ch.protonmail.android.mailupselling.presentation
 
+import arrow.core.getOrElse
+import ch.protonmail.android.mailupselling.domain.model.OnboardingUpsellVariant
+import ch.protonmail.android.mailupselling.domain.model.PlanUpgradeCycle
+import ch.protonmail.android.mailupselling.domain.model.PlanUpgradePlanType
 import ch.protonmail.android.mailupselling.presentation.mapper.OnboardingPlanUpgradeUiMapper
+import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingPlanUpgradeUiModel
+import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingPlanUpgradesListUiModel
+import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingUpsellLayout
 import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingUpsellOperation
 import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingUpsellOperation.OnboardingUpsellEvent
 import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingUpsellState
@@ -38,17 +45,42 @@ internal class OnboardingUpsellingReducer @Inject constructor(
     }
 
     private suspend fun reducePlansListToNewState(operation: OnboardingUpsellEvent.DataLoaded): OnboardingUpsellState {
-        val uiModel = mapper.toUiModel(operation.productDetails)
+        val uiModel = mapper.toUiModel(operation.productDetails).getOrElse {
+            return OnboardingUpsellState.Error
+        }
 
-        return uiModel.fold(
-            ifLeft = {
-                OnboardingUpsellState.Error
-            },
-            ifRight = {
-                OnboardingUpsellState.Data(it)
-            }
-        )
+        return when (operation.variant) {
+            OnboardingUpsellVariant.Control -> OnboardingUpsellState.Data(uiModel, OnboardingUpsellLayout.PlanCards)
+            OnboardingUpsellVariant.FreeVisible -> OnboardingUpsellState.Data(
+                uiModel,
+                OnboardingUpsellLayout.PlanPicker(
+                    defaultCycle = PlanUpgradeCycle.Yearly,
+                    preselectedPlan = PlanUpgradePlanType.Free,
+                    recommendedPlan = null
+                )
+            )
+
+            OnboardingUpsellVariant.FreeVisibleIntro -> OnboardingUpsellState.Data(
+                uiModel.withPlanFirst(PlanUpgradePlanType.MailPlus),
+                OnboardingUpsellLayout.PlanPicker(
+                    defaultCycle = PlanUpgradeCycle.Monthly,
+                    preselectedPlan = PlanUpgradePlanType.MailPlus,
+                    recommendedPlan = PlanUpgradePlanType.MailPlus
+                )
+            )
+
+            OnboardingUpsellVariant.SingleOffer ->
+                OnboardingUpsellState.Data(uiModel, OnboardingUpsellLayout.SingleOffer)
+        }
     }
+
+    private fun OnboardingPlanUpgradesListUiModel.withPlanFirst(planType: PlanUpgradePlanType) = copy(
+        monthlyPlans = monthlyPlans.withPlanFirst(planType),
+        yearlyPlans = yearlyPlans.withPlanFirst(planType)
+    )
+
+    private fun List<OnboardingPlanUpgradeUiModel>.withPlanFirst(planType: PlanUpgradePlanType) =
+        sortedByDescending { it is OnboardingPlanUpgradeUiModel.Paid && it.planType == planType }
 
     private fun reduceErrorEvent(event: OnboardingUpsellEvent.LoadingError) = when (event) {
         OnboardingUpsellEvent.LoadingError.NoUserId -> OnboardingUpsellState.Error

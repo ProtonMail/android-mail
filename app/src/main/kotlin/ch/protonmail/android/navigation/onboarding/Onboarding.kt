@@ -43,7 +43,7 @@ fun Onboarding(actions: Onboarding.Actions, modifier: Modifier = Modifier) {
         navController = navController,
         startDestination = Destination.Screen.Onboarding.MainScreen.route
     ) {
-        addOnboarding(exitAction, actions.onUpsellingError, actions.onExploreGmail)
+        addOnboarding(exitAction, actions.onUpsellingError, actions.onOpenSingleOffer, actions.onExploreGmail)
     }
 }
 
@@ -52,6 +52,7 @@ object Onboarding {
     data class Actions(
         val onExitOnboarding: () -> Unit,
         val onUpsellingError: (String) -> Unit,
+        val onOpenSingleOffer: () -> Unit,
         val onExploreGmail: (ByoeTreatment) -> Unit
     )
 }

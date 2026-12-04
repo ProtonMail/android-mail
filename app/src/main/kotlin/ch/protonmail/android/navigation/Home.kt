@@ -696,6 +696,19 @@ fun Home(
         }
     }
 
+    val openOnboardingSingleOffer = {
+        preventBottomSheetDismissal = false
+        dismissBottomSheet {
+            navController.navigate(
+                Screen.FeatureUpselling(
+                    UpsellingEntryPoint.Feature.PostOnboarding,
+                    UpsellingVisibility.Normal.MailPlus,
+                    UpsellingTrigger.PostOnboarding
+                )
+            )
+        }
+    }
+
     // The NPS sheet draws its gradient and drag handle itself, over the whole sheet.
     val isNpsSheet = bottomSheetType is BottomSheetType.Nps
 
@@ -727,6 +740,7 @@ fun Home(
                         onUpsellingError = {
                             showErrorSnackbar(it)
                         },
+                        onOpenSingleOffer = openOnboardingSingleOffer,
                         onExploreGmail = { treatment ->
                             preventBottomSheetDismissal = false
                             // Navigating recomposes the sheet, which would block it from hiding halfway.
@@ -740,11 +754,14 @@ fun Home(
                 }
 
                 is BottomSheetType.OnboardingUpsell -> OnboardingUpsellScreen(
-                    onDismiss = {
-                        onBottomSheetDismissed()
-                        preventBottomSheetDismissal = false
-                    },
-                    onError = { showErrorSnackbar(it) }
+                    actions = OnboardingUpsellScreen.Actions(
+                        onDismiss = {
+                            onBottomSheetDismissed()
+                            preventBottomSheetDismissal = false
+                        },
+                        onOpenSingleOffer = openOnboardingSingleOffer,
+                        onError = { showErrorSnackbar(it) }
+                    )
                 ).also {
                     preventBottomSheetDismissal = true
                 }

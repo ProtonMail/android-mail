@@ -21,10 +21,14 @@ package ch.protonmail.android.mailupselling.presentation.reducer
 import arrow.core.Either
 import arrow.core.left
 import arrow.core.right
+import ch.protonmail.android.mailupselling.domain.model.OnboardingUpsellVariant
+import ch.protonmail.android.mailupselling.domain.model.PlanUpgradeCycle
+import ch.protonmail.android.mailupselling.domain.model.PlanUpgradePlanType
 import ch.protonmail.android.mailupselling.presentation.OnboardingUpsellingReducer
 import ch.protonmail.android.mailupselling.presentation.mapper.OnboardingPlanUpgradeUiMapper
 import ch.protonmail.android.mailupselling.presentation.mapper.PlanMappingError
 import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingPlanUpgradesListUiModel
+import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingUpsellLayout
 import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingUpsellOperation
 import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingUpsellOperation.OnboardingUpsellEvent
 import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingUpsellState
@@ -67,13 +71,31 @@ internal class OnboardingUpsellingReducerTest(
         @Parameterized.Parameters(name = "{0}")
         fun data(): Collection<Array<Any>> = listOf(
             arrayOf(
-                "returns data state when mapping succeeds",
+                "returns plan cards when the variant is control",
                 OnboardingUpsellEvent.DataLoaded(
                     UserId("user-id"),
-                    listOf(mockk(), mockk())
+                    listOf(mockk(), mockk()),
+                    OnboardingUpsellVariant.Control
                 ),
                 expectedUiModel.right(),
-                OnboardingUpsellState.Data(expectedUiModel)
+                OnboardingUpsellState.Data(expectedUiModel, OnboardingUpsellLayout.PlanCards)
+            ),
+            arrayOf(
+                "returns the plan picker with free preselected when the variant is free visible",
+                OnboardingUpsellEvent.DataLoaded(
+                    UserId("user-id"),
+                    listOf(mockk(), mockk()),
+                    OnboardingUpsellVariant.FreeVisible
+                ),
+                expectedUiModel.right(),
+                OnboardingUpsellState.Data(
+                    expectedUiModel,
+                    OnboardingUpsellLayout.PlanPicker(
+                        defaultCycle = PlanUpgradeCycle.Yearly,
+                        preselectedPlan = PlanUpgradePlanType.Free,
+                        recommendedPlan = null
+                    )
+                )
             ),
             arrayOf(
                 "returns unsupported flow state when paid user",
@@ -103,7 +125,8 @@ internal class OnboardingUpsellingReducerTest(
                 "returns error state when mapping fails (invalid)",
                 OnboardingUpsellEvent.DataLoaded(
                     UserId("user-id"),
-                    listOf(mockk(), mockk())
+                    listOf(mockk(), mockk()),
+                    OnboardingUpsellVariant.Control
                 ),
                 PlanMappingError.InvalidList.left(),
                 OnboardingUpsellState.Error
@@ -112,7 +135,8 @@ internal class OnboardingUpsellingReducerTest(
                 "returns error state when mapping fails (empty list)",
                 OnboardingUpsellEvent.DataLoaded(
                     UserId("user-id"),
-                    listOf(mockk(), mockk())
+                    listOf(mockk(), mockk()),
+                    OnboardingUpsellVariant.Control
                 ),
                 PlanMappingError.EmptyList.left(),
                 OnboardingUpsellState.Error

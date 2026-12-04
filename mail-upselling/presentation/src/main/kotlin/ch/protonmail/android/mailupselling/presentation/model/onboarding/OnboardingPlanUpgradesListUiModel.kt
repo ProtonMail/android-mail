@@ -18,7 +18,18 @@
 
 package ch.protonmail.android.mailupselling.presentation.model.onboarding
 
+import ch.protonmail.android.mailupselling.presentation.model.planupgrades.PlanUpgradeInstanceUiModel
+
 internal data class OnboardingPlanUpgradesListUiModel(
     val monthlyPlans: List<OnboardingPlanUpgradeUiModel>,
     val yearlyPlans: List<OnboardingPlanUpgradeUiModel>
-)
+) {
+
+    val yearlyDiscountRate: Int?
+        get() = yearlyPlans
+            .filterIsInstance<OnboardingPlanUpgradeUiModel.Paid>()
+            .map { it.planInstance }
+            .filterIsInstance<PlanUpgradeInstanceUiModel.Standard>()
+            .mapNotNull { it.discountRate }
+            .maxOrNull()
+}

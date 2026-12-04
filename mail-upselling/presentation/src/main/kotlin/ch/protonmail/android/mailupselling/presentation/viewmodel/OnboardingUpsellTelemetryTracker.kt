@@ -21,7 +21,7 @@ package ch.protonmail.android.mailupselling.presentation.viewmodel
 import ch.protonmail.android.mailcommon.domain.coroutines.AppScope
 import ch.protonmail.android.mailfeatureflags.domain.annotation.IsSdkUpgradesPurchaseEnabled
 import ch.protonmail.android.mailfeatureflags.domain.model.FeatureFlag
-import ch.protonmail.android.mailfeatureflags.domain.model.UpsellPlanExperiment
+import ch.protonmail.android.mailfeatureflags.domain.model.OnboardingUpsellExperiment
 import ch.protonmail.android.mailsession.domain.usecase.ObservePrimaryUserId
 import ch.protonmail.android.mailtelemetry.domain.model.GeneralDimensions
 import ch.protonmail.android.mailtelemetry.domain.model.PlanSpecificDimensions
@@ -101,7 +101,7 @@ internal class OnboardingUpsellTelemetryTracker @Inject constructor(
         upsellEntryPoint = UpsellEntryPoint.POST_ONBOARDING,
         planBeforeUpgrade = planBeforeUpgrade.await(),
         modalVariant = modalVariant,
-        upsellExperimentFlag = UpsellExperimentFlag(flagName = UpsellPlanExperiment.key),
+        upsellExperimentFlag = UpsellExperimentFlag(flagName = OnboardingUpsellExperiment.key),
         promoCampaign = promoCampaign
     )
 

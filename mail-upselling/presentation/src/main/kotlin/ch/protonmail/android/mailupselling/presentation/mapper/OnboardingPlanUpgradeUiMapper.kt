@@ -87,7 +87,7 @@ internal class OnboardingPlanUpgradeUiMapper @Inject constructor(
         val variant = planUpgradeMapper.resolveVariant(
             monthlyPlan,
             yearlyPlan,
-            UpsellingEntryPoint.PostOnboarding
+            UpsellingEntryPoint.Feature.PostOnboarding
         )
 
         val (monthlyUiModel, yearlyUiModel) = planInstanceUiMapper.toUiModel(

@@ -79,6 +79,7 @@ internal class PlanUpgradeDescriptionUiMapper @Inject constructor() {
             UpsellingEntryPoint.Feature.ByoeConnectionLimit ->
                 R.string.upselling_byoe_connection_limit_description_override
 
+            UpsellingEntryPoint.Feature.PostOnboarding,
             UpsellingEntryPoint.Feature.PlusUnlimited,
             UpsellingEntryPoint.Feature.Sidebar,
             UpsellingEntryPoint.Feature.Navbar -> if (variant == PlanUpgradeVariant.IntroductoryPrice) {

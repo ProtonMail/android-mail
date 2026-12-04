@@ -42,6 +42,16 @@ data object OnboardingUpsellingEnabled : FeatureFlagDefinition(
     defaultValue = true
 )
 
+data object OnboardingUpsellExperiment : FeatureFlagDefinition(
+    key = "MailMobileOnboardingUpsellExperiment",
+    name = "Onboarding upsell A/B/C/D test",
+    category = FeatureFlagCategory.Upselling,
+    description = "MailMobileOnboardingUpsellExperiment: picks the onboarding upsell screen. " +
+        "Control = A, SingleOffer = B, FreeVisible = C, FreeVisibleIntro = D.",
+    defaultValue = false,
+    variants = listOf("Control", "SingleOffer", "FreeVisible", "FreeVisibleIntro")
+)
+
 data object MailBlackFriday2026Enabled : FeatureFlagDefinition(
     key = "MailMobileBlackFriday2026Wave1",
     name = "Enable BF 26 (Wave 1)",

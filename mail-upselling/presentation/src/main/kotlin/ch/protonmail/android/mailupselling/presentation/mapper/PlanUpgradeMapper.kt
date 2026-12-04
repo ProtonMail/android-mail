@@ -167,7 +167,7 @@ internal class PlanUpgradeMapper @Inject constructor(
         any { it.metadata.planName == PlanUpgradeIds.UnlimitedPlanId }
 
     private fun UpsellingEntryPoint.supportsHeaderVariants() = when (this) {
-        UpsellingEntryPoint.PostOnboarding,
+        UpsellingEntryPoint.Feature.PostOnboarding,
         UpsellingEntryPoint.Feature.PlusUnlimited,
         UpsellingEntryPoint.Feature.Sidebar,
         UpsellingEntryPoint.Feature.Navbar -> false // Keep social proof off for the time being

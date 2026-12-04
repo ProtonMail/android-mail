@@ -18,6 +18,7 @@
 
 package ch.protonmail.android.mailupselling.presentation.model.onboarding
 
+import ch.protonmail.android.mailupselling.domain.model.OnboardingUpsellVariant
 import ch.protonmail.android.mailupselling.domain.model.UpsellingEntryPoint
 import me.proton.android.core.payment.domain.model.ProductOfferDetail
 import me.proton.core.domain.entity.UserId
@@ -30,7 +31,8 @@ internal sealed interface OnboardingUpsellState {
     data object UnsupportedFlow : OnboardingUpsellState
 
     data class Data(
-        val planUiModels: OnboardingPlanUpgradesListUiModel
+        val planUiModels: OnboardingPlanUpgradesListUiModel,
+        val layout: OnboardingUpsellLayout
     ) : OnboardingUpsellState
 }
 
@@ -41,7 +43,8 @@ sealed interface OnboardingUpsellOperation {
         data class DataLoaded(
             val userId: UserId,
             val productDetails: List<ProductOfferDetail>,
-            val upsellingEntryPoint: UpsellingEntryPoint = UpsellingEntryPoint.PostOnboarding
+            val variant: OnboardingUpsellVariant,
+            val upsellingEntryPoint: UpsellingEntryPoint = UpsellingEntryPoint.Feature.PostOnboarding
         ) : OnboardingUpsellEvent
 
         sealed interface LoadingError : OnboardingUpsellEvent {

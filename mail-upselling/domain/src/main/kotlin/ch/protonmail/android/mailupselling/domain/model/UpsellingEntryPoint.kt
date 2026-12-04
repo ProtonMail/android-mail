@@ -78,7 +78,8 @@ sealed interface UpsellingEntryPoint {
         /** The Gmail connection page, when a free user at the connection limit taps "Upgrade to connect". */
         @Serializable
         data object ByoeConnectionLimit : Feature
-    }
 
-    object PostOnboarding : UpsellingEntryPoint
+        @Serializable
+        data object PostOnboarding : Feature
+    }
 }
