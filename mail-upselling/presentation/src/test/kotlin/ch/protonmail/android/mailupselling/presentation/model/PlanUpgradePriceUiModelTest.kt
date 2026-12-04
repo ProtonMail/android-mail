@@ -70,51 +70,51 @@ class PlanUpgradePriceUiModelTest {
     @Test
     fun `getFullFormat with currency shows code format for whole numbers`() {
         val model = PlanUpgradePriceUiModel(BigDecimal(54.0), "USD")
-        assertEquals("USD 54", model.getFullFormat())
+        assertEquals("USD\u00A054", model.getFullFormat())
     }
 
     @Test
     fun `getFullFormat with currency shows code format for decimal numbers`() {
         val model = PlanUpgradePriceUiModel(BigDecimal(54.99), "USD")
-        assertEquals("USD 54.99", model.getFullFormat())
+        assertEquals("USD\u00A054.99", model.getFullFormat())
     }
 
     @Test
     fun `getFullFormat with unknown currency code works correctly`() {
         val model = PlanUpgradePriceUiModel(BigDecimal(42.75), "XYZ")
-        assertEquals("XYZ 42.75", model.getFullFormat())
+        assertEquals("XYZ\u00A042.75", model.getFullFormat())
     }
 
     @Test
     fun `getFullFormatWithCents keeps two decimals for whole numbers`() {
         val model = PlanUpgradePriceUiModel(BigDecimal("5.00"), "USD")
-        assertEquals("USD 5.00", model.getFullFormatWithCents())
+        assertEquals("USD\u00A05.00", model.getFullFormatWithCents())
     }
 
     @Test
     fun `getFullFormatWithCents keeps two decimals for decimal numbers`() {
         val model = PlanUpgradePriceUiModel(BigDecimal("6.49"), "USD")
-        assertEquals("USD 6.49", model.getFullFormatWithCents())
+        assertEquals("USD\u00A06.49", model.getFullFormatWithCents())
     }
 
     @Test
     fun `formatting works correctly for zero amount`() {
         val model = PlanUpgradePriceUiModel(BigDecimal(0.0), "USD")
         assertEquals("$0", model.getShorthandFormat())
-        assertEquals("USD 0", model.getFullFormat())
+        assertEquals("USD\u00A00", model.getFullFormat())
     }
 
     @Test
     fun `formatting works correctly for large whole numbers`() {
         val model = PlanUpgradePriceUiModel(BigDecimal(1000.0), "USD")
         assertEquals("$1,000", model.getShorthandFormat())
-        assertEquals("USD 1,000", model.getFullFormat())
+        assertEquals("USD\u00A01,000", model.getFullFormat())
     }
 
     @Test
     fun `formatting works correctly for small decimal numbers`() {
         val model = PlanUpgradePriceUiModel(BigDecimal(0.99), "USD")
         assertEquals("$0.99", model.getShorthandFormat())
-        assertEquals("USD 0.99", model.getFullFormat())
+        assertEquals("USD\u00A00.99", model.getFullFormat())
     }
 }

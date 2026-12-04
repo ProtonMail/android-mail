@@ -30,10 +30,13 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -47,10 +50,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -206,6 +213,7 @@ private fun MonthlyToYearlyUpsellBottomSheetContent(
         modifier = Modifier
             .fillMaxWidth()
             .background(UpsellingLayoutValues.backgroundGradient)
+            .verticalScroll(rememberScrollState())
             .navigationBarsPadding(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -320,14 +328,15 @@ private fun PriceRow(
     }
     val borderModifier = if (isSelected) Modifier.border(values.outlinedCardSelectedBorderStroke, shape) else Modifier
     val secondaryColor = UpsellingLayoutValues.MonthlyToYearly.secondaryTextColor
+    val badgeFits = LocalDensity.current.fontScale < UpsellingLayoutValues.MonthlyToYearly.maxBadgeFontScale
 
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(UpsellingLayoutValues.MonthlyToYearly.priceRowHeight)
+            .heightIn(min = UpsellingLayoutValues.MonthlyToYearly.priceRowHeight)
             .background(containerColor, shape)
             .then(borderModifier)
-            .padding(horizontal = ProtonDimens.Spacing.Large),
+            .padding(horizontal = ProtonDimens.Spacing.Large, vertical = ProtonDimens.Spacing.Standard),
         horizontalArrangement = Arrangement.spacedBy(ProtonDimens.Spacing.Standard),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -337,11 +346,15 @@ private fun PriceRow(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
+                modifier = Modifier.weight(1f, fill = false),
                 text = name,
-                style = ProtonTheme.typography.bodyLarge,
+                style = ProtonTheme.typography.bodyLarge.copy(
+                    hyphens = Hyphens.Auto,
+                    lineBreak = LineBreak.Paragraph
+                ),
                 color = values.planNameColor
             )
-            if (badge != null) {
+            if (badge != null && badgeFits) {
                 Text(
                     modifier = Modifier
                         .background(values.discountTagBackground, values.discountBadgeShape)
@@ -349,7 +362,8 @@ private fun PriceRow(
                     text = badge,
                     style = ProtonTheme.typography.labelMediumNorm,
                     fontWeight = FontWeight.Bold,
-                    color = values.discountTagTextColor
+                    color = values.discountTagTextColor,
+                    maxLines = 1
                 )
             }
         }
@@ -432,6 +446,20 @@ private fun MonthlyToYearlyUpsellSheetPreview(
     ProtonTheme {
         MonthlyToYearlyUpsellBottomSheetContent(
             offer = offer,
+            actions = MonthlyToYearlyUpsellBottomSheet.Actions.Empty,
+            onError = {}
+        )
+    }
+}
+
+@Preview(name = "de", locale = "de")
+@Preview(name = "fr", locale = "fr")
+@Preview(name = "nl", locale = "nl")
+@Composable
+private fun MonthlyToYearlyLongPlanNamePreview() {
+    ProtonTheme {
+        MonthlyToYearlyUpsellBottomSheetContent(
+            offer = UpsellingContentPreviewData.MonthlyToYearlyPlusOffer,
             actions = MonthlyToYearlyUpsellBottomSheet.Actions.Empty,
             onError = {}
         )

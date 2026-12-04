@@ -42,9 +42,9 @@ data class PlanUpgradePriceUiModel(
         }
     }
 
-    fun getFullFormat(): String = "$currencyCode ${formatAmount(rawAmount, minimumFractionDigits = 0)}"
+    fun getFullFormat(): String = "$currencyCode$NBSP${formatAmount(rawAmount, minimumFractionDigits = 0)}"
 
-    fun getFullFormatWithCents(): String = "$currencyCode ${formatAmount(rawAmount, minimumFractionDigits = 2)}"
+    fun getFullFormatWithCents(): String = "$currencyCode$NBSP${formatAmount(rawAmount, minimumFractionDigits = 2)}"
 
     private fun formatAmount(amount: BigDecimal, minimumFractionDigits: Int): String {
         val format = NumberFormat.getNumberInstance(Locale.getDefault())
@@ -61,5 +61,11 @@ data class PlanUpgradePriceUiModel(
         } catch (_: Exception) {
             null
         }
+    }
+
+    private companion object {
+
+        // Non-breaking space, keeps the currency code and the amount on the same line
+        const val NBSP = "\u00A0"
     }
 }

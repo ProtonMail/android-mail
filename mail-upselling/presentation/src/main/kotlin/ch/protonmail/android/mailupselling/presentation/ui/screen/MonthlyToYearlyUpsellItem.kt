@@ -95,6 +95,8 @@ private fun MonthlyToYearlyUpsellItem(
 
 @Preview(name = "Monthly to yearly upsell item", showBackground = true, uiMode = UI_MODE_NIGHT_NO)
 @Preview(name = "Monthly to yearly upsell item - dark", showBackground = true, uiMode = UI_MODE_NIGHT_YES)
+@Preview(name = "Monthly to yearly upsell item - pl", showBackground = true, locale = "pl")
+@Preview(name = "Monthly to yearly upsell item - es-419", showBackground = true, locale = "b+es+419")
 @Composable
 private fun MonthlyToYearlyUpsellItemPreview() {
     ProtonInvertedTheme {

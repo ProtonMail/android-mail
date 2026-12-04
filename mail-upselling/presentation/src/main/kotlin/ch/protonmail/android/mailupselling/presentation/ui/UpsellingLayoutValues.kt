@@ -186,6 +186,7 @@ object UpsellingLayoutValues {
 
         val illustrationHeight = 110.dp
         val priceRowHeight = 68.dp
+        const val maxBadgeFontScale = 1.5f
         val dragHandleColor = Color.White.copy(alpha = 0.3f)
         val pricingDividerColor = Color.White.copy(alpha = 0.12f)
         val secondaryTextColor = Color.White.copy(alpha = 0.7f)
