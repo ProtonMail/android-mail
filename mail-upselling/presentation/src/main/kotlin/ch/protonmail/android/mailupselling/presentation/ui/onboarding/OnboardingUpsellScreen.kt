@@ -23,6 +23,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -45,8 +46,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -59,6 +60,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ch.protonmail.android.design.compose.component.ProtonHorizontallyCenteredProgress
 import ch.protonmail.android.design.compose.theme.ProtonDimens
 import ch.protonmail.android.design.compose.theme.ProtonTheme
+import ch.protonmail.android.mailupselling.domain.model.PlanUpgradeCycle
 import ch.protonmail.android.mailupselling.presentation.R
 import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingPlanUpgradeUiModel
 import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingPlanUpgradesListUiModel
@@ -101,12 +103,15 @@ fun OnboardingUpsellScreen(actions: OnboardingUpsellScreen.Actions) {
             is OnboardingUpsellState.Data -> if (currentState.layout !is OnboardingUpsellLayout.SingleOffer) {
                 OnboardingUpsellScreen(
                     state = currentState,
-                    onDismiss = actions.onDismiss,
                     paidPlanActions = PaidPlanCardContent.Actions(
                         onDismiss = actions.onDismiss,
                         onError = actions.onError,
                         onUpgradeAttempt = viewModel::recordUpgradeAttempt,
-                        onSuccess = viewModel::recordUpgradeSuccess
+                        onSuccess = { plan ->
+                            viewModel.recordUpgradeSuccess(plan)
+                            viewModel.onPurchaseSuccess()
+                            actions.onPurchased()
+                        }
                     )
                 )
             } else {
@@ -165,17 +170,39 @@ private fun OnboardingUpsellLoadingScreen(onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun OnboardingUpsellScreen(
-    state: OnboardingUpsellState.Data,
-    onDismiss: () -> Unit,
-    paidPlanActions: PaidPlanCardContent.Actions
-) {
-    var selectedTabIndex by remember { mutableIntStateOf(YEARLY_TAB_INDEX) }
+private fun OnboardingUpsellScreen(state: OnboardingUpsellState.Data, paidPlanActions: PaidPlanCardContent.Actions) {
+    OnboardingPlansLayout(
+        planUiModels = state.planUiModels,
+        initialCycle = PlanUpgradeCycle.Yearly,
+        onDismiss = paidPlanActions.onDismiss,
+        bottomBar = {}
+    ) { plans ->
+        plans.forEach { plan ->
+            when (plan) {
+                is OnboardingPlanUpgradeUiModel.Free -> FreePlanCard(plan, paidPlanActions.onDismiss)
+                is OnboardingPlanUpgradeUiModel.Paid -> PaidPlanCardContent(plan, paidPlanActions)
+            }
+        }
 
-    val plans = when (selectedTabIndex) {
-        YEARLY_TAB_INDEX -> state.planUiModels.yearlyPlans
-        MONTHLY_TAB_INDEX -> state.planUiModels.monthlyPlans
-        else -> return
+        BottomNavigationBarSpacer()
+    }
+}
+
+@Composable
+private fun OnboardingPlansLayout(
+    planUiModels: OnboardingPlanUpgradesListUiModel,
+    initialCycle: PlanUpgradeCycle,
+    onDismiss: () -> Unit,
+    bottomBar: @Composable (List<OnboardingPlanUpgradeUiModel>) -> Unit,
+    content: @Composable ColumnScope.(List<OnboardingPlanUpgradeUiModel>) -> Unit
+) {
+    val cycles = listOf(initialCycle) + PlanUpgradeCycle.entries.filter { it != initialCycle }
+    var selectedCycle by rememberSaveable { mutableStateOf(initialCycle) }
+    val selectedTabIndex = cycles.indexOf(selectedCycle)
+
+    val plans = when (selectedCycle) {
+        PlanUpgradeCycle.Yearly -> planUiModels.yearlyPlans
+        PlanUpgradeCycle.Monthly -> planUiModels.monthlyPlans
     }
 
     Column(
@@ -235,43 +262,39 @@ private fun OnboardingUpsellScreen(
             },
             divider = { HorizontalDivider(color = ProtonTheme.colors.borderNorm) }
         ) {
-            Tab(
-                selected = selectedTabIndex == YEARLY_TAB_INDEX,
-                onClick = { selectedTabIndex = YEARLY_TAB_INDEX },
-                text = {
-                    Text(
-                        text = stringResource(R.string.upselling_onboarding_choose_plan_yearly),
-                        color = ProtonTheme.colors.brandPlus20,
-                        style = ProtonTheme.typography.titleSmall
-                    )
-                }
-            )
-            Tab(
-                selected = selectedTabIndex == MONTHLY_TAB_INDEX,
-                onClick = { selectedTabIndex = MONTHLY_TAB_INDEX },
-                text = {
-                    Text(
-                        text = stringResource(R.string.upselling_onboarding_choose_plan_monthly),
-                        color = ProtonTheme.colors.brandPlus20,
-                        style = ProtonTheme.typography.titleSmall
-                    )
-                }
-            )
+            cycles.forEach { cycle ->
+                Tab(
+                    selected = cycle == selectedCycle,
+                    onClick = { selectedCycle = cycle },
+                    text = {
+                        Text(
+                            text = cycleTabText(cycle, planUiModels.yearlyDiscountRate),
+                            color = ProtonTheme.colors.brandPlus20,
+                            style = ProtonTheme.typography.titleSmall
+                        )
+                    }
+                )
+            }
         }
 
         Column(
-            modifier = Modifier.verticalScroll(rememberScrollState())
+            modifier = Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
         ) {
-            plans.forEach { plan ->
-                when (plan) {
-                    is OnboardingPlanUpgradeUiModel.Free -> FreePlanCard(plan, onDismiss)
-                    is OnboardingPlanUpgradeUiModel.Paid -> PaidPlanCardContent(plan, paidPlanActions)
-                }
-            }
-
-            BottomNavigationBarSpacer()
+            content(plans)
         }
+
+        bottomBar(plans)
     }
+}
+
+@Composable
+private fun cycleTabText(cycle: PlanUpgradeCycle, yearlyDiscountRate: Int?) = when {
+    cycle == PlanUpgradeCycle.Monthly -> stringResource(R.string.upselling_onboarding_choose_plan_monthly)
+    yearlyDiscountRate != null ->
+        stringResource(R.string.upselling_onboarding_choose_plan_yearly_discount, yearlyDiscountRate)
+    else -> stringResource(R.string.upselling_onboarding_choose_plan_yearly)
 }
 
 @Composable
@@ -280,28 +303,8 @@ private fun OnboardingUpsellScreen(
 fun OnboardingUpsellScreenPreview() {
     ProtonTheme {
         OnboardingUpsellScreen(
-            OnboardingUpsellState.Data(
-                OnboardingPlanUpgradesListUiModel(
-                    monthlyPlans = listOf(
-                        OnboardingUpsellPreviewData.mailPlusMonthly,
-                        OnboardingUpsellPreviewData.unlimitedMonthly,
-                        OnboardingUpsellPreviewData.freePlan
-                    ),
-                    yearlyPlans = listOf(
-                        OnboardingUpsellPreviewData.mailPlusYearly,
-                        OnboardingUpsellPreviewData.unlimitedYearly,
-                        OnboardingUpsellPreviewData.freePlan
-                    )
-                ),
-                OnboardingUpsellLayout.PlanCards
-            ),
-            onDismiss = {},
-            paidPlanActions = PaidPlanCardContent.Actions(
-                onDismiss = {},
-                onError = {},
-                onUpgradeAttempt = {},
-                onSuccess = {}
-            )
+            OnboardingUpsellPreviewData.dataState(OnboardingUpsellLayout.PlanCards),
+            paidPlanActions = PaidPlanCardContent.Actions.Empty
         )
     }
 }
@@ -315,14 +318,13 @@ fun OnboardingUpsellLoadingScreenPreview() {
     }
 }
 
-private const val YEARLY_TAB_INDEX = 0
-private const val MONTHLY_TAB_INDEX = 1
 
 object OnboardingUpsellScreen {
 
     data class Actions(
         val onDismiss: () -> Unit,
         val onOpenSingleOffer: () -> Unit,
+        val onPurchased: () -> Unit,
         val onError: (String) -> Unit
     )
 }

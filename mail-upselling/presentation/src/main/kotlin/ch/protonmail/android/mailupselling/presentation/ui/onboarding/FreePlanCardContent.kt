@@ -19,8 +19,10 @@
 package ch.protonmail.android.mailupselling.presentation.ui.onboarding
 
 import android.content.res.Configuration
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -45,8 +47,37 @@ import ch.protonmail.android.mailupselling.presentation.model.onboarding.Onboard
 
 @Composable
 internal fun FreePlanCard(plan: OnboardingPlanUpgradeUiModel.Free, onDismiss: () -> Unit) {
+    FreePlanCardBody(plan, border = null, contentModifier = Modifier) {
+        ProtonSolidButton(
+            modifier = Modifier
+                .padding(top = ProtonDimens.Spacing.Standard)
+                .padding(vertical = ProtonDimens.Spacing.Large)
+                .height(MailDimens.onboardingBottomButtonHeight)
+                .fillMaxWidth(),
+            onClick = onDismiss,
+            shape = ProtonTheme.shapes.huge
+        ) {
+            Text(
+                text = stringResource(R.string.upselling_onboarding_button_continue_free),
+                style = ProtonTheme.typography.titleMedium,
+                color = ProtonTheme.colors.textInverted,
+                maxLines = 1,
+                overflow = TextOverflow.MiddleEllipsis
+            )
+        }
+    }
+}
+
+@Composable
+private fun FreePlanCardBody(
+    plan: OnboardingPlanUpgradeUiModel.Free,
+    border: BorderStroke?,
+    contentModifier: Modifier,
+    footer: @Composable ColumnScope.() -> Unit
+) {
     Card(
         shape = ProtonTheme.shapes.huge,
+        border = border,
         modifier = Modifier
             .fillMaxWidth()
             .padding(ProtonDimens.Spacing.Large)
@@ -62,7 +93,7 @@ internal fun FreePlanCard(plan: OnboardingPlanUpgradeUiModel.Free, onDismiss: ()
         )
     ) {
         Column(
-            modifier = Modifier.padding(ProtonDimens.Spacing.ExtraLarge),
+            modifier = contentModifier.padding(ProtonDimens.Spacing.ExtraLarge),
             verticalArrangement = Arrangement.spacedBy(ProtonDimens.Spacing.Compact)
         ) {
             Text(
@@ -83,23 +114,7 @@ internal fun FreePlanCard(plan: OnboardingPlanUpgradeUiModel.Free, onDismiss: ()
 
             ExpandableFeatureList(plan.entitlements)
 
-            ProtonSolidButton(
-                modifier = Modifier
-                    .padding(top = ProtonDimens.Spacing.Standard)
-                    .padding(vertical = ProtonDimens.Spacing.Large)
-                    .height(MailDimens.onboardingBottomButtonHeight)
-                    .fillMaxWidth(),
-                onClick = onDismiss,
-                shape = ProtonTheme.shapes.huge
-            ) {
-                Text(
-                    text = stringResource(R.string.upselling_onboarding_button_continue_free),
-                    style = ProtonTheme.typography.titleMedium,
-                    color = ProtonTheme.colors.textInverted,
-                    maxLines = 1,
-                    overflow = TextOverflow.MiddleEllipsis
-                )
-            }
+            footer()
         }
     }
 }

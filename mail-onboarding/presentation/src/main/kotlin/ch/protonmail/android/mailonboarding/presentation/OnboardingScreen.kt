@@ -79,6 +79,7 @@ fun OnboardingScreen(actions: OnboardingScreen.Actions, viewModel: OnboardingVie
                 OnboardingUpsellScreen.Actions(
                     onDismiss = exitAction,
                     onOpenSingleOffer = actions.onOpenSingleOffer,
+                    onPurchased = exitAction,
                     onError = actions.onUpsellingError
                 )
             )

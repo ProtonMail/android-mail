@@ -760,6 +760,10 @@ fun Home(
                             preventBottomSheetDismissal = false
                         },
                         onOpenSingleOffer = openOnboardingSingleOffer,
+                        onPurchased = {
+                            onBottomSheetDismissed()
+                            preventBottomSheetDismissal = false
+                        },
                         onError = { showErrorSnackbar(it) }
                     )
                 ).also {

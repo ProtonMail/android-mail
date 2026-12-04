@@ -18,10 +18,13 @@
 
 package ch.protonmail.android.mailupselling.presentation.ui.onboarding
 
+import android.content.res.Configuration
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -37,6 +40,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import ch.protonmail.android.design.compose.theme.ProtonDimens
 import ch.protonmail.android.design.compose.theme.ProtonTheme
 import ch.protonmail.android.mailcommon.presentation.model.string
@@ -59,7 +63,48 @@ internal fun PaidPlanCardContent(
     } else {
         null
     }
+    PaidPlanCard(
+        plan = plan,
+        badgeText = stringResource(R.string.upselling_onboarding_best_value).takeIf { plan.isBestValue },
+        border = border,
+        contentModifier = Modifier,
+        trailing = {},
+        modifier = modifier
+    ) {
+        PricingSection(plan)
 
+        Spacer(modifier = Modifier.height(ProtonDimens.Spacing.Large))
+        ExpandableFeatureList(plan.entitlements)
+
+        Spacer(modifier = Modifier.height(ProtonDimens.Spacing.Large))
+        MailPurchaseButton(
+            plan.planInstance.product,
+            variant = MailPurchaseButtonVariant.Inverted,
+            onPurchaseClicked = { actions.onUpgradeAttempt(plan) },
+            onSuccess = { _ -> actions.onSuccess(plan) },
+            onErrorMessage = { errorMessage ->
+                actions.onError(errorMessage)
+                actions.onDismiss()
+            },
+            onCanceled = {},
+            onFailed = {}
+        )
+
+        Spacer(modifier = Modifier.height(ProtonDimens.Spacing.ExtraTiny))
+        OnboardingAutoRenewNotice(planUiModel = plan.planInstance)
+    }
+}
+
+@Composable
+private fun PaidPlanCard(
+    plan: OnboardingPlanUpgradeUiModel.Paid,
+    badgeText: String?,
+    border: BorderStroke?,
+    contentModifier: Modifier,
+    trailing: @Composable () -> Unit,
+    modifier: Modifier,
+    content: @Composable ColumnScope.() -> Unit
+) {
     Card(
         shape = ProtonTheme.shapes.huge,
         border = border,
@@ -78,7 +123,7 @@ internal fun PaidPlanCardContent(
         )
     ) {
         Column(
-            modifier = Modifier.padding(ProtonDimens.Spacing.ExtraLarge),
+            modifier = contentModifier.padding(ProtonDimens.Spacing.ExtraLarge),
             verticalArrangement = Arrangement.spacedBy(ProtonDimens.Spacing.Compact)
         ) {
             Row(
@@ -92,33 +137,13 @@ internal fun PaidPlanCardContent(
                     fontWeight = FontWeight.Bold
                 )
 
-                if (plan.isBestValue) BestValueBadge()
+                if (badgeText != null) PlanBadge(badgeText)
+
+                Spacer(modifier = Modifier.weight(1f))
+                trailing()
             }
 
-            PricingSection(plan)
-
-            Spacer(modifier = Modifier.height(ProtonDimens.Spacing.Large))
-            ExpandableFeatureList(plan.entitlements)
-
-            Spacer(modifier = Modifier.height(ProtonDimens.Spacing.Large))
-            MailPurchaseButton(
-                plan.planInstance.product,
-                variant = MailPurchaseButtonVariant.Inverted,
-                onPurchaseClicked = { actions.onUpgradeAttempt(plan) },
-                onSuccess = { _ ->
-                    actions.onSuccess(plan)
-                    actions.onDismiss()
-                },
-                onErrorMessage = { errorMessage ->
-                    actions.onError(errorMessage)
-                    actions.onDismiss()
-                },
-                onCanceled = {},
-                onFailed = {}
-            )
-
-            Spacer(modifier = Modifier.height(ProtonDimens.Spacing.ExtraTiny))
-            OnboardingAutoRenewNotice(planUiModel = plan.planInstance)
+            content()
         }
     }
 }
@@ -130,11 +155,22 @@ internal object PaidPlanCardContent {
         val onError: (String) -> Unit,
         val onUpgradeAttempt: (OnboardingPlanUpgradeUiModel.Paid) -> Unit,
         val onSuccess: (OnboardingPlanUpgradeUiModel.Paid) -> Unit
-    )
+    ) {
+
+        companion object {
+
+            val Empty = Actions(
+                onDismiss = {},
+                onError = {},
+                onUpgradeAttempt = {},
+                onSuccess = {}
+            )
+        }
+    }
 }
 
 @Composable
-private fun BestValueBadge(modifier: Modifier = Modifier) {
+private fun PlanBadge(text: String, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .background(
@@ -145,7 +181,7 @@ private fun BestValueBadge(modifier: Modifier = Modifier) {
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = stringResource(R.string.upselling_onboarding_best_value),
+            text = text,
             style = ProtonTheme.typography.labelMedium,
             color = ProtonTheme.colors.brandPlus30
         )
@@ -188,5 +224,32 @@ private fun PricingSection(plan: OnboardingPlanUpgradeUiModel.Paid) {
             fontWeight = FontWeight.Medium,
             color = ProtonTheme.colors.brandNorm
         )
+    }
+}
+
+@Composable
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_NO, showBackground = true)
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
+private fun PaidPlanCardBestValuePreview() {
+    ProtonTheme {
+        PaidPlanCardContent(OnboardingUpsellPreviewData.unlimitedYearly, PaidPlanCardContent.Actions.Empty)
+    }
+}
+
+@Composable
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_NO, showBackground = true)
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
+private fun PaidPlanCardYearlyPreview() {
+    ProtonTheme {
+        PaidPlanCardContent(OnboardingUpsellPreviewData.mailPlusYearly, PaidPlanCardContent.Actions.Empty)
+    }
+}
+
+@Composable
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_NO, showBackground = true)
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
+private fun PaidPlanCardMonthlyPreview() {
+    ProtonTheme {
+        PaidPlanCardContent(OnboardingUpsellPreviewData.mailPlusMonthlyIntro, PaidPlanCardContent.Actions.Empty)
     }
 }
