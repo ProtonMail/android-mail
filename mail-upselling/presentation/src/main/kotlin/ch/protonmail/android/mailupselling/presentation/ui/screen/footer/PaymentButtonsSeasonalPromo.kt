@@ -61,6 +61,7 @@ internal fun PaymentButtonsSeasonalPromo(
                 cycleOptionUiModel = instance,
                 modifier = Modifier.fillMaxWidth(),
                 isSelected = false,
+                showCheckmark = false,
                 colors = colors
             )
         }

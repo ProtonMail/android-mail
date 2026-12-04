@@ -64,6 +64,7 @@ import ch.protonmail.android.mailupselling.presentation.ui.screen.UpsellingConte
 @Composable
 internal fun CycleOptionCard(
     cycleOptionUiModel: PlanUpgradeInstanceUiModel,
+    showCheckmark: Boolean,
     modifier: Modifier = Modifier,
     isSelected: Boolean = true,
     colors: UpsellingVariantColors? = null
@@ -107,7 +108,7 @@ internal fun CycleOptionCard(
             }
         }
 
-        if (isSelected) {
+        if (isSelected && showCheckmark) {
             UpsellingCheckmark(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
@@ -301,7 +302,8 @@ private fun CycleOptionCardPreview_Regular() {
         Column(modifier = Modifier.height(108.dp)) {
             CycleOptionCard(
                 cycleOptionUiModel = cycle,
-                modifier = Modifier
+                modifier = Modifier,
+                showCheckmark = true
             )
         }
     }
@@ -316,7 +318,8 @@ private fun CycleOptionCardPreview_Promo() {
         Column(modifier = Modifier.height(108.dp)) {
             CycleOptionCard(
                 cycleOptionUiModel = cycle,
-                modifier = Modifier
+                modifier = Modifier,
+                showCheckmark = true
             )
         }
     }

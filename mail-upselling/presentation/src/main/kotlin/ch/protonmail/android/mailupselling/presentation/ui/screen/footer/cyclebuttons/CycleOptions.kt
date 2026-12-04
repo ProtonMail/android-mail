@@ -61,7 +61,8 @@ internal fun CycleOptions(
                 ) {
                     onPlanSelected(plans.longerCycle)
                 },
-            isSelected = plans.longerCycle == selectedPlan
+            isSelected = plans.longerCycle == selectedPlan,
+            showCheckmark = true
         )
 
         // Monthly card - will automatically match yearly card height
@@ -77,7 +78,8 @@ internal fun CycleOptions(
                 ) {
                     onPlanSelected(plans.shorterCycle)
                 },
-            isSelected = plans.shorterCycle == selectedPlan
+            isSelected = plans.shorterCycle == selectedPlan,
+            showCheckmark = true
         )
     }
 }

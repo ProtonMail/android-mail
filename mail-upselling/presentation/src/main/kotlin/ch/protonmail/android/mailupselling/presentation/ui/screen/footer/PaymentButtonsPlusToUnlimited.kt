@@ -82,7 +82,8 @@ internal fun PaymentButtonsPlusToUnlimited(
                 modifier = Modifier
                     .fillMaxWidth()
                     .fillMaxHeight(),
-                isSelected = true
+                isSelected = true,
+                showCheckmark = false
             )
         }
 
