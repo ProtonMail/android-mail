@@ -108,13 +108,32 @@ internal object OnboardingUpsellPreviewData {
         currency = CURRENCY
     )
 
-    fun dataState(layout: OnboardingUpsellLayout) = OnboardingUpsellState.Data(
-        OnboardingPlanUpgradesListUiModel(
-            monthlyPlans = listOf(unlimitedMonthly, mailPlusMonthlyIntro, freePlan),
-            yearlyPlans = listOf(unlimitedYearly, mailPlusYearly, freePlan)
-        ),
-        layout
+    val freeVisibleLayout = OnboardingUpsellLayout.PlanPicker(
+        defaultCycle = PlanUpgradeCycle.Yearly,
+        preselectedPlan = PlanUpgradePlanType.Free,
+        recommendedPlan = null
     )
+
+    val freeVisibleIntroLayout = OnboardingUpsellLayout.PlanPicker(
+        defaultCycle = PlanUpgradeCycle.Monthly,
+        preselectedPlan = PlanUpgradePlanType.MailPlus,
+        recommendedPlan = PlanUpgradePlanType.MailPlus
+    )
+
+    fun dataState(layout: OnboardingUpsellLayout): OnboardingUpsellState.Data {
+        val mailPlusFirst = layout is OnboardingUpsellLayout.PlanPicker && layout.recommendedPlan != null
+        val monthlyPlans = if (mailPlusFirst) {
+            listOf(mailPlusMonthlyIntro, unlimitedMonthly, freePlan)
+        } else {
+            listOf(unlimitedMonthly, mailPlusMonthlyIntro, freePlan)
+        }
+        val yearlyPlans = if (mailPlusFirst) {
+            listOf(mailPlusYearly, unlimitedYearly, freePlan)
+        } else {
+            listOf(unlimitedYearly, mailPlusYearly, freePlan)
+        }
+        return OnboardingUpsellState.Data(OnboardingPlanUpgradesListUiModel(monthlyPlans, yearlyPlans), layout)
+    }
 }
 
 private const val CURRENCY = "USD"

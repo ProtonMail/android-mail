@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
@@ -34,6 +35,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -66,6 +68,16 @@ internal fun FreePlanCard(plan: OnboardingPlanUpgradeUiModel.Free, onDismiss: ()
             )
         }
     }
+}
+
+@Composable
+internal fun SelectableFreePlanCard(
+    plan: OnboardingPlanUpgradeUiModel.Free,
+    selected: Boolean,
+    onSelect: () -> Unit
+) {
+    val contentModifier = Modifier.selectable(selected = selected, onClick = onSelect, role = Role.RadioButton)
+    FreePlanCardBody(plan, border = selectedCardBorder(selected), contentModifier = contentModifier) {}
 }
 
 @Composable
@@ -125,5 +137,23 @@ private fun FreePlanCardBody(
 private fun FreePlanCardContentPreview() {
     ProtonTheme {
         FreePlanCard(OnboardingUpsellPreviewData.freePlan, onDismiss = {})
+    }
+}
+
+@Composable
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_NO, showBackground = true)
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
+private fun SelectableFreePlanCardSelectedPreview() {
+    ProtonTheme {
+        SelectableFreePlanCard(OnboardingUpsellPreviewData.freePlan, selected = true, onSelect = {})
+    }
+}
+
+@Composable
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_NO, showBackground = true)
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
+private fun SelectableFreePlanCardUnselectedPreview() {
+    ProtonTheme {
+        SelectableFreePlanCard(OnboardingUpsellPreviewData.freePlan, selected = false, onSelect = {})
     }
 }

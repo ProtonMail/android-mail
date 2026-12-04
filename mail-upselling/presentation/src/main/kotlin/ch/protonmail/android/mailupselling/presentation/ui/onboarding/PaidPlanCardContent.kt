@@ -31,23 +31,28 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import ch.protonmail.android.design.compose.theme.ProtonDimens
 import ch.protonmail.android.design.compose.theme.ProtonTheme
 import ch.protonmail.android.mailcommon.presentation.model.string
 import ch.protonmail.android.mailupselling.domain.model.PlanUpgradeCycle
+import ch.protonmail.android.mailupselling.domain.model.PlanUpgradePlanType
 import ch.protonmail.android.mailupselling.presentation.R
 import ch.protonmail.android.mailupselling.presentation.extension.formatted
 import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingPlanUpgradeUiModel
+import ch.protonmail.android.mailupselling.presentation.model.planupgrades.PlanUpgradeInstanceUiModel
 import ch.protonmail.android.mailupselling.presentation.ui.UpsellingLayoutValues
 import ch.protonmail.android.mailupselling.presentation.ui.screen.footer.MailPurchaseButton
 import ch.protonmail.android.mailupselling.presentation.ui.screen.footer.MailPurchaseButtonVariant
@@ -65,13 +70,13 @@ internal fun PaidPlanCardContent(
     }
     PaidPlanCard(
         plan = plan,
-        badgeText = stringResource(R.string.upselling_onboarding_best_value).takeIf { plan.isBestValue },
+        badgeText = plan.badgeText(recommendedPlan = null),
         border = border,
         contentModifier = Modifier,
         trailing = {},
         modifier = modifier
     ) {
-        PricingSection(plan)
+        PricingSection(plan, showIntroPrice = false)
 
         Spacer(modifier = Modifier.height(ProtonDimens.Spacing.Large))
         ExpandableFeatureList(plan.entitlements)
@@ -92,6 +97,35 @@ internal fun PaidPlanCardContent(
 
         Spacer(modifier = Modifier.height(ProtonDimens.Spacing.ExtraTiny))
         OnboardingAutoRenewNotice(planUiModel = plan.planInstance)
+    }
+}
+
+@Composable
+internal fun selectedCardBorder(selected: Boolean): BorderStroke? = if (selected) {
+    BorderStroke(UpsellingLayoutValues.UpsellOnboarding.selectedCardBorderWidth, ProtonTheme.colors.brandNorm)
+} else {
+    null
+}
+
+@Composable
+internal fun SelectablePaidPlanCard(
+    plan: OnboardingPlanUpgradeUiModel.Paid,
+    badgeText: String?,
+    selected: Boolean,
+    onSelect: () -> Unit
+) {
+    PaidPlanCard(
+        plan = plan,
+        badgeText = badgeText,
+        border = selectedCardBorder(selected),
+        contentModifier = Modifier.selectable(selected = selected, onClick = onSelect, role = Role.RadioButton),
+        trailing = { RadioButton(selected = selected, onClick = null) },
+        modifier = Modifier
+    ) {
+        PricingSection(plan, showIntroPrice = true)
+
+        Spacer(modifier = Modifier.height(ProtonDimens.Spacing.Large))
+        ExpandableFeatureList(plan.entitlements)
     }
 }
 
@@ -189,13 +223,18 @@ private fun PlanBadge(text: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun PricingSection(plan: OnboardingPlanUpgradeUiModel.Paid) {
+private fun PricingSection(plan: OnboardingPlanUpgradeUiModel.Paid, showIntroPrice: Boolean) {
     val yearlySaving = plan.planInstance.yearlySaving
+    val introRenewalPrice = plan.introRenewalPrice().takeIf { showIntroPrice }
 
     Row(verticalAlignment = Alignment.CenterVertically) {
-        val cycleText = when (plan.cycle) {
-            PlanUpgradeCycle.Monthly -> stringResource(R.string.upselling_month)
-            PlanUpgradeCycle.Yearly -> stringResource(R.string.upselling_year)
+        val cycleText = if (introRenewalPrice != null) {
+            stringResource(R.string.upselling_onboarding_first_month)
+        } else {
+            when (plan.cycle) {
+                PlanUpgradeCycle.Monthly -> stringResource(R.string.upselling_month)
+                PlanUpgradeCycle.Yearly -> stringResource(R.string.upselling_year)
+            }
         }
 
         Text(
@@ -214,17 +253,39 @@ private fun PricingSection(plan: OnboardingPlanUpgradeUiModel.Paid) {
         )
     }
 
-    if (yearlySaving != null) {
+    val subtitle = when {
+        introRenewalPrice != null -> stringResource(R.string.upselling_onboarding_intro_renewal, introRenewalPrice)
+        yearlySaving != null -> stringResource(
+            R.string.upselling_onboarding_yearly_savings,
+            yearlySaving.formatted().string()
+        )
+
+        else -> null
+    }
+
+    if (subtitle != null) {
         Text(
-            text = stringResource(
-                R.string.upselling_onboarding_yearly_savings,
-                yearlySaving.formatted().string()
-            ),
+            text = subtitle,
             style = ProtonTheme.typography.labelLarge,
             fontWeight = FontWeight.Medium,
             color = ProtonTheme.colors.brandNorm
         )
     }
+}
+
+@Composable
+internal fun OnboardingPlanUpgradeUiModel.Paid.badgeText(recommendedPlan: PlanUpgradePlanType?): String? = when {
+    recommendedPlan == null && isBestValue -> stringResource(R.string.upselling_onboarding_best_value)
+    recommendedPlan == planType -> stringResource(R.string.upselling_onboarding_recommended)
+    else -> null
+}
+
+internal fun OnboardingPlanUpgradeUiModel.Paid.introRenewalPrice(): String? {
+    val instance = planInstance
+    if (instance !is PlanUpgradeInstanceUiModel.Promotional.IntroductoryPrice || cycle != PlanUpgradeCycle.Monthly) {
+        return null
+    }
+    return instance.renewalPrice.getFullFormat()
 }
 
 @Composable
@@ -251,5 +312,33 @@ private fun PaidPlanCardYearlyPreview() {
 private fun PaidPlanCardMonthlyPreview() {
     ProtonTheme {
         PaidPlanCardContent(OnboardingUpsellPreviewData.mailPlusMonthlyIntro, PaidPlanCardContent.Actions.Empty)
+    }
+}
+
+@Composable
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_NO, showBackground = true)
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
+private fun SelectablePaidPlanCardSelectedPreview() {
+    ProtonTheme {
+        SelectablePaidPlanCard(
+            plan = OnboardingUpsellPreviewData.mailPlusMonthlyIntro,
+            badgeText = stringResource(R.string.upselling_onboarding_recommended),
+            selected = true,
+            onSelect = {}
+        )
+    }
+}
+
+@Composable
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_NO, showBackground = true)
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
+private fun SelectablePaidPlanCardUnselectedPreview() {
+    ProtonTheme {
+        SelectablePaidPlanCard(
+            plan = OnboardingUpsellPreviewData.unlimitedMonthly,
+            badgeText = null,
+            selected = false,
+            onSelect = {}
+        )
     }
 }

@@ -176,6 +176,9 @@
     <string name="upselling_onboarding_choose_plan_yearly">Yearly</string>
     <string name="upselling_onboarding_choose_plan_yearly_discount">Yearly (%d%% off)</string>
     <string name="upselling_onboarding_best_value">Best value</string>
+    <string name="upselling_onboarding_recommended">Recommended</string>
+    <string name="upselling_onboarding_first_month">first month</string>
+    <string name="upselling_onboarding_intro_renewal">Then %s per month. Cancel anytime.</string>
     <string name="upselling_onboarding_yearly_savings">Pay annually and save %s</string>
     <string name="upselling_onboarding_entitlements_show_more">Show more</string>
     <string name="upselling_onboarding_entitlements_show_less">Show less</string>

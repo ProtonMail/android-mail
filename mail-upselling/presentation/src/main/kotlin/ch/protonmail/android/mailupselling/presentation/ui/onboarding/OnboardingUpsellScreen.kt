@@ -100,23 +100,19 @@ fun OnboardingUpsellScreen(actions: OnboardingUpsellScreen.Actions) {
         animationKey = { it is OnboardingUpsellState.Data && it.layout !is OnboardingUpsellLayout.SingleOffer }
     ) { currentState ->
         when (currentState) {
-            is OnboardingUpsellState.Data -> if (currentState.layout !is OnboardingUpsellLayout.SingleOffer) {
-                OnboardingUpsellScreen(
-                    state = currentState,
-                    paidPlanActions = PaidPlanCardContent.Actions(
-                        onDismiss = actions.onDismiss,
-                        onError = actions.onError,
-                        onUpgradeAttempt = viewModel::recordUpgradeAttempt,
-                        onSuccess = { plan ->
-                            viewModel.recordUpgradeSuccess(plan)
-                            viewModel.onPurchaseSuccess()
-                            actions.onPurchased()
-                        }
-                    )
+            is OnboardingUpsellState.Data -> OnboardingUpsellScreen(
+                state = currentState,
+                paidPlanActions = PaidPlanCardContent.Actions(
+                    onDismiss = actions.onDismiss,
+                    onError = actions.onError,
+                    onUpgradeAttempt = viewModel::recordUpgradeAttempt,
+                    onSuccess = { plan ->
+                        viewModel.recordUpgradeSuccess(plan)
+                        viewModel.onPurchaseSuccess()
+                        actions.onPurchased()
+                    }
                 )
-            } else {
-                OnboardingUpsellLoadingScreen(actions.onDismiss)
-            }
+            )
 
             is OnboardingUpsellState.Loading -> OnboardingUpsellLoadingScreen(actions.onDismiss)
 
@@ -171,25 +167,35 @@ private fun OnboardingUpsellLoadingScreen(onDismiss: () -> Unit) {
 
 @Composable
 private fun OnboardingUpsellScreen(state: OnboardingUpsellState.Data, paidPlanActions: PaidPlanCardContent.Actions) {
-    OnboardingPlansLayout(
-        planUiModels = state.planUiModels,
-        initialCycle = PlanUpgradeCycle.Yearly,
-        onDismiss = paidPlanActions.onDismiss,
-        bottomBar = {}
-    ) { plans ->
-        plans.forEach { plan ->
-            when (plan) {
-                is OnboardingPlanUpgradeUiModel.Free -> FreePlanCard(plan, paidPlanActions.onDismiss)
-                is OnboardingPlanUpgradeUiModel.Paid -> PaidPlanCardContent(plan, paidPlanActions)
+    when (val layout = state.layout) {
+        OnboardingUpsellLayout.PlanCards -> OnboardingPlansLayout(
+            planUiModels = state.planUiModels,
+            initialCycle = PlanUpgradeCycle.Yearly,
+            onDismiss = paidPlanActions.onDismiss,
+            bottomBar = {}
+        ) { plans ->
+            plans.forEach { plan ->
+                when (plan) {
+                    is OnboardingPlanUpgradeUiModel.Free -> FreePlanCard(plan, paidPlanActions.onDismiss)
+                    is OnboardingPlanUpgradeUiModel.Paid -> PaidPlanCardContent(plan, paidPlanActions)
+                }
             }
+
+            BottomNavigationBarSpacer()
         }
 
-        BottomNavigationBarSpacer()
+        is OnboardingUpsellLayout.PlanPicker -> OnboardingPlanPicker(
+            planUiModels = state.planUiModels,
+            layout = layout,
+            actions = paidPlanActions
+        )
+
+        is OnboardingUpsellLayout.SingleOffer -> OnboardingUpsellLoadingScreen(paidPlanActions.onDismiss)
     }
 }
 
 @Composable
-private fun OnboardingPlansLayout(
+internal fun OnboardingPlansLayout(
     planUiModels: OnboardingPlanUpgradesListUiModel,
     initialCycle: PlanUpgradeCycle,
     onDismiss: () -> Unit,
@@ -304,6 +310,30 @@ fun OnboardingUpsellScreenPreview() {
     ProtonTheme {
         OnboardingUpsellScreen(
             OnboardingUpsellPreviewData.dataState(OnboardingUpsellLayout.PlanCards),
+            paidPlanActions = PaidPlanCardContent.Actions.Empty
+        )
+    }
+}
+
+@Composable
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_NO, showBackground = true)
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
+fun OnboardingUpsellFreeVisiblePreview() {
+    ProtonTheme {
+        OnboardingUpsellScreen(
+            OnboardingUpsellPreviewData.dataState(OnboardingUpsellPreviewData.freeVisibleLayout),
+            paidPlanActions = PaidPlanCardContent.Actions.Empty
+        )
+    }
+}
+
+@Composable
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_NO, showBackground = true)
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
+fun OnboardingUpsellFreeVisibleIntroPreview() {
+    ProtonTheme {
+        OnboardingUpsellScreen(
+            OnboardingUpsellPreviewData.dataState(OnboardingUpsellPreviewData.freeVisibleIntroLayout),
             paidPlanActions = PaidPlanCardContent.Actions.Empty
         )
     }

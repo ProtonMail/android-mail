@@ -125,6 +125,8 @@ object UpsellingLayoutValues {
         val tabIndicatorHeight = 3.dp
 
         val tabIndicatorHeightOffset = 1.dp
+
+        val selectedCardBorderWidth = 2.dp
     }
 
     object UpsellCards {
