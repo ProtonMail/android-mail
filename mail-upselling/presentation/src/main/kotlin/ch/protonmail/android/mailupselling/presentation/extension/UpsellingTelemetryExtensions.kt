@@ -20,6 +20,7 @@ package ch.protonmail.android.mailupselling.presentation.extension
 
 import ch.protonmail.android.mailtelemetry.domain.model.UpsellModalVariant
 import ch.protonmail.android.mailupselling.presentation.model.UpsellingTelemetryPayload
+import ch.protonmail.android.mailupselling.presentation.model.planupgrades.PlanUpgradeInstanceListUiModel
 import ch.protonmail.android.mailupselling.presentation.model.planupgrades.PlanUpgradeInstanceUiModel
 import ch.protonmail.android.mailupselling.presentation.model.planupgrades.PlanUpgradeVariant
 
@@ -43,4 +44,5 @@ fun PlanUpgradeVariant.toUpsellModalVariant() = when (this) {
 
 fun PlanUpgradeVariant.isIntroOffer() = this is PlanUpgradeVariant.IntroductoryPrice
 
-fun PlanUpgradeVariant.isPromotional() = this !is PlanUpgradeVariant.Normal
+fun PlanUpgradeInstanceListUiModel.hasIntroPriceOffer() =
+    this is PlanUpgradeInstanceListUiModel.Data.IntroPrice && shorterCycle is PlanUpgradeInstanceUiModel.Promotional

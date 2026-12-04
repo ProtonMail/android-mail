@@ -75,11 +75,11 @@ fun OnboardingUpsellScreen(onDismiss: () -> Unit, onError: (String) -> Unit) {
 
     // Handle dismiss states with LaunchedEffect to ensure single execution
     LaunchedEffect(state) {
-        when (state) {
+        when (val current = state) {
             is OnboardingUpsellState.Error,
             is OnboardingUpsellState.UnsupportedFlow -> onDismiss()
 
-            is OnboardingUpsellState.Data,
+            is OnboardingUpsellState.Data -> viewModel.onPlansShown(current)
             is OnboardingUpsellState.Loading -> Unit
         }
     }
@@ -94,7 +94,12 @@ fun OnboardingUpsellScreen(onDismiss: () -> Unit, onError: (String) -> Unit) {
             is OnboardingUpsellState.Data -> OnboardingUpsellScreen(
                 state = currentState,
                 onDismiss = onDismiss,
-                onError = onError
+                paidPlanActions = PaidPlanCardContent.Actions(
+                    onDismiss = onDismiss,
+                    onError = onError,
+                    onUpgradeAttempt = viewModel::recordUpgradeAttempt,
+                    onSuccess = viewModel::recordUpgradeSuccess
+                )
             )
 
             is OnboardingUpsellState.Loading -> OnboardingUpsellLoadingScreen(onDismiss)
@@ -151,8 +156,8 @@ private fun OnboardingUpsellLoadingScreen(onDismiss: () -> Unit) {
 @Composable
 private fun OnboardingUpsellScreen(
     state: OnboardingUpsellState.Data,
-    onError: (String) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    paidPlanActions: PaidPlanCardContent.Actions
 ) {
     var selectedTabIndex by remember { mutableIntStateOf(YEARLY_TAB_INDEX) }
 
@@ -249,9 +254,7 @@ private fun OnboardingUpsellScreen(
             plans.forEach { plan ->
                 when (plan) {
                     is OnboardingPlanUpgradeUiModel.Free -> FreePlanCard(plan, onDismiss)
-                    is OnboardingPlanUpgradeUiModel.Paid -> PaidPlanCardContent(
-                        plan, onDismiss, onError
-                    )
+                    is OnboardingPlanUpgradeUiModel.Paid -> PaidPlanCardContent(plan, paidPlanActions)
                 }
             }
 
@@ -281,7 +284,12 @@ fun OnboardingUpsellScreenPreview() {
                 )
             ),
             onDismiss = {},
-            onError = {}
+            paidPlanActions = PaidPlanCardContent.Actions(
+                onDismiss = {},
+                onError = {},
+                onUpgradeAttempt = {},
+                onSuccess = {}
+            )
         )
     }
 }

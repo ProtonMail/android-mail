@@ -37,12 +37,12 @@ fun GeneralDimensions.toLocal() = LocalGeneralDimensions(
 
 fun UpsellEntryPoint.toLocal() = when (this) {
     UpsellEntryPoint.AUTO_DELETE_MESSAGES -> LocalUpsellEntryPoint.AUTO_DELETE_MESSAGES
+    UpsellEntryPoint.AUTO_TRIGGER -> LocalUpsellEntryPoint.AUTO_TRIGGER
     UpsellEntryPoint.CONTACT_GROUPS -> LocalUpsellEntryPoint.CONTACT_GROUPS
     UpsellEntryPoint.DOLLAR_PROMO -> LocalUpsellEntryPoint.DOLLAR_PROMO
     UpsellEntryPoint.FOLDERS_CREATION -> LocalUpsellEntryPoint.FOLDERS_CREATION
     UpsellEntryPoint.LABELS_CREATION -> LocalUpsellEntryPoint.LABELS_CREATION
     UpsellEntryPoint.MAILBOX_TOP_BAR -> LocalUpsellEntryPoint.MAILBOX_TOP_BAR
-    UpsellEntryPoint.MAILBOX_TOP_BAR_PROMO -> LocalUpsellEntryPoint.MAILBOX_TOP_BAR_PROMO
     UpsellEntryPoint.NAVBAR_UPSELL -> LocalUpsellEntryPoint.NAVBAR_UPSELL
     UpsellEntryPoint.MOBILE_SIGNATURE_EDIT -> LocalUpsellEntryPoint.MOBILE_SIGNATURE_EDIT
     UpsellEntryPoint.POST_ONBOARDING -> LocalUpsellEntryPoint.POST_ONBOARDING

@@ -36,6 +36,7 @@ import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpgradeCancelled
 import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpgradeError
 import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpgradeSuccess
 import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpsellButtonTapped
+import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpsellShown
 import ch.protonmail.android.mailupselling.domain.model.MonthlyToYearlyOffer
 import ch.protonmail.android.mailupselling.domain.usecase.ObserveMonthlyToYearlyOffer
 import ch.protonmail.android.mailupselling.domain.usecase.RecordMonthlyToYearlyOptOut
@@ -88,6 +89,9 @@ internal class MonthlyToYearlyUpsellSheetViewModelTest {
     private val recordUpsellButtonTapped = mockk<RecordUpsellButtonTapped> {
         coEvery { this@mockk(any(), any()) } just Runs
     }
+    private val recordUpsellShown = mockk<RecordUpsellShown> {
+        coEvery { this@mockk(any(), any()) } just Runs
+    }
     private val recordUpgradeAttempt = mockk<RecordUpgradeAttempt> {
         coEvery { this@mockk(any(), any(), any()) } just Runs
     }
@@ -113,6 +117,7 @@ internal class MonthlyToYearlyUpsellSheetViewModelTest {
         eventLoopRepository,
         resetPlanUpgradesCache,
         recordUpsellButtonTapped,
+        recordUpsellShown,
         recordUpgradeAttempt,
         recordUpgradeCancelledByUser,
         recordUpgradeError,
@@ -126,7 +131,7 @@ internal class MonthlyToYearlyUpsellSheetViewModelTest {
     }
 
     @Test
-    fun `loads the offer and records the tap with the entry point from the route`() = runTest {
+    fun `loads the offer and records the tap and the shown sheet with the entry point from the route`() = runTest {
         // Given
         every { observeMonthlyToYearlyOffer(UserIdTestData.userId) } returns flowOf(offer.right())
 
@@ -136,6 +141,7 @@ internal class MonthlyToYearlyUpsellSheetViewModelTest {
         }
         coVerify {
             recordUpsellButtonTapped(UserIdTestData.userId, generalDimensions(UpsellEntryPoint.SETTINGS_UPSELL))
+            recordUpsellShown(UserIdTestData.userId, generalDimensions(UpsellEntryPoint.SETTINGS_UPSELL))
         }
     }
 

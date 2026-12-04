@@ -95,4 +95,13 @@ class UpsellingTelemetryRepositoryImpl @Inject constructor(
             )
         }
     }
+
+    override suspend fun recordUpsellShown(userId: UserId, general: GeneralDimensions) {
+        executeWithUserSession(userId) { mailUserSession ->
+            dataSource.recordUpsellShown(
+                mailUserSession = mailUserSession,
+                general = general.toLocal()
+            )
+        }
+    }
 }

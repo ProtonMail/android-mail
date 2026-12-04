@@ -49,4 +49,6 @@ interface UpsellingTelemetryRepository {
     )
 
     suspend fun recordUpsellButtonTapped(userId: UserId, general: GeneralDimensions)
+
+    suspend fun recordUpsellShown(userId: UserId, general: GeneralDimensions)
 }

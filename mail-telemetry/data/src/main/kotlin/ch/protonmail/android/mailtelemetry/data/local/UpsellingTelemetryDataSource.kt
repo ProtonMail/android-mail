@@ -49,4 +49,6 @@ interface UpsellingTelemetryDataSource {
     )
 
     suspend fun recordUpsellButtonTapped(mailUserSession: MailUserSessionWrapper, general: LocalGeneralDimensions)
+
+    suspend fun recordUpsellShown(mailUserSession: MailUserSessionWrapper, general: LocalGeneralDimensions)
 }

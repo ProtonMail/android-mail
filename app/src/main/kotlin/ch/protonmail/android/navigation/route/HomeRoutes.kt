@@ -71,6 +71,7 @@ import ch.protonmail.android.mailsettings.presentation.appsettings.AppSettingsSc
 import ch.protonmail.android.mailsettings.presentation.settings.MainSettingsScreen
 import ch.protonmail.android.mailtelemetry.domain.model.UpsellEntryPoint
 import ch.protonmail.android.mailupselling.domain.model.UpsellingEntryPoint
+import ch.protonmail.android.mailupselling.domain.model.UpsellingTrigger
 import ch.protonmail.android.mailupselling.presentation.model.UpsellingVisibility
 import ch.protonmail.android.mailupselling.presentation.ui.screen.MonthlyToYearlyUpsellBottomSheet
 import ch.protonmail.android.navigation.model.Destination
@@ -148,7 +149,9 @@ internal fun NavGraphBuilder.addMailbox(
                     navController.navigate(Destination.Screen.AccountsManager.route)
                 },
                 onNavigateToUpselling = { entryPoint, type ->
-                    navController.navigate(Destination.Screen.FeatureUpselling(entryPoint, type))
+                    navController.navigate(
+                        Destination.Screen.FeatureUpselling(entryPoint, type, UpsellingTrigger.UserTap)
+                    )
                 },
                 onNavigateToMonthlyToYearlyUpsell = {
                     navController.navigate(Destination.Dialog.MonthlyToYearlyUpsell(UpsellEntryPoint.NAVBAR_UPSELL))
@@ -212,7 +215,7 @@ internal fun NavGraphBuilder.addComposer(
         showMessageSchedulingOfflineSnackbar = { showMessageSchedulingOfflineSnackbar() },
         showDraftDiscardedSnackbar = showDraftDiscardedSnackbar,
         onNavigateToUpsell = { type, entryPoint ->
-            navController.navigate(Destination.Screen.FeatureUpselling(entryPoint, type))
+            navController.navigate(Destination.Screen.FeatureUpselling(entryPoint, type, UpsellingTrigger.UserTap))
         }
     )
     composableWithTransitions(
@@ -341,7 +344,8 @@ internal fun NavGraphBuilder.addSettings(navController: NavHostController, activ
                         navController.navigate(
                             Destination.Screen.FeatureUpselling(
                                 UpsellingEntryPoint.Feature.PlusUnlimited,
-                                UpsellingVisibility.Normal.Unlimited
+                                UpsellingVisibility.Normal.Unlimited,
+                                UpsellingTrigger.UserTap
                             )
                         )
                     },
@@ -385,7 +389,7 @@ internal fun NavGraphBuilder.addAppSettings(navController: NavHostController, sh
                     onNavigateToUpselling = { entryPoint, type ->
                         navController.navigate(
                             Destination.Screen.FeatureUpselling(
-                                entryPoint, type
+                                entryPoint, type, UpsellingTrigger.UserTap
                             )
                         )
 

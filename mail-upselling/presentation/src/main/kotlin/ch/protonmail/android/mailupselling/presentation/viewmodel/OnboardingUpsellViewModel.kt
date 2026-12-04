@@ -30,6 +30,7 @@ import ch.protonmail.android.mailsession.domain.model.hasSubscription
 import ch.protonmail.android.mailsession.domain.usecase.ObservePrimaryUser
 import ch.protonmail.android.mailupselling.domain.usecase.GetOnboardingPlanUpgrades
 import ch.protonmail.android.mailupselling.presentation.OnboardingUpsellingReducer
+import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingPlanUpgradeUiModel
 import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingUpsellOperation.OnboardingUpsellEvent
 import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingUpsellState
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -45,7 +46,8 @@ internal class OnboardingUpsellViewModel @Inject constructor(
     private val onboardingUpsellReducer: OnboardingUpsellingReducer,
     private val getOnboardingPlanUpgrades: GetOnboardingPlanUpgrades,
     @IsOnboardingUpsellEnabled private val isUpsellEnabled: FeatureFlag<Boolean>,
-    private val appEventBroadcaster: AppEventBroadcaster
+    private val appEventBroadcaster: AppEventBroadcaster,
+    private val telemetryTracker: OnboardingUpsellTelemetryTracker
 ) : ViewModel() {
 
     val state: StateFlow<OnboardingUpsellState> = observePrimaryUser()
@@ -85,4 +87,10 @@ internal class OnboardingUpsellViewModel @Inject constructor(
             started = SharingStarted.WhileSubscribed(stopTimeoutMillis),
             initialValue = OnboardingUpsellState.Loading
         )
+
+    fun onPlansShown(data: OnboardingUpsellState.Data) = telemetryTracker.recordShown(data)
+
+    fun recordUpgradeAttempt(plan: OnboardingPlanUpgradeUiModel.Paid) = telemetryTracker.recordUpgradeAttempt(plan)
+
+    fun recordUpgradeSuccess(plan: OnboardingPlanUpgradeUiModel.Paid) = telemetryTracker.recordUpgradeSuccess(plan)
 }

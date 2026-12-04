@@ -142,6 +142,24 @@ class UpsellingTelemetryRepositoryImplTest {
         }
     }
 
+    @Test
+    fun `record upsell shown`() = runTest {
+        // Given
+        val mockSession = mockk<MailUserSessionWrapper>()
+        expectMockSession(userId, mockSession)
+
+        // When
+        upsellingTelemetryRepository.recordUpsellShown(userId, generalDimensions)
+
+        // Then
+        coVerify {
+            upsellingTelemetryDataSource.recordUpsellShown(
+                mockSession,
+                generalDimensions.toLocal()
+            )
+        }
+    }
+
     private fun expectMockSession(userId: UserId, mockSession: MailUserSessionWrapper) {
         coEvery {
             executeWithUserSession(

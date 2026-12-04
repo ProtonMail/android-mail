@@ -67,6 +67,7 @@ import ch.protonmail.android.mailsettings.presentation.webprivacysettings.WebPri
 import ch.protonmail.android.mailsettings.presentation.websettings.WebSettingsScreenActions
 import ch.protonmail.android.mailsettings.presentation.webspamsettings.WebSpamFilterSettingsScreen
 import ch.protonmail.android.mailupselling.domain.model.UpsellingEntryPoint
+import ch.protonmail.android.mailupselling.domain.model.UpsellingTrigger
 import ch.protonmail.android.navigation.model.Destination.Screen
 import ch.protonmail.android.navigation.transitions.RouteTransitionSpec
 import ch.protonmail.android.navigation.transitions.composableWithTransitions
@@ -112,7 +113,9 @@ fun NavGraphBuilder.addWebFolderAndLabelSettings(navController: NavHostControlle
                 actions = WebSettingsScreenActions.Empty.copy(
                     onBackClick = { navController.navigateBack() },
                     onUpsellNavigation = { entryPoint, visibility ->
-                        navController.navigate(Screen.FeatureUpselling(entryPoint, visibility))
+                        navController.navigate(
+                            Screen.FeatureUpselling(entryPoint, visibility, UpsellingTrigger.UserTap)
+                        )
                     }
                 )
             )
@@ -206,7 +209,11 @@ internal fun NavGraphBuilder.addGmailConnection(navController: NavHostController
                 },
                 onOpenUpsell = { visibility ->
                     navController.navigate(
-                        Screen.FeatureUpselling(UpsellingEntryPoint.Feature.ByoeConnectionLimit, visibility)
+                        Screen.FeatureUpselling(
+                            UpsellingEntryPoint.Feature.ByoeConnectionLimit,
+                            visibility,
+                            UpsellingTrigger.UserTap
+                        )
                     ) {
                         popUpTo(Screen.GmailConnection.route) { inclusive = true }
                     }
@@ -273,7 +280,7 @@ internal fun NavGraphBuilder.addSignatureMenuSettings(navController: NavHostCont
                         navController.navigate(Screen.MobileSignatureSettings.route)
                     },
                     onNavigateToUpselling = { entryPoint, type ->
-                        navController.navigate(Screen.FeatureUpselling(entryPoint, type))
+                        navController.navigate(Screen.FeatureUpselling(entryPoint, type, UpsellingTrigger.UserTap))
                     },
                     onNavigateToEmailSignatureSettings = {
                         navController.navigate(Screen.EmailSignatureSettings.route)

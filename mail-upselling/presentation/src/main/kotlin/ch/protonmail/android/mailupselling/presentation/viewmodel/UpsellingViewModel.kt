@@ -41,12 +41,15 @@ import ch.protonmail.android.mailtelemetry.domain.model.PlanSpecificDimensions
 import ch.protonmail.android.mailtelemetry.domain.model.PurchaseFlow
 import ch.protonmail.android.mailtelemetry.domain.model.UpsellEntryPoint
 import ch.protonmail.android.mailtelemetry.domain.model.UpsellExperimentFlag
+import ch.protonmail.android.mailtelemetry.domain.model.UpsellModalVariant
 import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpgradeAttempt
 import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpgradeCancelledByUser
 import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpgradeError
 import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpgradeSuccess
+import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpsellShown
 import ch.protonmail.android.mailupselling.domain.model.PlanUpgradeCycle
 import ch.protonmail.android.mailupselling.domain.model.UpsellingEntryPoint
+import ch.protonmail.android.mailupselling.domain.model.UpsellingTrigger
 import ch.protonmail.android.mailupselling.domain.repository.UpsellRatingTriggerRepository
 import ch.protonmail.android.mailupselling.domain.usecase.ObservePlanUpgrades
 import ch.protonmail.android.mailupselling.domain.usecase.RecordBlackFridayOptOut
@@ -54,7 +57,10 @@ import ch.protonmail.android.mailupselling.domain.usecase.RecordPlusToUnlimitedO
 import ch.protonmail.android.mailupselling.domain.usecase.ResetPlanUpgradesCache
 import ch.protonmail.android.mailupselling.domain.usecase.ResolvePlanBeforeUpgrade
 import ch.protonmail.android.mailupselling.presentation.UpsellingContentReducer
+import ch.protonmail.android.mailupselling.presentation.extension.hasIntroPriceOffer
+import ch.protonmail.android.mailupselling.presentation.extension.isIntroOffer
 import ch.protonmail.android.mailupselling.presentation.extension.toOfferId
+import ch.protonmail.android.mailupselling.presentation.extension.toUpsellModalVariant
 import ch.protonmail.android.mailupselling.presentation.model.UpsellContentTheme
 import ch.protonmail.android.mailupselling.presentation.model.UpsellingScreenContentOperation
 import ch.protonmail.android.mailupselling.presentation.model.UpsellingScreenContentOperation.UpsellingScreenContentEvent
@@ -65,6 +71,7 @@ import ch.protonmail.android.mailupselling.presentation.model.planupgrades.PlanU
 import ch.protonmail.android.mailupselling.presentation.model.planupgrades.PlanUpgradeInstanceUiModel
 import ch.protonmail.android.mailupselling.presentation.model.planupgrades.PlanUpgradeVariant
 import ch.protonmail.android.mailupselling.presentation.ui.screen.UpsellingScreen.UpsellingEntryPointKey
+import ch.protonmail.android.mailupselling.presentation.ui.screen.UpsellingScreen.UpsellingTriggerKey
 import ch.protonmail.android.mailupselling.presentation.usecase.ResolveActiveUpsellTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
@@ -107,6 +114,7 @@ internal class UpsellingViewModel @Inject constructor(
     private val recordUpgradeCancelledByUser: RecordUpgradeCancelledByUser,
     private val recordUpgradeError: RecordUpgradeError,
     private val recordUpgradeSuccess: RecordUpgradeSuccess,
+    private val recordUpsellShown: RecordUpsellShown,
     private val upsellRatingTriggerRepository: UpsellRatingTriggerRepository,
     private val resolveActiveUpsellTheme: ResolveActiveUpsellTheme,
     private val recordPlusToUnlimitedOptOut: RecordPlusToUnlimitedOptOut,
@@ -150,6 +158,11 @@ internal class UpsellingViewModel @Inject constructor(
         ?.deserialize<UpsellingEntryPoint.Feature>()
         ?: UpsellingEntryPoint.Feature.Navbar
 
+    private val trigger = savedStateHandle
+        .get<String>(UpsellingTriggerKey)
+        ?.deserialize<UpsellingTrigger>()
+        ?: UpsellingTrigger.UserTap
+
     init {
 
         viewModelScope.launch {
@@ -179,6 +192,7 @@ internal class UpsellingViewModel @Inject constructor(
             appEventBroadcaster.emit(AppEvent.SubscriptionPaywallShown)
 
             currentOfferId?.let { appEventBroadcaster.emit(AppEvent.OfferReceived(it)) }
+            recordScreenShown()
         }
     }
 
@@ -241,24 +255,24 @@ internal class UpsellingViewModel @Inject constructor(
         upsellRatingTriggerRepository.emitUpsellSuccess()
     }
 
+    private suspend fun recordScreenShown() {
+        val plans = (mutableState.value as? UpsellingScreenContentState.Data)?.plans ?: return
+        recordUpsellShown(
+            primaryUserId.first(),
+            generalDimensions(
+                plans.variant.toUpsellModalVariant(),
+                plans.variant.isIntroOffer() && plans.list.hasIntroPriceOffer()
+            )
+        )
+    }
+
     private fun recordUpgradeEvent(
         upsellingTelemetryPayload: UpsellingTelemetryPayload,
         record: suspend (UserId, GeneralDimensions, PlanSpecificDimensions) -> Unit
     ) = viewModelScope.launch {
         record(
             primaryUserId.first(),
-            GeneralDimensions(
-                upsellEntryPoint = entryPoint.toGeneralDimension(
-                    upsellingTelemetryPayload.isIntroOffer,
-                    upsellingTelemetryPayload.upsellIsPromotional
-                ),
-                planBeforeUpgrade = planBeforeUpgrade.await(),
-                modalVariant = upsellingTelemetryPayload.modalVariant,
-                upsellExperimentFlag = UpsellExperimentFlag(
-                    flagName = experimentFlagKey
-                ),
-                promoCampaign = currentOfferId ?: activeTheme?.telemetryId
-            ),
+            generalDimensions(upsellingTelemetryPayload.modalVariant, upsellingTelemetryPayload.isIntroOffer),
             PlanSpecificDimensions(
                 selectedPlan = upsellingTelemetryPayload.selectedPlan,
                 selectedCycle = upsellingTelemetryPayload.selectedCycle,
@@ -318,10 +332,23 @@ internal class UpsellingViewModel @Inject constructor(
         return if (showsOnlyShorterCycle) shorterCycle.cycle else longerCycle.cycle
     }
 
-    private fun UpsellingEntryPoint.Feature.toGeneralDimension(
-        isIntroOffer: Boolean,
-        upsellIsPromotional: Boolean
-    ): UpsellEntryPoint {
+    private suspend fun generalDimensions(modalVariant: UpsellModalVariant, isIntroOffer: Boolean) = GeneralDimensions(
+        upsellEntryPoint = telemetryEntryPoint(isIntroOffer),
+        planBeforeUpgrade = planBeforeUpgrade.await(),
+        modalVariant = modalVariant,
+        upsellExperimentFlag = UpsellExperimentFlag(
+            flagName = experimentFlagKey
+        ),
+        promoCampaign = currentOfferId ?: activeTheme?.telemetryId
+    )
+
+    private fun telemetryEntryPoint(isIntroOffer: Boolean) = when (trigger) {
+        UpsellingTrigger.AutoTrigger -> UpsellEntryPoint.AUTO_TRIGGER
+        UpsellingTrigger.PostOnboarding -> UpsellEntryPoint.POST_ONBOARDING
+        UpsellingTrigger.UserTap -> entryPoint.toGeneralDimension(isIntroOffer)
+    }
+
+    private fun UpsellingEntryPoint.Feature.toGeneralDimension(isIntroOffer: Boolean): UpsellEntryPoint {
         if (isIntroOffer) {
             return UpsellEntryPoint.DOLLAR_PROMO
         }
@@ -331,11 +358,7 @@ internal class UpsellingViewModel @Inject constructor(
             UpsellingEntryPoint.Feature.Folders -> UpsellEntryPoint.FOLDERS_CREATION
             UpsellingEntryPoint.Feature.Labels -> UpsellEntryPoint.LABELS_CREATION
             UpsellingEntryPoint.Feature.MobileSignature -> UpsellEntryPoint.MOBILE_SIGNATURE_EDIT
-            UpsellingEntryPoint.Feature.Navbar -> if (upsellIsPromotional) {
-                UpsellEntryPoint.MAILBOX_TOP_BAR_PROMO
-            } else {
-                UpsellEntryPoint.MAILBOX_TOP_BAR
-            }
+            UpsellingEntryPoint.Feature.Navbar -> UpsellEntryPoint.MAILBOX_TOP_BAR
             UpsellingEntryPoint.Feature.ScheduleSend -> UpsellEntryPoint.SCHEDULE_SEND
             UpsellingEntryPoint.Feature.PlusUnlimited -> UpsellEntryPoint.NAVBAR_UPSELL
             UpsellingEntryPoint.Feature.Sidebar -> UpsellEntryPoint.NAVBAR_UPSELL

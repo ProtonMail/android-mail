@@ -58,13 +58,15 @@ internal class OnboardingUpsellViewModelTest {
     private val appEventBroadcaster = mockk<AppEventBroadcaster>()
 
     private val isUpsellEnabled = mockk<FeatureFlag<Boolean>>()
+    private val telemetryTracker = mockk<OnboardingUpsellTelemetryTracker>()
 
     private fun viewModel() = OnboardingUpsellViewModel(
         observePrimaryUser,
         reducer,
         getOnboardingPlanUpgrades,
         isUpsellEnabled,
-        appEventBroadcaster
+        appEventBroadcaster,
+        telemetryTracker
     )
 
     @AfterTest

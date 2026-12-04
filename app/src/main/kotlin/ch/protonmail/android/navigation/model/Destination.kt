@@ -68,8 +68,10 @@ import ch.protonmail.android.mailsettings.presentation.settings.swipeactions.Edi
 import ch.protonmail.android.mailsettings.presentation.settings.toolbar.ui.CustomizeToolbarEditScreen
 import ch.protonmail.android.mailtelemetry.domain.model.UpsellEntryPoint
 import ch.protonmail.android.mailupselling.domain.model.UpsellingEntryPoint
+import ch.protonmail.android.mailupselling.domain.model.UpsellingTrigger
 import ch.protonmail.android.mailupselling.presentation.model.UpsellingVisibility
 import ch.protonmail.android.mailupselling.presentation.ui.screen.UpsellingScreen.UpsellingEntryPointKey
+import ch.protonmail.android.mailupselling.presentation.ui.screen.UpsellingScreen.UpsellingTriggerKey
 import ch.protonmail.android.mailupselling.presentation.ui.screen.UpsellingScreen.UpsellingTypeKey
 import ch.protonmail.android.mailupselling.presentation.viewmodel.MonthlyToYearlyUpsellSheetViewModel.Companion.EntryPointKey
 import me.proton.core.domain.entity.UserId
@@ -266,11 +268,19 @@ sealed class Destination(val route: String) {
         object BugReporting : Destination("support/bugreporting")
 
         object FeatureUpselling :
-            Destination("upselling/entrypoint/feature/${UpsellingEntryPointKey.wrap()}/${UpsellingTypeKey.wrap()}") {
+            Destination(
+                "upselling/entrypoint/feature/${UpsellingEntryPointKey.wrap()}/${UpsellingTypeKey.wrap()}/" +
+                    UpsellingTriggerKey.wrap()
+            ) {
 
-            operator fun invoke(entryPoint: UpsellingEntryPoint.Feature, type: UpsellingVisibility) = route
+            operator fun invoke(
+                entryPoint: UpsellingEntryPoint.Feature,
+                type: UpsellingVisibility,
+                trigger: UpsellingTrigger
+            ) = route
                 .replace(UpsellingEntryPointKey.wrap(), entryPoint.serialize())
                 .replace(UpsellingTypeKey.wrap(), type.serialize())
+                .replace(UpsellingTriggerKey.wrap(), trigger.serialize())
         }
 
         object FeatureSpotlight : Destination("featureSpotlight")

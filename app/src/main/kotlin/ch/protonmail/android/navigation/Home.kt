@@ -114,6 +114,8 @@ import ch.protonmail.android.mailsettings.domain.model.ToolbarType
 import ch.protonmail.android.mailsidebar.presentation.Sidebar
 import ch.protonmail.android.mailtelemetry.domain.model.UpsellEntryPoint
 import ch.protonmail.android.mailupselling.domain.model.UpsellingEntryPoint
+import ch.protonmail.android.mailupselling.domain.model.UpsellingTrigger
+import ch.protonmail.android.mailupselling.presentation.model.UpsellingVisibility
 import ch.protonmail.android.mailupselling.presentation.ui.onboarding.OnboardingUpsellScreen
 import ch.protonmail.android.mailupselling.presentation.ui.screen.UpsellingScreen
 import ch.protonmail.android.mailupselling.presentation.viewmodel.BlackFridayModalUpsellViewModel
@@ -238,6 +240,13 @@ fun Home(
     }
     var bottomSheetType: BottomSheetType by remember { mutableStateOf(BottomSheetType.Onboarding) }
     var showBottomSheet by remember { mutableStateOf(false) }
+    var onboardingShown by rememberSaveable { mutableStateOf(false) }
+
+    fun openAutoUpsell(wave: UpsellingVisibility) {
+        val trigger = if (onboardingShown) UpsellingTrigger.PostOnboarding else UpsellingTrigger.AutoTrigger
+        onboardingShown = false
+        navController.navigate(Screen.FeatureUpselling(UpsellingEntryPoint.Feature.Navbar, wave, trigger))
+    }
 
     ConsumableLaunchedEffect(state.navigateToEffect) {
         viewModel.navigateTo(navController, it)
@@ -560,6 +569,7 @@ fun Home(
         when (val priority = interstitialPriority) {
             is HomeInterstitialPriority.Loading -> Unit
             is HomeInterstitialPriority.Onboarding -> {
+                onboardingShown = true
                 bottomSheetType = BottomSheetType.Onboarding
                 scope.launch { bottomSheetState.show() }
                     .invokeOnCompletion { showBottomSheet = true }
@@ -577,30 +587,22 @@ fun Home(
 
             is HomeInterstitialPriority.BlackFriday -> {
                 blackFridayModalUpsellViewModel.recordModalSeen(priority.state.wave)
-                navController.navigate(
-                    Screen.FeatureUpselling(UpsellingEntryPoint.Feature.Navbar, priority.state.wave)
-                )
+                openAutoUpsell(priority.state.wave)
             }
 
             is HomeInterstitialPriority.SpringPromo -> {
                 springPromoModalUpsellViewModel.saveModalSeenTimestamp(priority.state.wave)
-                navController.navigate(
-                    Screen.FeatureUpselling(UpsellingEntryPoint.Feature.Navbar, priority.state.wave)
-                )
+                openAutoUpsell(priority.state.wave)
             }
 
             is HomeInterstitialPriority.SummerCampaign -> {
                 summerCampaignModalUpsellViewModel.saveModalSeenTimestamp(priority.state.wave)
-                navController.navigate(
-                    Screen.FeatureUpselling(UpsellingEntryPoint.Feature.Navbar, priority.state.wave)
-                )
+                openAutoUpsell(priority.state.wave)
             }
 
             is HomeInterstitialPriority.FallPromo -> {
                 fallPromoModalUpsellViewModel.saveModalSeenTimestamp(priority.state.wave)
-                navController.navigate(
-                    Screen.FeatureUpselling(UpsellingEntryPoint.Feature.Navbar, priority.state.wave)
-                )
+                openAutoUpsell(priority.state.wave)
             }
 
             is HomeInterstitialPriority.None -> {
@@ -885,7 +887,9 @@ fun Home(
                                     )
                                 },
                                 onNavigateToUpselling = { entryPoint, type ->
-                                    navController.navigate(Screen.FeatureUpselling(entryPoint, type))
+                                    navController.navigate(
+                                        Screen.FeatureUpselling(entryPoint, type, UpsellingTrigger.UserTap)
+                                    )
                                 },
                                 onCustomizeToolbar = {
                                     navController.navigate(Screen.EditToolbarScreen(ToolbarType.Conversation))
@@ -1139,7 +1143,9 @@ private fun buildSidebarActions(navController: NavHostController, launcherAction
         onContacts = { navController.navigate(Screen.Contacts.route) },
         onReportBug = { navController.navigate(Screen.BugReporting.route) },
         onApplicationLogs = { navController.navigate(Screen.ApplicationLogs.route) },
-        onUpselling = { entryPoint, type -> navController.navigate(Screen.FeatureUpselling(entryPoint, type)) },
+        onUpselling = { entryPoint, type ->
+            navController.navigate(Screen.FeatureUpselling(entryPoint, type, UpsellingTrigger.UserTap))
+        },
         onMonthlyToYearlyUpselling = {
             navController.navigate(Dialog.MonthlyToYearlyUpsell(UpsellEntryPoint.NAVBAR_UPSELL))
         },

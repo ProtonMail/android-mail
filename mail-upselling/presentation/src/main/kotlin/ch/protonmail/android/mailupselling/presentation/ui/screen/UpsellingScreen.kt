@@ -114,6 +114,7 @@ object UpsellingScreen {
 
     const val UpsellingEntryPointKey = "UpsellingEntryPointKey"
     const val UpsellingTypeKey = "UpsellingTypeKey"
+    const val UpsellingTriggerKey = "UpsellingTriggerKey"
 }
 
 @AdaptivePreviews

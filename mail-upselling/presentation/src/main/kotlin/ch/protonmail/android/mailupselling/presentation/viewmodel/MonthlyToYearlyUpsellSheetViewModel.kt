@@ -37,6 +37,7 @@ import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpgradeCancelled
 import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpgradeError
 import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpgradeSuccess
 import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpsellButtonTapped
+import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpsellShown
 import ch.protonmail.android.mailupselling.domain.model.MonthlyToYearlyOffer
 import ch.protonmail.android.mailupselling.domain.model.PlanUpgradeCycle
 import ch.protonmail.android.mailupselling.domain.usecase.ObserveMonthlyToYearlyOffer
@@ -65,6 +66,7 @@ class MonthlyToYearlyUpsellSheetViewModel @Inject constructor(
     private val eventLoopRepository: EventLoopRepository,
     private val resetPlanUpgradesCache: ResetPlanUpgradesCache,
     private val recordUpsellButtonTapped: RecordUpsellButtonTapped,
+    private val recordUpsellShown: RecordUpsellShown,
     private val recordUpgradeAttempt: RecordUpgradeAttempt,
     private val recordUpgradeCancelledByUser: RecordUpgradeCancelledByUser,
     private val recordUpgradeError: RecordUpgradeError,
@@ -89,7 +91,9 @@ class MonthlyToYearlyUpsellSheetViewModel @Inject constructor(
         viewModelScope.launch {
             val opened = offer.filterNotNull().first()
             val userId = primaryUserId() ?: return@launch
-            recordUpsellButtonTapped(userId, opened.generalDimensions(entryPoint))
+            val generalDimensions = opened.generalDimensions(entryPoint)
+            recordUpsellButtonTapped(userId, generalDimensions)
+            recordUpsellShown(userId, generalDimensions)
         }
     }
 

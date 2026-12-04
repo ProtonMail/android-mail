@@ -72,10 +72,10 @@ fun UpsellingMailButton(modifier: Modifier = Modifier, onClick: (type: Upselling
     // For now type is not propagated as it will be needed for telemetry purposes in a later story.
     val type = state.value.visibility
 
-    val onButtonClick: (UpsellEntryPoint, UpsellModalVariant) -> Unit = { entryPoint, variant ->
+    val onButtonClick: (UpsellModalVariant) -> Unit = { variant ->
         onClick(type)
         viewModel.recordUpsellButtonTapped(
-            upsellEntryPoint = entryPoint,
+            upsellEntryPoint = UpsellEntryPoint.MAILBOX_TOP_BAR,
             modalVariant = variant
         )
     }
@@ -91,7 +91,7 @@ fun UpsellingMailButton(modifier: Modifier = Modifier, onClick: (type: Upselling
                 UpsellingPromotionalMailButton(
                     modifier = modifier,
                     onButtonClick = {
-                        onButtonClick(UpsellEntryPoint.MAILBOX_TOP_BAR_PROMO, UpsellModalVariant.COMPARISON_PLUS)
+                        onButtonClick(UpsellModalVariant.COMPARISON_PLUS)
                     }
                 )
 
@@ -99,7 +99,7 @@ fun UpsellingMailButton(modifier: Modifier = Modifier, onClick: (type: Upselling
                 UpsellingBlackFridayMailButton(
                     modifier = modifier,
                     onButtonClick = {
-                        onButtonClick(UpsellEntryPoint.MAILBOX_TOP_BAR_PROMO, visibility.toUpsellModalVariant())
+                        onButtonClick(visibility.toUpsellModalVariant())
                     }
                 )
 
@@ -107,7 +107,7 @@ fun UpsellingMailButton(modifier: Modifier = Modifier, onClick: (type: Upselling
                 UpsellingSpringPromoMailButton(
                     modifier = modifier,
                     onButtonClick = {
-                        onButtonClick(UpsellEntryPoint.MAILBOX_TOP_BAR_PROMO, UpsellModalVariant.COMPARISON_PLUS)
+                        onButtonClick(UpsellModalVariant.COMPARISON_PLUS)
                     }
                 )
 
@@ -115,7 +115,7 @@ fun UpsellingMailButton(modifier: Modifier = Modifier, onClick: (type: Upselling
                 UpsellingFallPromoMailButton(
                     modifier = modifier,
                     onButtonClick = {
-                        onButtonClick(UpsellEntryPoint.MAILBOX_TOP_BAR_PROMO, UpsellModalVariant.COMPARISON_UNLIMITED)
+                        onButtonClick(UpsellModalVariant.COMPARISON_UNLIMITED)
                     }
                 )
 
@@ -123,7 +123,7 @@ fun UpsellingMailButton(modifier: Modifier = Modifier, onClick: (type: Upselling
                 UpsellingSummerCampaignMailButton(
                     modifier = modifier,
                     onButtonClick = {
-                        onButtonClick(UpsellEntryPoint.MAILBOX_TOP_BAR_PROMO, UpsellModalVariant.COMPARISON_PLUS)
+                        onButtonClick(UpsellModalVariant.COMPARISON_PLUS)
                     }
                 )
 
@@ -131,7 +131,7 @@ fun UpsellingMailButton(modifier: Modifier = Modifier, onClick: (type: Upselling
                 UpsellingMailButton(
                     modifier = modifier,
                     onButtonClick = {
-                        onButtonClick(UpsellEntryPoint.MAILBOX_TOP_BAR, UpsellModalVariant.COMPARISON_PLUS)
+                        onButtonClick(UpsellModalVariant.COMPARISON_PLUS)
                     }
                 )
 
@@ -139,7 +139,7 @@ fun UpsellingMailButton(modifier: Modifier = Modifier, onClick: (type: Upselling
                 UpsellingUnlimitedButton(
                     modifier = modifier,
                     onButtonClick = {
-                        onButtonClick(UpsellEntryPoint.MAILBOX_TOP_BAR, UpsellModalVariant.COMPARISON_UNLIMITED)
+                        onButtonClick(UpsellModalVariant.COMPARISON_UNLIMITED)
                     }
                 )
         }
@@ -159,7 +159,7 @@ fun PlusToUnlimitedMailButton(modifier: Modifier = Modifier, onClick: () -> Unit
         UpsellingBlackFridayMailButton(
             modifier = modifier,
             onButtonClick = {
-                viewModel.recordUpsellButtonTapped(UpsellEntryPoint.MAILBOX_TOP_BAR_PROMO)
+                viewModel.recordUpsellButtonTapped(UpsellEntryPoint.MAILBOX_TOP_BAR)
                 onClick()
             }
         )

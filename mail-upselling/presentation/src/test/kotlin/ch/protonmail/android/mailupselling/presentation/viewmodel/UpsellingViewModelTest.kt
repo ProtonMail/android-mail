@@ -44,8 +44,10 @@ import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpgradeAttempt
 import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpgradeCancelledByUser
 import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpgradeError
 import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpgradeSuccess
+import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpsellShown
 import ch.protonmail.android.mailupselling.domain.model.PlanUpgradeCycle
 import ch.protonmail.android.mailupselling.domain.model.UpsellingEntryPoint
+import ch.protonmail.android.mailupselling.domain.model.UpsellingTrigger
 import ch.protonmail.android.mailupselling.domain.repository.UpsellRatingTriggerRepository
 import ch.protonmail.android.mailupselling.domain.usecase.ObservePlanUpgrades
 import ch.protonmail.android.mailupselling.domain.usecase.RecordBlackFridayOptOut
@@ -54,7 +56,6 @@ import ch.protonmail.android.mailupselling.domain.usecase.ResetPlanUpgradesCache
 import ch.protonmail.android.mailupselling.domain.usecase.ResolvePlanBeforeUpgrade
 import ch.protonmail.android.mailupselling.presentation.UpsellingContentReducer
 import ch.protonmail.android.mailupselling.presentation.model.UpsellContentTheme
-import ch.protonmail.android.mailupselling.presentation.usecase.ResolveActiveUpsellTheme
 import ch.protonmail.android.mailupselling.presentation.model.UpsellingScreenContentOperation.UpsellingScreenContentEvent
 import ch.protonmail.android.mailupselling.presentation.model.UpsellingScreenContentState
 import ch.protonmail.android.mailupselling.presentation.model.UpsellingTelemetryPayload
@@ -62,6 +63,8 @@ import ch.protonmail.android.mailupselling.presentation.model.planupgrades.PlanU
 import ch.protonmail.android.mailupselling.presentation.model.planupgrades.PlanUpgradeInstanceUiModel
 import ch.protonmail.android.mailupselling.presentation.model.planupgrades.PlanUpgradeVariant
 import ch.protonmail.android.mailupselling.presentation.ui.screen.UpsellingScreen.UpsellingEntryPointKey
+import ch.protonmail.android.mailupselling.presentation.ui.screen.UpsellingScreen.UpsellingTriggerKey
+import ch.protonmail.android.mailupselling.presentation.usecase.ResolveActiveUpsellTheme
 import ch.protonmail.android.test.utils.rule.MainDispatcherRule
 import ch.protonmail.android.testdata.user.UserIdTestData
 import ch.protonmail.android.testdata.user.UserTestData
@@ -114,6 +117,7 @@ internal class UpsellingViewModelTest {
     private val recordUpgradeCancelledByUser = mockk<RecordUpgradeCancelledByUser>(relaxUnitFun = true)
     private val recordUpgradeError = mockk<RecordUpgradeError>(relaxUnitFun = true)
     private val recordUpgradeSuccess = mockk<RecordUpgradeSuccess>(relaxUnitFun = true)
+    private val recordUpsellShown = mockk<RecordUpsellShown>(relaxUnitFun = true)
     private val upsellRatingTriggerRepository = mockk<UpsellRatingTriggerRepository>(relaxUnitFun = true)
     private val resolveActiveUpsellTheme = mockk<ResolveActiveUpsellTheme>(relaxed = true)
     private val recordPlusToUnlimitedOptOut = mockk<RecordPlusToUnlimitedOptOut>(relaxUnitFun = true)
@@ -136,7 +140,143 @@ internal class UpsellingViewModelTest {
         every {
             savedStateHandle.get<String>(UpsellingEntryPointKey)
         } returns Json.encodeToString<UpsellingEntryPoint>(UpsellingEntryPoint.Feature.Navbar)
+        every {
+            savedStateHandle.get<String>(UpsellingTriggerKey)
+        } returns Json.encodeToString(UpsellingTrigger.UserTap)
         coEvery { appEventBroadcaster.emit(any()) } just runs
+    }
+
+    @Test
+    fun `should record upsell shown with the tapped entry point when the screen loads`() = runTest {
+        // Given
+        coEvery { observePlanUpgrades(UpsellingEntryPoint.Feature.Navbar) } returns flowOf(listOf(mockk()))
+        coEvery { upsellingContentReducer.newStateFrom(any()) } returns mockk<UpsellingScreenContentState.Data> {
+            every { plans } returns mockk { every { variant } returns PlanUpgradeVariant.Normal.MailPlus }
+        }
+
+        // When
+        viewModel().state.test { awaitItem() }
+
+        // Then
+        coVerify(exactly = 1) {
+            recordUpsellShown(
+                userId = UserIdTestData.userId,
+                generalDimensions = GeneralDimensions(
+                    upsellEntryPoint = UpsellEntryPoint.MAILBOX_TOP_BAR,
+                    planBeforeUpgrade = "Free plan",
+                    modalVariant = UpsellModalVariant.COMPARISON_PLUS,
+                    upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailAndroidV7UpsellPlanExperiment"),
+                    promoCampaign = null
+                )
+            )
+        }
+    }
+
+    @Test
+    fun `should record upsell shown as dollar promo when the intro price buttons show`() = runTest {
+        // Given
+        coEvery { observePlanUpgrades(UpsellingEntryPoint.Feature.Navbar) } returns flowOf(listOf(mockk()))
+        coEvery { upsellingContentReducer.newStateFrom(any()) } returns mockk<UpsellingScreenContentState.Data> {
+            every { plans } returns mockk {
+                every { variant } returns PlanUpgradeVariant.IntroductoryPrice
+                every { list } returns mockk<PlanUpgradeInstanceListUiModel.Data.IntroPrice> {
+                    every { shorterCycle } returns mockk<PlanUpgradeInstanceUiModel.Promotional>()
+                }
+            }
+        }
+
+        // When
+        viewModel().state.test { awaitItem() }
+
+        // Then
+        coVerify(exactly = 1) {
+            recordUpsellShown(
+                UserIdTestData.userId,
+                GeneralDimensions(
+                    upsellEntryPoint = UpsellEntryPoint.DOLLAR_PROMO,
+                    planBeforeUpgrade = "Free plan",
+                    modalVariant = UpsellModalVariant.COMPARISON_PLUS,
+                    upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailAndroidV7UpsellPlanExperiment"),
+                    promoCampaign = "intro_price"
+                )
+            )
+        }
+    }
+
+    @Test
+    fun `should report the auto trigger entry point when the screen opened automatically`() = runTest {
+        // Given
+        every {
+            savedStateHandle.get<String>(UpsellingTriggerKey)
+        } returns Json.encodeToString(UpsellingTrigger.AutoTrigger)
+        coEvery { observePlanUpgrades(UpsellingEntryPoint.Feature.Navbar) } returns flowOf(listOf(mockk()))
+        coEvery { upsellingContentReducer.newStateFrom(any()) } returns mockk<UpsellingScreenContentState.Data> {
+            every { plans } returns mockk { every { variant } returns PlanUpgradeVariant.Normal.MailPlus }
+        }
+
+        // When
+        val vm = viewModel()
+        vm.state.test { awaitItem() }
+        vm.recordUpgradeAttempt(
+            UpsellingTelemetryPayload(
+                selectedPlan = "Mail Plus",
+                selectedCycle = "Yearly",
+                upsellIsPromotional = false,
+                modalVariant = UpsellModalVariant.COMPARISON_PLUS,
+                isIntroOffer = false
+            )
+        )
+
+        // Then
+        val expectedDimensions = GeneralDimensions(
+            upsellEntryPoint = UpsellEntryPoint.AUTO_TRIGGER,
+            planBeforeUpgrade = "Free plan",
+            modalVariant = UpsellModalVariant.COMPARISON_PLUS,
+            upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailAndroidV7UpsellPlanExperiment"),
+            promoCampaign = null
+        )
+        coVerify(exactly = 1) {
+            recordUpsellShown(UserIdTestData.userId, expectedDimensions)
+            recordUpgradeAttempt(
+                UserIdTestData.userId,
+                expectedDimensions,
+                PlanSpecificDimensions(
+                    selectedPlan = "Mail Plus",
+                    selectedCycle = "Yearly",
+                    upsellIsPromotional = false,
+                    purchaseFlow = PurchaseFlow.LEGACY
+                )
+            )
+        }
+    }
+
+    @Test
+    fun `should report the post onboarding entry point when the screen opened right after onboarding`() = runTest {
+        // Given
+        every {
+            savedStateHandle.get<String>(UpsellingTriggerKey)
+        } returns Json.encodeToString(UpsellingTrigger.PostOnboarding)
+        coEvery { observePlanUpgrades(UpsellingEntryPoint.Feature.Navbar) } returns flowOf(listOf(mockk()))
+        coEvery { upsellingContentReducer.newStateFrom(any()) } returns mockk<UpsellingScreenContentState.Data> {
+            every { plans } returns mockk { every { variant } returns PlanUpgradeVariant.Normal.MailPlus }
+        }
+
+        // When
+        viewModel().state.test { awaitItem() }
+
+        // Then
+        coVerify(exactly = 1) {
+            recordUpsellShown(
+                UserIdTestData.userId,
+                GeneralDimensions(
+                    upsellEntryPoint = UpsellEntryPoint.POST_ONBOARDING,
+                    planBeforeUpgrade = "Free plan",
+                    modalVariant = UpsellModalVariant.COMPARISON_PLUS,
+                    upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailAndroidV7UpsellPlanExperiment"),
+                    promoCampaign = null
+                )
+            )
+        }
     }
 
     @Test
@@ -227,7 +367,12 @@ internal class UpsellingViewModelTest {
         coEvery { observePlanUpgrades(UpsellingEntryPoint.Feature.Navbar) } returns flowOf(expectedList)
 
         val expectedModel = mockk<UpsellingScreenContentState.Data> {
-            every { plans } returns mockk { every { variant } returns PlanUpgradeVariant.IntroductoryPrice }
+            every { plans } returns mockk {
+                every { variant } returns PlanUpgradeVariant.IntroductoryPrice
+                every { list } returns mockk<PlanUpgradeInstanceListUiModel.Data.IntroPrice> {
+                    every { shorterCycle } returns mockk<PlanUpgradeInstanceUiModel.Promotional>()
+                }
+            }
         }
         coEvery { upsellingContentReducer.newStateFrom(any()) } returns expectedModel
 
@@ -287,7 +432,12 @@ internal class UpsellingViewModelTest {
         coEvery { observePlanUpgrades(UpsellingEntryPoint.Feature.Navbar) } returns flowOf(expectedList)
 
         val expectedModel = mockk<UpsellingScreenContentState.Data> {
-            every { plans } returns mockk { every { variant } returns PlanUpgradeVariant.IntroductoryPrice }
+            every { plans } returns mockk {
+                every { variant } returns PlanUpgradeVariant.IntroductoryPrice
+                every { list } returns mockk<PlanUpgradeInstanceListUiModel.Data.IntroPrice> {
+                    every { shorterCycle } returns mockk<PlanUpgradeInstanceUiModel.Promotional>()
+                }
+            }
         }
         coEvery { upsellingContentReducer.newStateFrom(any()) } returns expectedModel
 
@@ -740,6 +890,7 @@ internal class UpsellingViewModelTest {
         recordUpgradeCancelledByUser,
         recordUpgradeError,
         recordUpgradeSuccess,
+        recordUpsellShown,
         upsellRatingTriggerRepository,
         resolveActiveUpsellTheme,
         recordPlusToUnlimitedOptOut,

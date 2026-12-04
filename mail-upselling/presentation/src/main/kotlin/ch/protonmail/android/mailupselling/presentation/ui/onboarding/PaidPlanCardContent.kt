@@ -51,8 +51,7 @@ import ch.protonmail.android.mailupselling.presentation.ui.screen.footer.MailPur
 @Composable
 internal fun PaidPlanCardContent(
     plan: OnboardingPlanUpgradeUiModel.Paid,
-    onDismiss: () -> Unit,
-    onError: (String) -> Unit,
+    actions: PaidPlanCardContent.Actions,
     modifier: Modifier = Modifier
 ) {
     val border = if (plan.isBestValue) {
@@ -105,10 +104,14 @@ internal fun PaidPlanCardContent(
             MailPurchaseButton(
                 plan.planInstance.product,
                 variant = MailPurchaseButtonVariant.Inverted,
-                onSuccess = { _ -> onDismiss() },
+                onPurchaseClicked = { actions.onUpgradeAttempt(plan) },
+                onSuccess = { _ ->
+                    actions.onSuccess(plan)
+                    actions.onDismiss()
+                },
                 onErrorMessage = { errorMessage ->
-                    onError(errorMessage)
-                    onDismiss()
+                    actions.onError(errorMessage)
+                    actions.onDismiss()
                 },
                 onCanceled = {}
             )
@@ -117,6 +120,16 @@ internal fun PaidPlanCardContent(
             OnboardingAutoRenewNotice(planUiModel = plan.planInstance)
         }
     }
+}
+
+internal object PaidPlanCardContent {
+
+    data class Actions(
+        val onDismiss: () -> Unit,
+        val onError: (String) -> Unit,
+        val onUpgradeAttempt: (OnboardingPlanUpgradeUiModel.Paid) -> Unit,
+        val onSuccess: (OnboardingPlanUpgradeUiModel.Paid) -> Unit
+    )
 }
 
 @Composable

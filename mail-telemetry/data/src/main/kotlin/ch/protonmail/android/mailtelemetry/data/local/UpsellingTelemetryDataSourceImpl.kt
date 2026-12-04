@@ -26,6 +26,7 @@ import uniffi.mail_uniffi.recordUpgradeCancelledByUser
 import uniffi.mail_uniffi.recordUpgradeError
 import uniffi.mail_uniffi.recordUpgradeSuccess
 import uniffi.mail_uniffi.recordUpsellButtonTapped
+import uniffi.mail_uniffi.recordUpsellShown
 import javax.inject.Inject
 
 class UpsellingTelemetryDataSourceImpl @Inject constructor() : UpsellingTelemetryDataSource {
@@ -83,6 +84,13 @@ class UpsellingTelemetryDataSourceImpl @Inject constructor() : UpsellingTelemetr
         general: LocalGeneralDimensions
     ) {
         recordUpsellButtonTapped(
+            userSession = mailUserSession.getRustUserSession(),
+            general = general
+        )
+    }
+
+    override suspend fun recordUpsellShown(mailUserSession: MailUserSessionWrapper, general: LocalGeneralDimensions) {
+        recordUpsellShown(
             userSession = mailUserSession.getRustUserSession(),
             general = general
         )
