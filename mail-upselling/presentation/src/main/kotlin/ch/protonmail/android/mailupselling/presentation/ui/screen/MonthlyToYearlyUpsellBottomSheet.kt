@@ -297,7 +297,8 @@ private fun MonthlyToYearlyUpsellBottomSheetContent(
                         actions.onUpgradeErrored()
                         onError(it)
                     },
-                    onCanceled = actions.onUpgradeCancelled
+                    onCanceled = actions.onUpgradeCancelled,
+                    onFailed = actions.onUpgradeErrored
                 )
                 UpsellingSecondaryButton(
                     text = stringResource(R.string.upselling_do_not_show_again),

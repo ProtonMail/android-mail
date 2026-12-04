@@ -45,10 +45,12 @@ import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpgradeCancelled
 import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpgradeError
 import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpgradeSuccess
 import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpsellShown
+import ch.protonmail.android.mailupselling.domain.model.BlackFridayPhase
 import ch.protonmail.android.mailupselling.domain.model.PlanUpgradeCycle
 import ch.protonmail.android.mailupselling.domain.model.UpsellingEntryPoint
 import ch.protonmail.android.mailupselling.domain.model.UpsellingTrigger
 import ch.protonmail.android.mailupselling.domain.repository.UpsellRatingTriggerRepository
+import ch.protonmail.android.mailupselling.domain.usecase.GetCurrentBlackFridayPhase
 import ch.protonmail.android.mailupselling.domain.usecase.ObservePlanUpgrades
 import ch.protonmail.android.mailupselling.domain.usecase.RecordBlackFridayOptOut
 import ch.protonmail.android.mailupselling.domain.usecase.RecordPlusToUnlimitedOptOut
@@ -123,7 +125,10 @@ internal class UpsellingViewModelTest {
     private val recordPlusToUnlimitedOptOut = mockk<RecordPlusToUnlimitedOptOut>(relaxUnitFun = true)
     private val recordBlackFridayOptOut = mockk<RecordBlackFridayOptOut>(relaxUnitFun = true)
     private val resolvePlanBeforeUpgrade = mockk<ResolvePlanBeforeUpgrade> {
-        coEvery { this@mockk() } returns "Free plan"
+        coEvery { this@mockk() } returns "free"
+    }
+    private val getCurrentBlackFridayPhase = mockk<GetCurrentBlackFridayPhase> {
+        coEvery { this@mockk() } returns BlackFridayPhase.None
     }
     private val sdkPurchaseEnabled = mockk<FeatureFlag<Boolean>> {
         coEvery { get() } returns false
@@ -163,7 +168,7 @@ internal class UpsellingViewModelTest {
                 userId = UserIdTestData.userId,
                 generalDimensions = GeneralDimensions(
                     upsellEntryPoint = UpsellEntryPoint.MAILBOX_TOP_BAR,
-                    planBeforeUpgrade = "Free plan",
+                    planBeforeUpgrade = "free",
                     modalVariant = UpsellModalVariant.COMPARISON_PLUS,
                     upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailAndroidV7UpsellPlanExperiment"),
                     promoCampaign = null
@@ -194,7 +199,7 @@ internal class UpsellingViewModelTest {
                 UserIdTestData.userId,
                 GeneralDimensions(
                     upsellEntryPoint = UpsellEntryPoint.DOLLAR_PROMO,
-                    planBeforeUpgrade = "Free plan",
+                    planBeforeUpgrade = "free",
                     modalVariant = UpsellModalVariant.COMPARISON_PLUS,
                     upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailAndroidV7UpsellPlanExperiment"),
                     promoCampaign = "intro_price"
@@ -230,7 +235,7 @@ internal class UpsellingViewModelTest {
         // Then
         val expectedDimensions = GeneralDimensions(
             upsellEntryPoint = UpsellEntryPoint.AUTO_TRIGGER,
-            planBeforeUpgrade = "Free plan",
+            planBeforeUpgrade = "free",
             modalVariant = UpsellModalVariant.COMPARISON_PLUS,
             upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailAndroidV7UpsellPlanExperiment"),
             promoCampaign = null
@@ -270,7 +275,7 @@ internal class UpsellingViewModelTest {
                 UserIdTestData.userId,
                 GeneralDimensions(
                     upsellEntryPoint = UpsellEntryPoint.POST_ONBOARDING,
-                    planBeforeUpgrade = "Free plan",
+                    planBeforeUpgrade = "free",
                     modalVariant = UpsellModalVariant.COMPARISON_PLUS,
                     upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailAndroidV7UpsellPlanExperiment"),
                     promoCampaign = null
@@ -502,7 +507,7 @@ internal class UpsellingViewModelTest {
                 userId = UserIdTestData.userId,
                 generalDimensions = GeneralDimensions(
                     upsellEntryPoint = UpsellEntryPoint.MAILBOX_TOP_BAR,
-                    planBeforeUpgrade = "Free plan",
+                    planBeforeUpgrade = "free",
                     modalVariant = UpsellModalVariant.COMPARISON_PLUS,
                     upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailAndroidV7UpsellPlanExperiment"),
                     promoCampaign = null
@@ -551,9 +556,203 @@ internal class UpsellingViewModelTest {
                 generalDimensions = GeneralDimensions(
                     upsellEntryPoint = UpsellEntryPoint.NAVBAR_UPSELL,
                     planBeforeUpgrade = "mail2022",
-                    modalVariant = UpsellModalVariant.COMPARISON_UNLIMITED,
+                    modalVariant = UpsellModalVariant.PLUS_TO_UNLIMITED_DRIVE,
                     upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailAndroidV7PlusToUnlimitedUpsell"),
                     promoCampaign = "drive"
+                ),
+                planSpecificDimensions = PlanSpecificDimensions(
+                    selectedPlan = "Proton Unlimited",
+                    selectedCycle = "Yearly",
+                    upsellIsPromotional = false,
+                    purchaseFlow = PurchaseFlow.LEGACY
+                )
+            )
+        }
+    }
+
+    @Test
+    fun `should record the current black friday wave on a plus to unlimited black friday upgrade attempt`() = runTest {
+        // Given
+        every {
+            savedStateHandle.get<String>(UpsellingEntryPointKey)
+        } returns Json.encodeToString<UpsellingEntryPoint>(UpsellingEntryPoint.Feature.PlusUnlimited)
+        coEvery { resolvePlanBeforeUpgrade() } returns "mail2022"
+        every { resolveActiveUpsellTheme(UserIdTestData.userId) } returns UpsellContentTheme.Drive
+        coEvery { getCurrentBlackFridayPhase() } returns BlackFridayPhase.Active.Wave2
+        val expectedList = listOf<ProductOfferDetail>(mockk(), mockk())
+        coEvery { observePlanUpgrades(UpsellingEntryPoint.Feature.PlusUnlimited) } returns flowOf(expectedList)
+        val expectedModel = mockk<UpsellingScreenContentState.Data> {
+            every { plans } returns mockk { every { variant } returns PlanUpgradeVariant.BlackFriday.Wave1 }
+        }
+        coEvery { upsellingContentReducer.newStateFrom(any()) } returns expectedModel
+
+        // When
+        val vm = viewModel()
+        vm.recordUpgradeAttempt(
+            UpsellingTelemetryPayload(
+                selectedPlan = "Proton Unlimited",
+                selectedCycle = "Yearly",
+                upsellIsPromotional = false,
+                modalVariant = UpsellModalVariant.COMPARISON_UNLIMITED,
+                isIntroOffer = false
+            )
+        )
+
+        // Then
+        coVerify(exactly = 1) {
+            recordUpgradeAttempt(
+                userId = UserIdTestData.userId,
+                generalDimensions = GeneralDimensions(
+                    upsellEntryPoint = UpsellEntryPoint.NAVBAR_UPSELL,
+                    planBeforeUpgrade = "mail2022",
+                    modalVariant = UpsellModalVariant.COMPARISON_UNLIMITED,
+                    upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailAndroidV7PlusToUnlimitedUpsell"),
+                    promoCampaign = "bf26_wave2"
+                ),
+                planSpecificDimensions = PlanSpecificDimensions(
+                    selectedPlan = "Proton Unlimited",
+                    selectedCycle = "Yearly",
+                    upsellIsPromotional = false,
+                    purchaseFlow = PurchaseFlow.LEGACY
+                )
+            )
+        }
+    }
+
+    @Test
+    fun `should keep the wave read on load when it changes before a plus to unlimited attempt`() = runTest {
+        // Given
+        every {
+            savedStateHandle.get<String>(UpsellingEntryPointKey)
+        } returns Json.encodeToString<UpsellingEntryPoint>(UpsellingEntryPoint.Feature.PlusUnlimited)
+        coEvery { resolvePlanBeforeUpgrade() } returns "mail2022"
+        every { resolveActiveUpsellTheme(UserIdTestData.userId) } returns UpsellContentTheme.Drive
+        coEvery { getCurrentBlackFridayPhase() } returnsMany listOf(
+            BlackFridayPhase.Active.Wave1,
+            BlackFridayPhase.Active.Wave2
+        )
+        val expectedList = listOf<ProductOfferDetail>(mockk(), mockk())
+        coEvery { observePlanUpgrades(UpsellingEntryPoint.Feature.PlusUnlimited) } returns flowOf(expectedList)
+        val expectedModel = mockk<UpsellingScreenContentState.Data> {
+            every { plans } returns mockk { every { variant } returns PlanUpgradeVariant.BlackFriday.Wave1 }
+        }
+        coEvery { upsellingContentReducer.newStateFrom(any()) } returns expectedModel
+
+        // When
+        val vm = viewModel()
+        vm.recordUpgradeAttempt(
+            UpsellingTelemetryPayload(
+                selectedPlan = "Proton Unlimited",
+                selectedCycle = "Yearly",
+                upsellIsPromotional = false,
+                modalVariant = UpsellModalVariant.COMPARISON_UNLIMITED,
+                isIntroOffer = false
+            )
+        )
+
+        // Then
+        coVerify(exactly = 1) {
+            recordUpgradeAttempt(
+                userId = UserIdTestData.userId,
+                generalDimensions = GeneralDimensions(
+                    upsellEntryPoint = UpsellEntryPoint.NAVBAR_UPSELL,
+                    planBeforeUpgrade = "mail2022",
+                    modalVariant = UpsellModalVariant.COMPARISON_UNLIMITED,
+                    upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailAndroidV7PlusToUnlimitedUpsell"),
+                    promoCampaign = "bf26_wave1"
+                ),
+                planSpecificDimensions = PlanSpecificDimensions(
+                    selectedPlan = "Proton Unlimited",
+                    selectedCycle = "Yearly",
+                    upsellIsPromotional = false,
+                    purchaseFlow = PurchaseFlow.LEGACY
+                )
+            )
+        }
+    }
+
+    @Test
+    fun `should keep the layout wave on a free black friday attempt when the wave changes`() = runTest {
+        // Given
+        coEvery { getCurrentBlackFridayPhase() } returns BlackFridayPhase.Active.Wave2
+        val expectedList = listOf<ProductOfferDetail>(mockk(), mockk())
+        coEvery { observePlanUpgrades(UpsellingEntryPoint.Feature.Navbar) } returns flowOf(expectedList)
+        val expectedModel = mockk<UpsellingScreenContentState.Data> {
+            every { plans } returns mockk { every { variant } returns PlanUpgradeVariant.BlackFriday.Wave1 }
+        }
+        coEvery { upsellingContentReducer.newStateFrom(any()) } returns expectedModel
+
+        // When
+        val vm = viewModel()
+        vm.recordUpgradeAttempt(
+            UpsellingTelemetryPayload(
+                selectedPlan = "Proton Unlimited",
+                selectedCycle = "Yearly",
+                upsellIsPromotional = false,
+                modalVariant = UpsellModalVariant.COMPARISON_UNLIMITED,
+                isIntroOffer = false
+            )
+        )
+
+        // Then
+        coVerify(exactly = 1) {
+            recordUpgradeAttempt(
+                userId = UserIdTestData.userId,
+                generalDimensions = GeneralDimensions(
+                    upsellEntryPoint = UpsellEntryPoint.MAILBOX_TOP_BAR,
+                    planBeforeUpgrade = "free",
+                    modalVariant = UpsellModalVariant.COMPARISON_UNLIMITED,
+                    upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailAndroidV7UpsellPlanExperiment"),
+                    promoCampaign = "bf26_wave1"
+                ),
+                planSpecificDimensions = PlanSpecificDimensions(
+                    selectedPlan = "Proton Unlimited",
+                    selectedCycle = "Yearly",
+                    upsellIsPromotional = false,
+                    purchaseFlow = PurchaseFlow.LEGACY
+                )
+            )
+        }
+    }
+
+    @Test
+    fun `should keep black friday dimensions on a plus to unlimited attempt after the waves end`() = runTest {
+        // Given
+        coEvery { getCurrentBlackFridayPhase() } returns BlackFridayPhase.None
+        every {
+            savedStateHandle.get<String>(UpsellingEntryPointKey)
+        } returns Json.encodeToString<UpsellingEntryPoint>(UpsellingEntryPoint.Feature.PlusUnlimited)
+        coEvery { resolvePlanBeforeUpgrade() } returns "mail2022"
+        every { resolveActiveUpsellTheme(UserIdTestData.userId) } returns UpsellContentTheme.Drive
+        val expectedList = listOf<ProductOfferDetail>(mockk(), mockk())
+        coEvery { observePlanUpgrades(UpsellingEntryPoint.Feature.PlusUnlimited) } returns flowOf(expectedList)
+        val expectedModel = mockk<UpsellingScreenContentState.Data> {
+            every { plans } returns mockk { every { variant } returns PlanUpgradeVariant.BlackFriday.Wave1 }
+        }
+        coEvery { upsellingContentReducer.newStateFrom(any()) } returns expectedModel
+
+        // When
+        val vm = viewModel()
+        vm.recordUpgradeAttempt(
+            UpsellingTelemetryPayload(
+                selectedPlan = "Proton Unlimited",
+                selectedCycle = "Yearly",
+                upsellIsPromotional = false,
+                modalVariant = UpsellModalVariant.COMPARISON_UNLIMITED,
+                isIntroOffer = false
+            )
+        )
+
+        // Then
+        coVerify(exactly = 1) {
+            recordUpgradeAttempt(
+                userId = UserIdTestData.userId,
+                generalDimensions = GeneralDimensions(
+                    upsellEntryPoint = UpsellEntryPoint.NAVBAR_UPSELL,
+                    planBeforeUpgrade = "mail2022",
+                    modalVariant = UpsellModalVariant.COMPARISON_UNLIMITED,
+                    upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailAndroidV7PlusToUnlimitedUpsell"),
+                    promoCampaign = "bf26_wave1"
                 ),
                 planSpecificDimensions = PlanSpecificDimensions(
                     selectedPlan = "Proton Unlimited",
@@ -593,7 +792,7 @@ internal class UpsellingViewModelTest {
                 userId = UserIdTestData.userId,
                 generalDimensions = GeneralDimensions(
                     upsellEntryPoint = UpsellEntryPoint.MAILBOX_TOP_BAR,
-                    planBeforeUpgrade = "Free plan",
+                    planBeforeUpgrade = "free",
                     modalVariant = UpsellModalVariant.COMPARISON_PLUS,
                     upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailAndroidV7UpsellPlanExperiment"),
                     promoCampaign = null
@@ -636,7 +835,7 @@ internal class UpsellingViewModelTest {
                 userId = UserIdTestData.userId,
                 generalDimensions = GeneralDimensions(
                     upsellEntryPoint = UpsellEntryPoint.MAILBOX_TOP_BAR,
-                    planBeforeUpgrade = "Free plan",
+                    planBeforeUpgrade = "free",
                     modalVariant = UpsellModalVariant.COMPARISON_PLUS,
                     upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailAndroidV7UpsellPlanExperiment"),
                     promoCampaign = null
@@ -679,7 +878,7 @@ internal class UpsellingViewModelTest {
                 userId = UserIdTestData.userId,
                 generalDimensions = GeneralDimensions(
                     upsellEntryPoint = UpsellEntryPoint.MAILBOX_TOP_BAR,
-                    planBeforeUpgrade = "Free plan",
+                    planBeforeUpgrade = "free",
                     modalVariant = UpsellModalVariant.COMPARISON_PLUS,
                     upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailAndroidV7UpsellPlanExperiment"),
                     promoCampaign = null
@@ -896,6 +1095,7 @@ internal class UpsellingViewModelTest {
         recordPlusToUnlimitedOptOut,
         recordBlackFridayOptOut,
         resolvePlanBeforeUpgrade,
+        getCurrentBlackFridayPhase,
         sdkPurchaseEnabled,
         reportByoeTelemetryEvent
     )

@@ -104,7 +104,8 @@ internal fun PaymentButtonsHorizontalLayout(
                     actions.onUpgradeErrored(upsellingTelemetryPayload)
                     actions.onError(it)
                 },
-                onCanceled = { actions.onUpgradeCancelled(upsellingTelemetryPayload) }
+                onCanceled = { actions.onUpgradeCancelled(upsellingTelemetryPayload) },
+                onFailed = { actions.onUpgradeErrored(upsellingTelemetryPayload) }
             )
         }
 

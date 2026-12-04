@@ -159,7 +159,7 @@ fun PlusToUnlimitedMailButton(modifier: Modifier = Modifier, onClick: () -> Unit
         UpsellingBlackFridayMailButton(
             modifier = modifier,
             onButtonClick = {
-                viewModel.recordUpsellButtonTapped(UpsellEntryPoint.MAILBOX_TOP_BAR)
+                viewModel.recordUpsellButtonTapped(UpsellEntryPoint.NAVBAR_UPSELL)
                 onClick()
             }
         )

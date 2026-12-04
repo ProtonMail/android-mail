@@ -367,6 +367,21 @@ internal class SdkBackedPurchaseButtonProcessorTest {
     }
 
     @Test
+    fun `Payment SDK - a failed store sheet emits Loading then Failed without broadcasting`() = runTest {
+        val failure = SessionState.Purchasing.Terminal.Failure(
+            PaymentException.StoreError(PaymentExceptionCode.STORE_PURCHASE, RuntimeException("declined"))
+        )
+        coEvery { flag.get() } returns true
+        every { observeSessionState.invoke() } returns MutableSharedFlow()
+        coEvery { purchaseProduct.invoke(any(), any()) } returns Result.success(failure)
+
+        val states = subject.onAction(PurchaseButtonAction.Purchase(product)).toList()
+
+        assertEquals(listOf(PurchaseButtonState.Loading, PurchaseButtonState.Failed), states)
+        coVerify(exactly = 0) { accountEventBroadcaster.emit(any()) }
+    }
+
+    @Test
     fun `Payment SDK - a cancel on the session stream emits Loading then Canceled`() = runTest {
         coEvery { flag.get() } returns true
         every { observeSessionState.invoke() } returns flowOf(
@@ -382,7 +397,7 @@ internal class SdkBackedPurchaseButtonProcessorTest {
     }
 
     @Test
-    fun `Payment SDK - a store failure on the session stream resets to Idle without broadcasting`() = runTest {
+    fun `Payment SDK - a store failure on the session stream emits Failed without broadcasting`() = runTest {
         val failure = SessionState.Purchasing.Terminal.Failure(
             PaymentException.StoreError(PaymentExceptionCode.STORE_PURCHASE, RuntimeException("declined"))
         )
@@ -396,7 +411,7 @@ internal class SdkBackedPurchaseButtonProcessorTest {
 
         val states = subject.onAction(PurchaseButtonAction.Purchase(product)).toList()
 
-        assertEquals(listOf(PurchaseButtonState.Loading, PurchaseButtonState.Idle), states)
+        assertEquals(listOf(PurchaseButtonState.Loading, PurchaseButtonState.Failed), states)
         coVerify(exactly = 0) { accountEventBroadcaster.emit(any()) }
     }
 

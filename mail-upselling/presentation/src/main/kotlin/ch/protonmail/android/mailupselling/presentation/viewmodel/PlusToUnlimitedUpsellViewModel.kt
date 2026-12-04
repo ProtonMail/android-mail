@@ -30,7 +30,6 @@ import ch.protonmail.android.mailtelemetry.domain.model.UpsellEntryPoint
 import ch.protonmail.android.mailtelemetry.domain.model.UpsellExperimentFlag
 import ch.protonmail.android.mailtelemetry.domain.model.UpsellModalVariant
 import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpsellButtonTapped
-import ch.protonmail.android.mailupselling.domain.model.BlackFridayPhase
 import ch.protonmail.android.mailupselling.domain.model.PlusToUnlimitedOffer
 import ch.protonmail.android.mailupselling.domain.usecase.GetCurrentBlackFridayPhase
 import ch.protonmail.android.mailupselling.domain.usecase.ObservePlusToUnlimitedEligibility
@@ -89,22 +88,22 @@ class PlusToUnlimitedUpsellViewModel @Inject constructor(
 
     fun recordUpsellButtonTapped(upsellEntryPoint: UpsellEntryPoint) = viewModelScope.launch {
         val entryPointState = state.value
-        val blackFridayVariant = if (entryPointState?.isBlackFriday == true) currentBlackFridayVariant() else null
+        val isBlackFriday = entryPointState?.isBlackFriday == true
+        val blackFridayOfferId = if (isBlackFriday) {
+            getCurrentBlackFridayPhase().toOfferId() ?: PlanUpgradeVariant.BlackFriday.Wave1.toOfferId()
+        } else {
+            null
+        }
+        val theme = entryPointState?.theme?.takeUnless { isBlackFriday }
         recordUpsellButtonTapped(
             userId = observePrimaryUserId().filterNotNull().first(),
             generalDimensions = GeneralDimensions(
                 upsellEntryPoint = upsellEntryPoint,
                 planBeforeUpgrade = resolvePlanBeforeUpgrade(),
-                modalVariant = UpsellModalVariant.COMPARISON_UNLIMITED,
+                modalVariant = theme?.modalVariant ?: UpsellModalVariant.COMPARISON_UNLIMITED,
                 upsellExperimentFlag = UpsellExperimentFlag(flagName = PlusToUnlimitedUpsellExperiment.key),
-                promoCampaign = blackFridayVariant?.toOfferId() ?: entryPointState?.theme?.telemetryId
+                promoCampaign = blackFridayOfferId ?: theme?.telemetryId
             )
         )
-    }
-
-    private suspend fun currentBlackFridayVariant() = when (getCurrentBlackFridayPhase()) {
-        BlackFridayPhase.Active.Wave1 -> PlanUpgradeVariant.BlackFriday.Wave1
-        BlackFridayPhase.Active.Wave2 -> PlanUpgradeVariant.BlackFriday.Wave2
-        BlackFridayPhase.None -> null
     }
 }

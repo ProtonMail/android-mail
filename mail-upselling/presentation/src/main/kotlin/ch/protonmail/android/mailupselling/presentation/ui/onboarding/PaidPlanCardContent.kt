@@ -113,7 +113,8 @@ internal fun PaidPlanCardContent(
                     actions.onError(errorMessage)
                     actions.onDismiss()
                 },
-                onCanceled = {}
+                onCanceled = {},
+                onFailed = {}
             )
 
             Spacer(modifier = Modifier.height(ProtonDimens.Spacing.ExtraTiny))

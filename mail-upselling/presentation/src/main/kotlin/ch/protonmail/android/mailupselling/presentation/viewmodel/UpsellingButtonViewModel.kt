@@ -29,6 +29,7 @@ import ch.protonmail.android.mailtelemetry.domain.model.UpsellExperimentFlag
 import ch.protonmail.android.mailtelemetry.domain.model.UpsellModalVariant
 import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpsellButtonTapped
 import ch.protonmail.android.mailupselling.domain.model.UpsellingEntryPoint
+import ch.protonmail.android.mailupselling.domain.usecase.ResolvePlanBeforeUpgrade
 import ch.protonmail.android.mailupselling.presentation.extension.toOfferId
 import ch.protonmail.android.mailupselling.presentation.model.UpsellingState
 import ch.protonmail.android.mailupselling.presentation.model.UpsellingVisibility
@@ -50,6 +51,7 @@ class UpsellingButtonViewModel @AssistedInject constructor(
     @Assisted val upsellingEntryPoint: UpsellingEntryPoint.Feature,
     private val recordUpsellButtonTapped: RecordUpsellButtonTapped,
     private val observePrimaryUserId: ObservePrimaryUserId,
+    private val resolvePlanBeforeUpgrade: ResolvePlanBeforeUpgrade,
     observeUpsellingVisibility: ObserveUpsellingVisibility
 ) : ViewModel() {
 
@@ -67,7 +69,7 @@ class UpsellingButtonViewModel @AssistedInject constructor(
                 userId = observePrimaryUserId().filterNotNull().first(),
                 generalDimensions = GeneralDimensions(
                     upsellEntryPoint = upsellEntryPoint,
-                    planBeforeUpgrade = FREE_PLAN,
+                    planBeforeUpgrade = resolvePlanBeforeUpgrade(),
                     modalVariant = modalVariant,
                     upsellExperimentFlag = UpsellExperimentFlag(
                         flagName = UpsellPlanExperiment.key
@@ -88,5 +90,3 @@ class UpsellingButtonViewModel @AssistedInject constructor(
         val initialState = UpsellingState(visibility = UpsellingVisibility.Hidden)
     }
 }
-
-private const val FREE_PLAN = "Free plan"

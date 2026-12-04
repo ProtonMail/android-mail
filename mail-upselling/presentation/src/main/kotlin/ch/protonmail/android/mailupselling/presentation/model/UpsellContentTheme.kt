@@ -20,6 +20,7 @@ package ch.protonmail.android.mailupselling.presentation.model
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import ch.protonmail.android.mailtelemetry.domain.model.UpsellModalVariant
 import ch.protonmail.android.mailupselling.presentation.R
 
 enum class UpsellContentTheme(
@@ -27,55 +28,63 @@ enum class UpsellContentTheme(
     @StringRes val titleRes: Int,
     @StringRes val rowTitleRes: Int,
     @StringRes val rowSubtitleRes: Int,
-    val telemetryId: String
+    val telemetryId: String,
+    val modalVariant: UpsellModalVariant
 ) {
     Generic(
         R.drawable.illustration_pu_generic,
         R.string.upselling_pu_generic_title,
         R.string.upselling_pu_row_generic_title,
         R.string.upselling_pu_row_generic_subtitle,
-        "generic"
+        "generic",
+        UpsellModalVariant.PLUS_TO_UNLIMITED_GENERIC
     ),
     ThreatProtection(
         R.drawable.illustration_pu_sentinel,
         R.string.upselling_pu_threat_protection_title,
         R.string.upselling_pu_row_threat_protection_title,
         R.string.upselling_pu_row_threat_protection_subtitle,
-        "inbox-threat-protection"
+        "inbox-threat-protection",
+        UpsellModalVariant.PLUS_TO_UNLIMITED_INBOX_THREAT_PROTECTION
     ),
     Aliases(
         R.drawable.illustration_pu_aliases,
         R.string.upselling_pu_aliases_title,
         R.string.upselling_pu_row_aliases_title,
         R.string.upselling_pu_row_aliases_subtitle,
-        "inbox-unlimited-aliases"
+        "inbox-unlimited-aliases",
+        UpsellModalVariant.PLUS_TO_UNLIMITED_INBOX_UNLIMITED_ALIASES
     ),
     Drive(
         R.drawable.illustration_pu_drive,
         R.string.upselling_pu_drive_title,
         R.string.upselling_pu_row_drive_title,
         R.string.upselling_pu_row_drive_subtitle,
-        "drive"
+        "drive",
+        UpsellModalVariant.PLUS_TO_UNLIMITED_DRIVE
     ),
     VpnBrowse(
         R.drawable.illustration_pu_vpn,
         R.string.upselling_pu_vpn_browse_title,
         R.string.upselling_pu_row_vpn_browse_title,
         R.string.upselling_pu_row_vpn_browse_subtitle,
-        "vpn-browse-securely"
+        "vpn-browse-securely",
+        UpsellModalVariant.PLUS_TO_UNLIMITED_VPN_BROWSE_SECURELY
     ),
     VpnStreaming(
         R.drawable.illustration_pu_streaming,
         R.string.upselling_pu_vpn_streaming_title,
         R.string.upselling_pu_row_vpn_streaming_title,
         R.string.upselling_pu_row_vpn_streaming_subtitle,
-        "vpn-unblock-streaming"
+        "vpn-unblock-streaming",
+        UpsellModalVariant.PLUS_TO_UNLIMITED_VPN_UNBLOCK_STREAMING
     ),
     Pass(
         R.drawable.illustration_pu_pass,
         R.string.upselling_pu_pass_title,
         R.string.upselling_pu_row_pass_title,
         R.string.upselling_pu_row_pass_subtitle,
-        "pass"
+        "pass",
+        UpsellModalVariant.PLUS_TO_UNLIMITED_PASS
     )
 }

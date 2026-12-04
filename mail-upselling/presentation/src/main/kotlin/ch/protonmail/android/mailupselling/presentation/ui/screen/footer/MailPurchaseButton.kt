@@ -64,6 +64,7 @@ fun MailPurchaseButton(
     onSuccess: (Product) -> Unit = {},
     onErrorMessage: (String) -> Unit = {},
     onCanceled: () -> Unit,
+    onFailed: () -> Unit,
     viewModel: PurchaseButtonViewModel? = hiltViewModelOrNull<PurchaseButtonViewModel>(product.productId)
 ) {
     val state = viewModel?.state?.collectAsStateWithLifecycle()?.value
@@ -75,6 +76,10 @@ fun MailPurchaseButton(
             is PurchaseButtonState.Error -> if (state !== errorReportedBeforeEntry) onErrorMessage(state.message)
             PurchaseButtonState.Canceled -> {
                 onCanceled()
+                viewModel?.perform(PurchaseButtonAction.Init)
+            }
+            PurchaseButtonState.Failed -> {
+                onFailed()
                 viewModel?.perform(PurchaseButtonAction.Init)
             }
             else -> Unit

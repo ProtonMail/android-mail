@@ -18,6 +18,7 @@
 
 package ch.protonmail.android.mailupselling.presentation.extension
 
+import ch.protonmail.android.mailupselling.domain.model.BlackFridayPhase
 import ch.protonmail.android.mailupselling.presentation.model.UpsellingVisibility
 import ch.protonmail.android.mailupselling.presentation.model.planupgrades.PlanUpgradeVariant
 
@@ -47,6 +48,12 @@ internal fun UpsellingVisibility.toOfferId(): String? = when (this) {
     is UpsellingVisibility.Promotional.FallPromo.Wave2 -> FALL_WAVE2
     is UpsellingVisibility.Normal,
     is UpsellingVisibility.Hidden -> null
+}
+
+internal fun BlackFridayPhase.toOfferId(): String? = when (this) {
+    BlackFridayPhase.Active.Wave1 -> BLACK_FRIDAY_WAVE1
+    BlackFridayPhase.Active.Wave2 -> BLACK_FRIDAY_WAVE2
+    BlackFridayPhase.None -> null
 }
 
 private const val INTRO_PRICE = "intro_price"

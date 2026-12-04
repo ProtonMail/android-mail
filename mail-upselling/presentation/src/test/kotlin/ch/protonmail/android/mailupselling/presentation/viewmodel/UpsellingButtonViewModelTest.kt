@@ -26,6 +26,7 @@ import ch.protonmail.android.mailtelemetry.domain.model.UpsellExperimentFlag
 import ch.protonmail.android.mailtelemetry.domain.model.UpsellModalVariant
 import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpsellButtonTapped
 import ch.protonmail.android.mailupselling.domain.model.UpsellingEntryPoint
+import ch.protonmail.android.mailupselling.domain.usecase.ResolvePlanBeforeUpgrade
 import ch.protonmail.android.mailupselling.presentation.model.UpsellingState
 import ch.protonmail.android.mailupselling.presentation.model.UpsellingVisibility
 import ch.protonmail.android.mailupselling.presentation.usecase.ObserveUpsellingVisibility
@@ -56,6 +57,9 @@ internal class UpsellingButtonViewModelTest {
     private val observePrimaryUserId = mockk<ObservePrimaryUserId> {
         every { this@mockk() } returns MutableStateFlow<UserId?>(UserIdTestData.userId)
     }
+    private val resolvePlanBeforeUpgrade = mockk<ResolvePlanBeforeUpgrade> {
+        coEvery { this@mockk() } returns "free"
+    }
     private val observeVisibilityUseCase = mockk<ObserveUpsellingVisibility>()
 
     @AfterTest
@@ -73,6 +77,7 @@ internal class UpsellingButtonViewModelTest {
             UpsellingEntryPoint.Feature.MobileSignature,
             recordUpsellButtonTapped,
             observePrimaryUserId,
+            resolvePlanBeforeUpgrade,
             observeVisibilityUseCase
         )
 
@@ -93,6 +98,7 @@ internal class UpsellingButtonViewModelTest {
             UpsellingEntryPoint.Feature.MobileSignature,
             recordUpsellButtonTapped,
             observePrimaryUserId,
+            resolvePlanBeforeUpgrade,
             observeVisibilityUseCase
         )
 
@@ -113,6 +119,7 @@ internal class UpsellingButtonViewModelTest {
             UpsellingEntryPoint.Feature.MobileSignature,
             recordUpsellButtonTapped,
             observePrimaryUserId,
+            resolvePlanBeforeUpgrade,
             observeVisibilityUseCase
         )
 
@@ -133,6 +140,7 @@ internal class UpsellingButtonViewModelTest {
             UpsellingEntryPoint.Feature.Navbar,
             recordUpsellButtonTapped,
             observePrimaryUserId,
+            resolvePlanBeforeUpgrade,
             observeVisibilityUseCase
         )
         coEvery {
@@ -140,7 +148,7 @@ internal class UpsellingButtonViewModelTest {
                 UserIdTestData.userId,
                 GeneralDimensions(
                     upsellEntryPoint = UpsellEntryPoint.NAVBAR_UPSELL,
-                    planBeforeUpgrade = "Free plan",
+                    planBeforeUpgrade = "free",
                     modalVariant = UpsellModalVariant.COMPARISON_PLUS,
                     upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailAndroidV7UpsellPlanExperiment"),
                     promoCampaign = null
@@ -157,7 +165,7 @@ internal class UpsellingButtonViewModelTest {
                 UserIdTestData.userId,
                 GeneralDimensions(
                     upsellEntryPoint = UpsellEntryPoint.NAVBAR_UPSELL,
-                    planBeforeUpgrade = "Free plan",
+                    planBeforeUpgrade = "free",
                     modalVariant = UpsellModalVariant.COMPARISON_PLUS,
                     upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailAndroidV7UpsellPlanExperiment"),
                     promoCampaign = null

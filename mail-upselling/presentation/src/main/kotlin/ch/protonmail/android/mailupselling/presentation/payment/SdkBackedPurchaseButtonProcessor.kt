@@ -53,6 +53,7 @@ import me.proton.android.payment.purchase.model.SessionState
 import me.proton.android.payment.purchase.usecase.ObserveSessionState
 import me.proton.android.payment.purchase.usecase.PurchaseProduct
 import me.proton.android.payment.purchase.usecase.ReconcileOutstandingPurchases
+import timber.log.Timber
 
 @Singleton
 class SdkBackedPurchaseButtonProcessor @Inject constructor(
@@ -127,7 +128,7 @@ class SdkBackedPurchaseButtonProcessor @Inject constructor(
         when (storeStep) {
             is SessionState.Purchasing.Terminal.Failure -> {
                 outcome.cancel()
-                PurchaseButtonState.Idle
+                storeStep.failed()
             }
             SessionState.Purchasing.Terminal.Canceled -> {
                 outcome.cancel()
@@ -155,9 +156,14 @@ class SdkBackedPurchaseButtonProcessor @Inject constructor(
         }
         is SessionState.Reconciling.Terminal.Failure -> errorState()
         SessionState.Purchasing.Terminal.Canceled -> PurchaseButtonState.Canceled
-        is SessionState.Purchasing.Terminal.Failure,
+        is SessionState.Purchasing.Terminal.Failure -> failed()
         SessionState.Idle -> PurchaseButtonState.Idle
         else -> null
+    }
+
+    private fun SessionState.Purchasing.Terminal.Failure.failed(): PurchaseButtonState {
+        Timber.w(exception, "Store purchase failed")
+        return PurchaseButtonState.Failed
     }
 
     private fun Throwable?.isSessionInProgress() =

@@ -44,14 +44,14 @@ internal class ResolvePlanBeforeUpgradeTest {
     fun `falls back to the free plan when there is no subscription`() = runTest {
         coEvery { getCurrentSubscriptions() } returns emptyList()
 
-        assertEquals("Free plan", resolvePlanBeforeUpgrade())
+        assertEquals("free", resolvePlanBeforeUpgrade())
     }
 
     @Test
     fun `falls back to the free plan when the subscriptions cannot be read`() = runTest {
         coEvery { getCurrentSubscriptions() } throws IllegalStateException("no payments sdk")
 
-        assertEquals("Free plan", resolvePlanBeforeUpgrade())
+        assertEquals("free", resolvePlanBeforeUpgrade())
     }
 
     private fun subscription(name: String) = mockk<SubscriptionDetail> {

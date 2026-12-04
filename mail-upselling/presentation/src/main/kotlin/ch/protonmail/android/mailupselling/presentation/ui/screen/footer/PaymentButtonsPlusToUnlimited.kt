@@ -109,7 +109,8 @@ internal fun PaymentButtonsPlusToUnlimited(
                 actions.onUpgradeErrored(telemetryPayload)
                 actions.onError(it)
             },
-            onCanceled = { actions.onUpgradeCancelled(telemetryPayload) }
+            onCanceled = { actions.onUpgradeCancelled(telemetryPayload) },
+            onFailed = { actions.onUpgradeErrored(telemetryPayload) }
         )
 
         Spacer(modifier = Modifier.height(ProtonDimens.Spacing.Medium))

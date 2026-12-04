@@ -37,6 +37,6 @@ class ResolvePlanBeforeUpgrade @Inject constructor(
 
     private companion object {
 
-        const val FreePlan = "Free plan"
+        const val FreePlan = "free"
     }
 }

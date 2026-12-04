@@ -51,6 +51,7 @@ import ch.protonmail.android.mailupselling.domain.model.PlanUpgradeCycle
 import ch.protonmail.android.mailupselling.domain.model.UpsellingEntryPoint
 import ch.protonmail.android.mailupselling.domain.model.UpsellingTrigger
 import ch.protonmail.android.mailupselling.domain.repository.UpsellRatingTriggerRepository
+import ch.protonmail.android.mailupselling.domain.usecase.GetCurrentBlackFridayPhase
 import ch.protonmail.android.mailupselling.domain.usecase.ObservePlanUpgrades
 import ch.protonmail.android.mailupselling.domain.usecase.RecordBlackFridayOptOut
 import ch.protonmail.android.mailupselling.domain.usecase.RecordPlusToUnlimitedOptOut
@@ -120,6 +121,7 @@ internal class UpsellingViewModel @Inject constructor(
     private val recordPlusToUnlimitedOptOut: RecordPlusToUnlimitedOptOut,
     private val recordBlackFridayOptOut: RecordBlackFridayOptOut,
     private val resolvePlanBeforeUpgrade: ResolvePlanBeforeUpgrade,
+    private val getCurrentBlackFridayPhase: GetCurrentBlackFridayPhase,
     @IsSdkUpgradesPurchaseEnabled private val sdkPurchaseEnabled: FeatureFlag<Boolean>,
     private val reportByoeTelemetryEvent: ReportByoeTelemetryEvent
 ) : ViewModel() {
@@ -143,8 +145,13 @@ internal class UpsellingViewModel @Inject constructor(
 
     private val planBeforeUpgrade = viewModelScope.async { resolvePlanBeforeUpgrade() }
 
+    private val blackFridayPhase = viewModelScope.async { getCurrentBlackFridayPhase() }
+
+    private val currentVariant: PlanUpgradeVariant?
+        get() = (mutableState.value as? UpsellingScreenContentState.Data)?.plans?.variant
+
     private val currentOfferId: String?
-        get() = (mutableState.value as? UpsellingScreenContentState.Data)?.plans?.variant?.toOfferId()
+        get() = currentVariant?.toOfferId()
 
     private val experimentFlagKey
         get() = if (entryPoint == UpsellingEntryPoint.Feature.PlusUnlimited) {
@@ -215,15 +222,13 @@ internal class UpsellingViewModel @Inject constructor(
     }
 
     fun optOutOfBlackFridayAfterPurchase() = appScope.launch {
-        val variant = (mutableState.value as? UpsellingScreenContentState.Data)?.plans?.variant
-        if (variant !is PlanUpgradeVariant.BlackFriday) return@launch
+        if (currentVariant !is PlanUpgradeVariant.BlackFriday) return@launch
         recordBlackFridayOptOut(primaryUserId.first())
     }
 
     fun recordDoNotShowAgain() = appScope.launch {
         val userId = observePrimaryUserId().first() ?: return@launch
-        val variant = (mutableState.value as? UpsellingScreenContentState.Data)?.plans?.variant
-        if (variant is PlanUpgradeVariant.BlackFriday) {
+        if (currentVariant is PlanUpgradeVariant.BlackFriday) {
             recordBlackFridayOptOut(userId)
         } else {
             recordPlusToUnlimitedOptOut(userId)
@@ -332,15 +337,21 @@ internal class UpsellingViewModel @Inject constructor(
         return if (showsOnlyShorterCycle) shorterCycle.cycle else longerCycle.cycle
     }
 
-    private suspend fun generalDimensions(modalVariant: UpsellModalVariant, isIntroOffer: Boolean) = GeneralDimensions(
-        upsellEntryPoint = telemetryEntryPoint(isIntroOffer),
-        planBeforeUpgrade = planBeforeUpgrade.await(),
-        modalVariant = modalVariant,
-        upsellExperimentFlag = UpsellExperimentFlag(
-            flagName = experimentFlagKey
-        ),
-        promoCampaign = currentOfferId ?: activeTheme?.telemetryId
-    )
+    private suspend fun generalDimensions(modalVariant: UpsellModalVariant, isIntroOffer: Boolean): GeneralDimensions {
+        val isBlackFriday = currentVariant is PlanUpgradeVariant.BlackFriday
+        val isPlusToUnlimitedBlackFriday = isBlackFriday && entryPoint == UpsellingEntryPoint.Feature.PlusUnlimited
+        val blackFridayOfferId = if (isPlusToUnlimitedBlackFriday) blackFridayPhase.await().toOfferId() else null
+        val theme = activeTheme?.takeUnless { isBlackFriday }
+        return GeneralDimensions(
+            upsellEntryPoint = telemetryEntryPoint(isIntroOffer),
+            planBeforeUpgrade = planBeforeUpgrade.await(),
+            modalVariant = theme?.modalVariant ?: modalVariant,
+            upsellExperimentFlag = UpsellExperimentFlag(
+                flagName = experimentFlagKey
+            ),
+            promoCampaign = blackFridayOfferId ?: currentOfferId ?: theme?.telemetryId
+        )
+    }
 
     private fun telemetryEntryPoint(isIntroOffer: Boolean) = when (trigger) {
         UpsellingTrigger.AutoTrigger -> UpsellEntryPoint.AUTO_TRIGGER

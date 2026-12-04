@@ -56,6 +56,13 @@ fun UpsellModalVariant.toLocal() = when (this) {
     UpsellModalVariant.COMPARISON_UNLIMITED -> LocalUpsellModalVariant.COMPARISON_UNLIMITED
     UpsellModalVariant.MONTHLY_TO_YEARLY_PLUS -> LocalUpsellModalVariant.MONTHLY_TO_YEARLY_PLUS
     UpsellModalVariant.MONTHLY_TO_YEARLY_UNLIMITED -> LocalUpsellModalVariant.MONTHLY_TO_YEARLY_UNLIMITED
+    UpsellModalVariant.PLUS_TO_UNLIMITED_GENERIC -> LocalUpsellModalVariant.GENERIC
+    UpsellModalVariant.PLUS_TO_UNLIMITED_INBOX_THREAT_PROTECTION -> LocalUpsellModalVariant.INBOX_THREAT_PROTECTION
+    UpsellModalVariant.PLUS_TO_UNLIMITED_INBOX_UNLIMITED_ALIASES -> LocalUpsellModalVariant.INBOX_UNLIMITED_ALIASES
+    UpsellModalVariant.PLUS_TO_UNLIMITED_DRIVE -> LocalUpsellModalVariant.DRIVE
+    UpsellModalVariant.PLUS_TO_UNLIMITED_VPN_BROWSE_SECURELY -> LocalUpsellModalVariant.VPN_BROWSE_SECURELY
+    UpsellModalVariant.PLUS_TO_UNLIMITED_VPN_UNBLOCK_STREAMING -> LocalUpsellModalVariant.VPN_UNBLOCK_STREAMING
+    UpsellModalVariant.PLUS_TO_UNLIMITED_PASS -> LocalUpsellModalVariant.PASS
 }
 
 fun UpsellExperimentFlag.toLocal() = LocalUpsellExperimentFlag(

@@ -53,7 +53,7 @@ internal class OnboardingUpsellTelemetryTrackerTest {
     private val recordUpgradeAttempt = mockk<RecordUpgradeAttempt>(relaxUnitFun = true)
     private val recordUpgradeSuccess = mockk<RecordUpgradeSuccess>(relaxUnitFun = true)
     private val resolvePlanBeforeUpgrade = mockk<ResolvePlanBeforeUpgrade> {
-        coEvery { this@mockk() } returns "Free plan"
+        coEvery { this@mockk() } returns "free"
     }
     private val sdkPurchaseEnabled = mockk<FeatureFlag<Boolean>> {
         coEvery { get() } returns true
@@ -122,7 +122,7 @@ internal class OnboardingUpsellTelemetryTrackerTest {
 
     private fun generalDimensions(modalVariant: UpsellModalVariant, promoCampaign: String?) = GeneralDimensions(
         upsellEntryPoint = UpsellEntryPoint.POST_ONBOARDING,
-        planBeforeUpgrade = "Free plan",
+        planBeforeUpgrade = "free",
         modalVariant = modalVariant,
         upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailAndroidV7UpsellPlanExperiment"),
         promoCampaign = promoCampaign

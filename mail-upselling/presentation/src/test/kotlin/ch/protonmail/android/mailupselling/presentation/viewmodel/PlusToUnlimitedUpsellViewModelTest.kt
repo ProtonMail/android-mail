@@ -160,7 +160,7 @@ internal class PlusToUnlimitedUpsellViewModelTest {
                 generalDimensions = GeneralDimensions(
                     upsellEntryPoint = UpsellEntryPoint.NAVBAR_UPSELL,
                     planBeforeUpgrade = "mail2022",
-                    modalVariant = UpsellModalVariant.COMPARISON_UNLIMITED,
+                    modalVariant = UpsellModalVariant.PLUS_TO_UNLIMITED_DRIVE,
                     upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailAndroidV7PlusToUnlimitedUpsell"),
                     promoCampaign = "drive"
                 )
@@ -179,7 +179,7 @@ internal class PlusToUnlimitedUpsellViewModelTest {
         // When
         viewModel.state.test {
             awaitItem()
-            viewModel.recordUpsellButtonTapped(UpsellEntryPoint.MAILBOX_TOP_BAR)
+            viewModel.recordUpsellButtonTapped(UpsellEntryPoint.NAVBAR_UPSELL)
         }
 
         // Then
@@ -187,7 +187,7 @@ internal class PlusToUnlimitedUpsellViewModelTest {
             recordUpsellButtonTapped(
                 userId = UserIdTestData.userId,
                 generalDimensions = GeneralDimensions(
-                    upsellEntryPoint = UpsellEntryPoint.MAILBOX_TOP_BAR,
+                    upsellEntryPoint = UpsellEntryPoint.NAVBAR_UPSELL,
                     planBeforeUpgrade = "mail2022",
                     modalVariant = UpsellModalVariant.COMPARISON_UNLIMITED,
                     upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailAndroidV7PlusToUnlimitedUpsell"),
@@ -208,7 +208,7 @@ internal class PlusToUnlimitedUpsellViewModelTest {
         // When
         viewModel.state.test {
             awaitItem()
-            viewModel.recordUpsellButtonTapped(UpsellEntryPoint.MAILBOX_TOP_BAR)
+            viewModel.recordUpsellButtonTapped(UpsellEntryPoint.NAVBAR_UPSELL)
         }
 
         // Then
@@ -216,11 +216,40 @@ internal class PlusToUnlimitedUpsellViewModelTest {
             recordUpsellButtonTapped(
                 userId = UserIdTestData.userId,
                 generalDimensions = GeneralDimensions(
-                    upsellEntryPoint = UpsellEntryPoint.MAILBOX_TOP_BAR,
+                    upsellEntryPoint = UpsellEntryPoint.NAVBAR_UPSELL,
                     planBeforeUpgrade = "mail2022",
                     modalVariant = UpsellModalVariant.COMPARISON_UNLIMITED,
                     upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailAndroidV7PlusToUnlimitedUpsell"),
                     promoCampaign = "bf26_wave2"
+                )
+            )
+        }
+    }
+
+    @Test
+    fun `records the black friday wave 1 campaign on the upsell button tap after the waves end`() = runTest {
+        // Given
+        every { observePlusToUnlimitedEligibility(UserIdTestData.userId) } returns
+            flowOf(PlusToUnlimitedOffer.BlackFriday.right())
+        coEvery { getCurrentBlackFridayPhase() } returns BlackFridayPhase.None
+        val viewModel = viewModel()
+
+        // When
+        viewModel.state.test {
+            awaitItem()
+            viewModel.recordUpsellButtonTapped(UpsellEntryPoint.NAVBAR_UPSELL)
+        }
+
+        // Then
+        coVerify {
+            recordUpsellButtonTapped(
+                userId = UserIdTestData.userId,
+                generalDimensions = GeneralDimensions(
+                    upsellEntryPoint = UpsellEntryPoint.NAVBAR_UPSELL,
+                    planBeforeUpgrade = "mail2022",
+                    modalVariant = UpsellModalVariant.COMPARISON_UNLIMITED,
+                    upsellExperimentFlag = UpsellExperimentFlag(flagName = "MailAndroidV7PlusToUnlimitedUpsell"),
+                    promoCampaign = "bf26_wave1"
                 )
             )
         }
