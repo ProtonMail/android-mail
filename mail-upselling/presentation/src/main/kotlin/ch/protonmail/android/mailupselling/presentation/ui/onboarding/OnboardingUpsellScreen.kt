@@ -106,6 +106,8 @@ fun OnboardingUpsellScreen(actions: OnboardingUpsellScreen.Actions) {
                     onDismiss = actions.onDismiss,
                     onError = actions.onError,
                     onUpgradeAttempt = viewModel::recordUpgradeAttempt,
+                    onUpgradeCancelled = viewModel::recordUpgradeCancelledByUser,
+                    onUpgradeErrored = viewModel::recordUpgradeError,
                     onSuccess = { plan ->
                         viewModel.recordUpgradeSuccess(plan)
                         viewModel.onPurchaseSuccess()
@@ -206,10 +208,7 @@ internal fun OnboardingPlansLayout(
     var selectedCycle by rememberSaveable { mutableStateOf(initialCycle) }
     val selectedTabIndex = cycles.indexOf(selectedCycle)
 
-    val plans = when (selectedCycle) {
-        PlanUpgradeCycle.Yearly -> planUiModels.yearlyPlans
-        PlanUpgradeCycle.Monthly -> planUiModels.monthlyPlans
-    }
+    val plans = planUiModels.plansFor(selectedCycle)
 
     Column(
         modifier = Modifier

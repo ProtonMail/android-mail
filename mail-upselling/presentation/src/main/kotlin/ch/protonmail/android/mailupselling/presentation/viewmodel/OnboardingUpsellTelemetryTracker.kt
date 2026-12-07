@@ -30,12 +30,16 @@ import ch.protonmail.android.mailtelemetry.domain.model.UpsellEntryPoint
 import ch.protonmail.android.mailtelemetry.domain.model.UpsellExperimentFlag
 import ch.protonmail.android.mailtelemetry.domain.model.UpsellModalVariant
 import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpgradeAttempt
+import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpgradeCancelledByUser
+import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpgradeError
 import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpgradeSuccess
 import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpsellShown
+import ch.protonmail.android.mailupselling.domain.model.PlanUpgradeCycle
 import ch.protonmail.android.mailupselling.domain.usecase.ResolvePlanBeforeUpgrade
 import ch.protonmail.android.mailupselling.presentation.extension.toOfferId
 import ch.protonmail.android.mailupselling.presentation.extension.toUpsellModalVariant
 import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingPlanUpgradeUiModel
+import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingUpsellLayout
 import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingUpsellState
 import ch.protonmail.android.mailupselling.presentation.model.planupgrades.PlanUpgradeInstanceUiModel
 import kotlinx.coroutines.CoroutineScope
@@ -50,6 +54,8 @@ internal class OnboardingUpsellTelemetryTracker @Inject constructor(
     private val recordUpsellShown: RecordUpsellShown,
     private val recordUpgradeAttempt: RecordUpgradeAttempt,
     private val recordUpgradeSuccess: RecordUpgradeSuccess,
+    private val recordUpgradeCancelledByUser: RecordUpgradeCancelledByUser,
+    private val recordUpgradeError: RecordUpgradeError,
     resolvePlanBeforeUpgrade: ResolvePlanBeforeUpgrade,
     @IsSdkUpgradesPurchaseEnabled private val sdkPurchaseEnabled: FeatureFlag<Boolean>,
     observePrimaryUserId: ObservePrimaryUserId,
@@ -78,6 +84,12 @@ internal class OnboardingUpsellTelemetryTracker @Inject constructor(
     fun recordUpgradeSuccess(plan: OnboardingPlanUpgradeUiModel.Paid) =
         recordUpgradeEvent(plan, recordUpgradeSuccess::invoke)
 
+    fun recordUpgradeCancelledByUser(plan: OnboardingPlanUpgradeUiModel.Paid) =
+        recordUpgradeEvent(plan, recordUpgradeCancelledByUser::invoke)
+
+    fun recordUpgradeError(plan: OnboardingPlanUpgradeUiModel.Paid) =
+        recordUpgradeEvent(plan, recordUpgradeError::invoke)
+
     private fun recordUpgradeEvent(
         plan: OnboardingPlanUpgradeUiModel.Paid,
         record: suspend (UserId, GeneralDimensions, PlanSpecificDimensions) -> Unit
@@ -105,7 +117,18 @@ internal class OnboardingUpsellTelemetryTracker @Inject constructor(
         promoCampaign = promoCampaign
     )
 
-    private fun OnboardingUpsellState.Data.defaultPaidPlan() = planUiModels.yearlyPlans
-        .filterIsInstance<OnboardingPlanUpgradeUiModel.Paid>()
-        .firstOrNull()
+    private fun OnboardingUpsellState.Data.defaultPaidPlan(): OnboardingPlanUpgradeUiModel.Paid? =
+        when (val layout = layout) {
+            is OnboardingUpsellLayout.PlanPicker -> {
+                val paidPlans = paidPlans(layout.defaultCycle)
+                paidPlans.firstOrNull { it.planType == layout.preselectedPlan } ?: paidPlans.firstOrNull()
+            }
+
+            is OnboardingUpsellLayout.PlanCards -> paidPlans(PlanUpgradeCycle.Yearly).firstOrNull()
+
+            is OnboardingUpsellLayout.SingleOffer -> null
+        }
+
+    private fun OnboardingUpsellState.Data.paidPlans(cycle: PlanUpgradeCycle) =
+        planUiModels.plansFor(cycle).filterIsInstance<OnboardingPlanUpgradeUiModel.Paid>()
 }

@@ -88,11 +88,12 @@ internal fun PaidPlanCardContent(
             onPurchaseClicked = { actions.onUpgradeAttempt(plan) },
             onSuccess = { _ -> actions.onSuccess(plan) },
             onErrorMessage = { errorMessage ->
+                actions.onUpgradeErrored(plan)
                 actions.onError(errorMessage)
                 actions.onDismiss()
             },
-            onCanceled = {},
-            onFailed = {}
+            onCanceled = { actions.onUpgradeCancelled(plan) },
+            onFailed = { actions.onUpgradeErrored(plan) }
         )
 
         Spacer(modifier = Modifier.height(ProtonDimens.Spacing.ExtraTiny))
@@ -188,6 +189,8 @@ internal object PaidPlanCardContent {
         val onDismiss: () -> Unit,
         val onError: (String) -> Unit,
         val onUpgradeAttempt: (OnboardingPlanUpgradeUiModel.Paid) -> Unit,
+        val onUpgradeCancelled: (OnboardingPlanUpgradeUiModel.Paid) -> Unit,
+        val onUpgradeErrored: (OnboardingPlanUpgradeUiModel.Paid) -> Unit,
         val onSuccess: (OnboardingPlanUpgradeUiModel.Paid) -> Unit
     ) {
 
@@ -197,6 +200,8 @@ internal object PaidPlanCardContent {
                 onDismiss = {},
                 onError = {},
                 onUpgradeAttempt = {},
+                onUpgradeCancelled = {},
+                onUpgradeErrored = {},
                 onSuccess = {}
             )
         }

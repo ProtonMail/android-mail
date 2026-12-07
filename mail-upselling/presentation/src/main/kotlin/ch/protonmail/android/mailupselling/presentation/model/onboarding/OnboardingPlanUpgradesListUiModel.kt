@@ -18,6 +18,7 @@
 
 package ch.protonmail.android.mailupselling.presentation.model.onboarding
 
+import ch.protonmail.android.mailupselling.domain.model.PlanUpgradeCycle
 import ch.protonmail.android.mailupselling.presentation.model.planupgrades.PlanUpgradeInstanceUiModel
 
 internal data class OnboardingPlanUpgradesListUiModel(
@@ -32,4 +33,9 @@ internal data class OnboardingPlanUpgradesListUiModel(
             .filterIsInstance<PlanUpgradeInstanceUiModel.Standard>()
             .mapNotNull { it.discountRate }
             .maxOrNull()
+
+    fun plansFor(cycle: PlanUpgradeCycle): List<OnboardingPlanUpgradeUiModel> = when (cycle) {
+        PlanUpgradeCycle.Yearly -> yearlyPlans
+        PlanUpgradeCycle.Monthly -> monthlyPlans
+    }
 }

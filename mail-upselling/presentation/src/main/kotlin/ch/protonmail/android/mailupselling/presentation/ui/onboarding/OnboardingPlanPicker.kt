@@ -109,11 +109,12 @@ private fun OnboardingPlanPickerBar(
                 onPurchaseClicked = { actions.onUpgradeAttempt(selectedPlan) },
                 onSuccess = { _ -> actions.onSuccess(selectedPlan) },
                 onErrorMessage = { errorMessage ->
+                    actions.onUpgradeErrored(selectedPlan)
                     actions.onError(errorMessage)
                     actions.onDismiss()
                 },
-                onCanceled = {},
-                onFailed = {}
+                onCanceled = { actions.onUpgradeCancelled(selectedPlan) },
+                onFailed = { actions.onUpgradeErrored(selectedPlan) }
             )
         }
 

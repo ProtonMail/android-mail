@@ -27,9 +27,12 @@ import ch.protonmail.android.mailtelemetry.domain.model.UpsellEntryPoint
 import ch.protonmail.android.mailtelemetry.domain.model.UpsellExperimentFlag
 import ch.protonmail.android.mailtelemetry.domain.model.UpsellModalVariant
 import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpgradeAttempt
+import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpgradeCancelledByUser
+import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpgradeError
 import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpgradeSuccess
 import ch.protonmail.android.mailtelemetry.domain.usecase.RecordUpsellShown
 import ch.protonmail.android.mailupselling.domain.model.PlanUpgradeCycle
+import ch.protonmail.android.mailupselling.domain.model.PlanUpgradePlanType
 import ch.protonmail.android.mailupselling.domain.usecase.ResolvePlanBeforeUpgrade
 import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingPlanUpgradeUiModel
 import ch.protonmail.android.mailupselling.presentation.model.onboarding.OnboardingPlanUpgradesListUiModel
@@ -53,6 +56,8 @@ internal class OnboardingUpsellTelemetryTrackerTest {
     private val recordUpsellShown = mockk<RecordUpsellShown>(relaxUnitFun = true)
     private val recordUpgradeAttempt = mockk<RecordUpgradeAttempt>(relaxUnitFun = true)
     private val recordUpgradeSuccess = mockk<RecordUpgradeSuccess>(relaxUnitFun = true)
+    private val recordUpgradeCancelledByUser = mockk<RecordUpgradeCancelledByUser>(relaxUnitFun = true)
+    private val recordUpgradeError = mockk<RecordUpgradeError>(relaxUnitFun = true)
     private val resolvePlanBeforeUpgrade = mockk<ResolvePlanBeforeUpgrade> {
         coEvery { this@mockk() } returns "free"
     }
@@ -67,6 +72,8 @@ internal class OnboardingUpsellTelemetryTrackerTest {
         recordUpsellShown,
         recordUpgradeAttempt,
         recordUpgradeSuccess,
+        recordUpgradeCancelledByUser,
+        recordUpgradeError,
         resolvePlanBeforeUpgrade,
         sdkPurchaseEnabled,
         observePrimaryUserId,
@@ -76,20 +83,18 @@ internal class OnboardingUpsellTelemetryTrackerTest {
     @Test
     fun `should record one shown upsell and the attempt with the tapped plan's campaign`() = runTest {
         // Given
-        val unlimitedYearly = mockk<OnboardingPlanUpgradeUiModel.Paid> {
-            every { variant } returns PlanUpgradeVariant.IntroductoryPrice
-            every { planInstance } returns mockk<PlanUpgradeInstanceUiModel.Standard> {
-                every { product.planName } returns "bundle2022"
-                every { cycle } returns PlanUpgradeCycle.Yearly
-            }
-        }
-        val mailPlusYearly = mockk<OnboardingPlanUpgradeUiModel.Paid> {
-            every { variant } returns PlanUpgradeVariant.Normal.MailPlus
-            every { planInstance } returns mockk<PlanUpgradeInstanceUiModel.Standard> {
-                every { product.planName } returns "mail2022"
-                every { cycle } returns PlanUpgradeCycle.Yearly
-            }
-        }
+        val unlimitedYearly = paidPlan(
+            PlanUpgradePlanType.Unlimited,
+            PlanUpgradeVariant.IntroductoryPrice,
+            "bundle2022",
+            PlanUpgradeCycle.Yearly
+        )
+        val mailPlusYearly = paidPlan(
+            PlanUpgradePlanType.MailPlus,
+            PlanUpgradeVariant.Normal.MailPlus,
+            "mail2022",
+            PlanUpgradeCycle.Yearly
+        )
         val data = OnboardingUpsellState.Data(
             OnboardingPlanUpgradesListUiModel(
                 monthlyPlans = emptyList(),
@@ -119,6 +124,133 @@ internal class OnboardingUpsellTelemetryTrackerTest {
                     purchaseFlow = PurchaseFlow.SDK
                 )
             )
+        }
+    }
+
+    @Test
+    fun `should record a cancelled and an errored upgrade with the tapped plan`() = runTest {
+        // Given
+        val mailPlusYearly = paidPlan(
+            PlanUpgradePlanType.MailPlus,
+            PlanUpgradeVariant.Normal.MailPlus,
+            "mail2022",
+            PlanUpgradeCycle.Yearly
+        )
+
+        // When
+        tracker.recordUpgradeCancelledByUser(mailPlusYearly)
+        tracker.recordUpgradeError(mailPlusYearly)
+
+        // Then
+        val expectedPlanDimensions = PlanSpecificDimensions(
+            selectedPlan = "mail2022",
+            selectedCycle = "Yearly",
+            upsellIsPromotional = false,
+            purchaseFlow = PurchaseFlow.SDK
+        )
+        coVerify(exactly = 1) {
+            recordUpgradeCancelledByUser(
+                UserTestData.Primary.userId,
+                generalDimensions(UpsellModalVariant.COMPARISON_PLUS, promoCampaign = null),
+                expectedPlanDimensions
+            )
+            recordUpgradeError(
+                UserTestData.Primary.userId,
+                generalDimensions(UpsellModalVariant.COMPARISON_PLUS, promoCampaign = null),
+                expectedPlanDimensions
+            )
+        }
+    }
+
+    @Test
+    fun `should record the preselected plan of the default cycle as shown for the plan picker`() = runTest {
+        // Given
+        val unlimitedMonthly = paidPlan(
+            PlanUpgradePlanType.Unlimited,
+            PlanUpgradeVariant.Normal.Unlimited,
+            "bundle2022",
+            PlanUpgradeCycle.Monthly
+        )
+        val mailPlusMonthlyIntro = paidPlan(
+            PlanUpgradePlanType.MailPlus,
+            PlanUpgradeVariant.IntroductoryPrice,
+            "mail2022",
+            PlanUpgradeCycle.Monthly
+        )
+        val data = OnboardingUpsellState.Data(
+            OnboardingPlanUpgradesListUiModel(
+                monthlyPlans = listOf(unlimitedMonthly, mailPlusMonthlyIntro),
+                yearlyPlans = emptyList()
+            ),
+            OnboardingUpsellLayout.PlanPicker(
+                defaultCycle = PlanUpgradeCycle.Monthly,
+                preselectedPlan = PlanUpgradePlanType.MailPlus,
+                recommendedPlan = PlanUpgradePlanType.MailPlus
+            )
+        )
+
+        // When
+        tracker.recordShown(data)
+
+        // Then
+        coVerify(exactly = 1) {
+            recordUpsellShown(
+                UserTestData.Primary.userId,
+                generalDimensions(UpsellModalVariant.COMPARISON_PLUS, "intro_price")
+            )
+        }
+    }
+
+    @Test
+    fun `should record the first paid plan as shown when the picker preselects free`() = runTest {
+        // Given
+        val unlimitedYearly = paidPlan(
+            PlanUpgradePlanType.Unlimited,
+            PlanUpgradeVariant.Normal.Unlimited,
+            "bundle2022",
+            PlanUpgradeCycle.Yearly
+        )
+        val mailPlusYearly = paidPlan(
+            PlanUpgradePlanType.MailPlus,
+            PlanUpgradeVariant.Normal.MailPlus,
+            "mail2022",
+            PlanUpgradeCycle.Yearly
+        )
+        val data = OnboardingUpsellState.Data(
+            OnboardingPlanUpgradesListUiModel(
+                monthlyPlans = emptyList(),
+                yearlyPlans = listOf(unlimitedYearly, mailPlusYearly)
+            ),
+            OnboardingUpsellLayout.PlanPicker(
+                defaultCycle = PlanUpgradeCycle.Yearly,
+                preselectedPlan = PlanUpgradePlanType.Free,
+                recommendedPlan = null
+            )
+        )
+
+        // When
+        tracker.recordShown(data)
+
+        // Then
+        coVerify(exactly = 1) {
+            recordUpsellShown(
+                UserTestData.Primary.userId,
+                generalDimensions(UpsellModalVariant.COMPARISON_UNLIMITED, promoCampaign = null)
+            )
+        }
+    }
+
+    private fun paidPlan(
+        planType: PlanUpgradePlanType,
+        variant: PlanUpgradeVariant,
+        planName: String,
+        cycle: PlanUpgradeCycle
+    ) = mockk<OnboardingPlanUpgradeUiModel.Paid> {
+        every { this@mockk.planType } returns planType
+        every { this@mockk.variant } returns variant
+        every { planInstance } returns mockk<PlanUpgradeInstanceUiModel.Standard> {
+            every { product.planName } returns planName
+            every { this@mockk.cycle } returns cycle
         }
     }
 

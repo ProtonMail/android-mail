@@ -112,6 +112,11 @@ internal class OnboardingUpsellViewModel @Inject constructor(
 
     fun recordUpgradeSuccess(plan: OnboardingPlanUpgradeUiModel.Paid) = telemetryTracker.recordUpgradeSuccess(plan)
 
+    fun recordUpgradeCancelledByUser(plan: OnboardingPlanUpgradeUiModel.Paid) =
+        telemetryTracker.recordUpgradeCancelledByUser(plan)
+
+    fun recordUpgradeError(plan: OnboardingPlanUpgradeUiModel.Paid) = telemetryTracker.recordUpgradeError(plan)
+
     fun onPurchaseSuccess() = appScope.launch {
         val userId = observePrimaryUserId().first() ?: return@launch
         eventLoopRepository.triggerAndWait(userId)
