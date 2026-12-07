@@ -280,7 +280,6 @@ private fun MonthlyToYearlyUpsellBottomSheetContent(
                 )
             }
             Column(
-                modifier = Modifier.padding(top = ProtonDimens.Spacing.Large),
                 verticalArrangement = Arrangement.spacedBy(ProtonDimens.Spacing.MediumLight)
             ) {
                 MailPurchaseButton(
