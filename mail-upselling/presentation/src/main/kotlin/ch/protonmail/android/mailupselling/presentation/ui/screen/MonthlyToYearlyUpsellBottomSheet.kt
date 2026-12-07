@@ -65,6 +65,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ch.protonmail.android.design.compose.component.ProtonCenteredProgress
 import ch.protonmail.android.design.compose.component.ProtonSnackbarHostState
 import ch.protonmail.android.design.compose.component.ProtonSnackbarType
+import ch.protonmail.android.design.compose.component.expandAgainOnResize
 import ch.protonmail.android.design.compose.theme.ProtonDimens
 import ch.protonmail.android.design.compose.theme.ProtonTheme
 import ch.protonmail.android.design.compose.theme.bodyLargeNorm
@@ -138,7 +139,7 @@ fun MonthlyToYearlyUpsellBottomSheet(
 
     ModalBottomSheet(
         onDismissRequest = { close(actions.onDismiss) },
-        modifier = modifier,
+        modifier = modifier.expandAgainOnResize(sheetState, scope),
         sheetState = sheetState,
         shape = ProtonTheme.shapes.bottomSheet,
         containerColor = Color.Transparent,

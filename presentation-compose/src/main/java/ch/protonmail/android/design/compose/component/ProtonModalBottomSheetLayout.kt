@@ -39,7 +39,20 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import ch.protonmail.android.design.compose.theme.ProtonTheme
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+
+// With animations off, Material3 1.4.0 can drop the anchor update when the content grows
+// right after show(). The sheet then stays at its loading height. Expanding again on resize
+// moves it to the new anchor. It's a no-op when the sheet is already in place.
+// Material3 1.5.0-alpha19+ uses foundation's AnchoredDraggableState, which re-snaps to the
+// latest anchors after the drag ends. Remove this once we're on a stable 1.5.0.
+@OptIn(ExperimentalMaterial3Api::class)
+fun Modifier.expandAgainOnResize(sheetState: SheetState, scope: CoroutineScope) = onSizeChanged {
+    if (sheetState.targetValue == SheetValue.Expanded) {
+        scope.launch { sheetState.expand() }
+    }
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -65,16 +78,7 @@ fun ProtonModalBottomSheetLayout(
         ModalBottomSheet(
             onDismissRequest = onDismissed,
             sheetState = sheetState,
-            // With animations off, Material3 1.4.0 can drop the anchor update when the content grows
-            // right after show(). The sheet then stays at its loading height. Expanding again on resize
-            // moves it to the new anchor. It's a no-op when the sheet is already in place.
-            // Material3 1.5.0-alpha19+ uses foundation's AnchoredDraggableState, which re-snaps to the
-            // latest anchors after the drag ends. Remove this once we're on a stable 1.5.0.
-            modifier = Modifier.onSizeChanged {
-                if (sheetState.targetValue == SheetValue.Expanded) {
-                    scope.launch { sheetState.expand() }
-                }
-            },
+            modifier = Modifier.expandAgainOnResize(sheetState, scope),
             shape = shape,
             containerColor = containerColor,
             contentColor = ProtonTheme.colors.textNorm,
