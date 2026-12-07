@@ -171,14 +171,18 @@ internal fun UpsellingScreenContent(
             modifier = modifier
                 .hazeSource(state = hazeState)
                 .fillMaxHeight()
+                .background(backgroundGradient)
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
+                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
                     .verticalScroll(scrollState)
                     .background(backgroundGradient)
                     .padding(bottom = footerHeight + ProtonDimens.Spacing.Large)
-                    .windowInsetsPadding(WindowInsets.safeDrawing),
+                    .windowInsetsPadding(
+                        WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)
+                    ),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Spacer(modifier = Modifier.height(ProtonDimens.Spacing.Huge))
