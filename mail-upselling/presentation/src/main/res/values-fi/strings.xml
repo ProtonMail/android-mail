@@ -131,7 +131,11 @@
   <string name="upselling_onboarding_choose_plan">Valitse tilauksesi</string>
   <string name="upselling_onboarding_choose_plan_monthly">Kuukausittain</string>
   <string name="upselling_onboarding_choose_plan_yearly">Vuosittain</string>
+  <string name="upselling_onboarding_choose_plan_yearly_discount">Yearly (%d%% off)</string>
   <string name="upselling_onboarding_best_value">Paras arvo</string>
+  <string name="upselling_onboarding_recommended">Recommended</string>
+  <string name="upselling_onboarding_first_month">first month</string>
+  <string name="upselling_onboarding_intro_renewal">Then %s per month. Cancel anytime.</string>
   <string name="upselling_onboarding_yearly_savings">Maksa vuosittain ja säästä %s</string>
   <string name="upselling_onboarding_entitlements_show_more">Näytä lisää</string>
   <string name="upselling_onboarding_entitlements_show_less">Näytä vähemmän</string>

@@ -25,9 +25,9 @@
   <string name="padlocks_proton_send_e2ee_verified_recipient_description">Este e-mail está %s no dispositivo do remetente e só pode ser desencriptado pelo destinatário. A Proton não consegue ver o conteúdo do e-mail em momento algum.</string>
   <string name="padlocks_proton_send_e2ee_verified_recipient_description_link_text">encriptado de ponto a ponto</string>
   <string name="padlocks_proton_send_sign_only">E-mail assinado por PGP</string>
-  <string name="padlocks_proton_send_sign_only_description">Este e-mail foi %s por si, o que prova ao destinatário que o e-mail é genuíno e não foi adulterado.</string>
+  <string name="padlocks_proton_send_sign_only_description">Você %s esta mensagem, provando ao destinatário que a sua mensagem é genuína e não foi adulterada.</string>
   <string name="padlocks_proton_send_sign_only_description_link_text">assinado digitalmente</string>
-  <string name="padlocks_proton_send_recipient_pgp_signed_description">Este e-mail foi %s por si, o que prova ao destinatário que o e-mail é genuíno e não foi adulterado.</string>
+  <string name="padlocks_proton_send_recipient_pgp_signed_description">Você %s esta mensagem, provando ao destinatário que a sua mensagem é genuína e não foi adulterada.</string>
   <string name="padlocks_proton_send_recipient_pgp_signed_description_link_text">assinado digitalmente</string>
   <string name="padlocks_proton_send_zero_access_encryption_disabled">Encriptado com zero acesso</string>
   <string name="padlocks_proton_send_zero_access_encryption_disabled_description">Este destinatário desativou a encriptação de ponto a ponto na sua conta.</string>
@@ -45,10 +45,10 @@
   <string name="padlocks_proton_receive_e2ee_verification_failed_no_signature_description">Este e-mail está %s no dispositivo do remetente e só pode ser desencriptado pelo destinatário. A Proton não consegue ver o conteúdo do e-mail em momento algum.</string>
   <string name="padlocks_proton_receive_e2ee_verification_failed_no_signature_description_link_text">encriptado de ponto a ponto</string>
   <string name="padlocks_proton_receive_sign_only_verification_failed">E-mail assinado por PGP com falha na verificação</string>
-  <string name="padlocks_proton_receive_sign_only_verification_failed_description">Este e-mail está armazenado nos servidores da Proton com %s. Nem a Proton nem mais ninguém o pode ler.</string>
+  <string name="padlocks_proton_receive_sign_only_verification_failed_description">Esta mensagem está guardada nos servidores da Proton com %s. Nem a Proton nem qualquer outra pessoa a pode ler.</string>
   <string name="padlocks_proton_receive_sign_only_verification_failed_description_link_text">encriptação de zero acesso</string>
   <string name="padlocks_proton_receive_sign_only_verified_recipient">E-mail assinado por PGP de remetente verificado</string>
-  <string name="padlocks_proton_receive_sign_only_verified_recipient_description">Este e-mail está armazenado nos servidores da Proton com %s. Nem a Proton nem mais ninguém o pode ler.</string>
+  <string name="padlocks_proton_receive_sign_only_verified_recipient_description">Esta mensagem está guardada nos servidores da Proton com %s. Nem a Proton nem qualquer outra pessoa a pode ler.</string>
   <string name="padlocks_proton_receive_sign_only_verified_recipient_description_link_text">encriptação de zero acesso</string>
   <string name="padlocks_proton_zero_access_sent_by_proton">Encriptado com zero acesso</string>
   <string name="padlocks_proton_zero_access_sent_by_proton_description">O e-mail está armazenado nos servidores da Proton com %s. Nem a Proton nem mais ninguém o pode ler.</string>
@@ -93,7 +93,7 @@
   <string name="padlocks_sender_verified_contact_link_text">contacto verificado</string>
   <string name="padlocks_sender_verification_failed">A %s. Confirme a autenticidade do e-mail com o seu contacto.</string>
   <string name="padlocks_sender_verification_failed_link_text">verificação do remetente falhou</string>
-  <string name="padlocks_sender_verification_failed_no_signature">A %s porque o e-mail não foi assinado. Confirme a autenticidade do e-mail com o seu contacto.</string>
+  <string name="padlocks_sender_verification_failed_no_signature">A %s porque não foi assinado. Por favor, confirme a autenticidade da mensagem com o seu contacto.</string>
   <string name="padlocks_sender_verification_failed_no_signature_link_text">verificação do remetente falhou</string>
   <string name="padlocks_recipient_verified_contact">O destinatário é um %s cujas chaves de encriptação são de confiança.</string>
   <string name="padlocks_recipient_verified_contact_link_text">contacto verificado</string>

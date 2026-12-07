@@ -27,7 +27,7 @@
   <string name="mail_settings_privacy_and_security_settings">隐私和安全设置</string>
   <string name="mail_settings_preferences">偏好设置</string>
   <string name="mail_settings_app">个性化设置</string>
-  <string name="mail_settings_content_search">Email content search</string>
+  <string name="mail_settings_content_search">邮件内容搜索</string>
   <string name="mail_settings_connect_gmail">连接您的 Gmail</string>
   <string name="mail_settings_mailbox">邮箱偏好设置</string>
   <string name="mail_settings_new_badge">New</string>

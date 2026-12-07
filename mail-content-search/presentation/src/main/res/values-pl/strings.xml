@@ -5,53 +5,53 @@
   <string name="mail_settings_content_search_learn_more">Dowiedz się więcej…</string>
   <string name="mail_settings_content_search_toggle_title">Wyszukiwanie zawartości</string>
   <string name="mail_settings_content_search_mobile_data_title">Pobierz przez dane mobilne</string>
-  <string name="mail_settings_content_search_mobile_data_hint">Download continues over mobile data if Wi-Fi is lost.</string>
+  <string name="mail_settings_content_search_mobile_data_hint">Pobieranie będzie kontynuowane przy użyciu danych mobilnych, jeśli połączenie Wi-Fi zostanie utracone.</string>
   <string name="mail_settings_content_search_syncing_status">Przygotowywanie %1$d%%…</string>
   <string name="mail_settings_content_search_preparing_status">Przygotowywanie…</string>
   <string name="mail_settings_content_search_waiting_for_wifi_status">Oczekiwanie na sieć Wi-Fi…</string>
-  <string name="mail_settings_content_search_failed_status">Something went wrong while preparing email content search.</string>
+  <string name="mail_settings_content_search_failed_status">Coś poszło nie tak podczas przygotowywania wyszukiwania zawartości wiadomości.</string>
   <string name="mail_settings_content_search_failed_retry">Spróbuj ponownie</string>
   <string name="mail_settings_content_search_update_error">Coś poszło nie tak. Spróbuj ponownie.</string>
-  <string name="mail_settings_content_search_retry_error">Unable to prepare email content search.</string>
+  <string name="mail_settings_content_search_retry_error">Nie udało się przygotować wyszukiwania zawartości wiadomości.</string>
   <string name="mail_settings_content_search_indexing_section">Indeksowanie</string>
   <string name="mail_settings_content_search_indexing_percentage">%1$s%%</string>
-  <string name="mail_settings_content_search_indexing_in_progress">In progress</string>
-  <string name="mail_settings_content_search_indexing_up_to_date">Up to date</string>
+  <string name="mail_settings_content_search_indexing_in_progress">W toku</string>
+  <string name="mail_settings_content_search_indexing_up_to_date">Wersja aktualna</string>
   <string name="mail_settings_content_search_indexing_paused">Wstrzymano</string>
   <string name="mail_settings_content_search_indexing_pause">Wstrzymaj</string>
   <string name="mail_settings_content_search_indexing_resume">Wznów</string>
-  <string name="mail_settings_content_search_indexing_description">Recent emails are indexed first. All indexed messages are searchable while indexing is ongoing.</string>
+  <string name="mail_settings_content_search_indexing_description">Najpierw indeksowane są najnowsze wiadomości. Wszystkie zindeksowane wiadomości można wyszukiwać podczas trwającego indeksowania.</string>
   <string name="mail_settings_content_search_on_this_device_section">Na urządzeniu</string>
   <string name="mail_settings_content_search_index_size">Rozmiar indeksu</string>
   <string name="mail_settings_content_search_clear_data_button">Wyczyść lokalny indeks</string>
   <string name="mail_settings_content_search_clear_data_description">Usunięcie lokalnych danych wyszukiwania wyłączy wyszukiwanie treści wiadomości.</string>
   <string name="mail_settings_content_search_clear_data_dialog_title">Wyczyść lokalny indeks</string>
-  <string name="mail_settings_content_search_clear_data_dialog_message">The search data on this device will be removed. You will need to download it again to search email content.</string>
+  <string name="mail_settings_content_search_clear_data_dialog_message">Dane wyszukiwania na tym urządzeniu zostaną usunięte. Aby wyszukiwać zawartość wiadomości, konieczne będzie ponowne ich pobranie.</string>
   <string name="mail_settings_content_search_clear_data_dialog_confirm">Wyczyść dane</string>
-  <string name="content_search_bottomsheet_title">Mobile data usage</string>
-  <string name="content_search_bottomsheet_description">Your emails will be downloaded to enable private search.</string>
+  <string name="content_search_bottomsheet_title">Zużycie danych mobilnych</string>
+  <string name="content_search_bottomsheet_description">Wiadomości zostaną pobrane, aby włączyć prywatne wyszukiwanie.</string>
   <string name="content_search_bottomsheet_start_indexing">Rozpocznij indeksowanie</string>
-  <string name="content_search_bottomsheet_mobile_data_title">Use mobile data</string>
+  <string name="content_search_bottomsheet_mobile_data_title">Użyj danych mobilnych</string>
   <!-- Content search screen -->
   <string name="content_search_no_results_title_for_query">Brak wyników dla „%1$s”</string>
-  <string name="content_search_no_results_description">Try different keywords or check your spelling.</string>
-  <string name="content_search_no_results_set_up_description">We only searched subjects and senders. Enable content search to search inside emails too.</string>
+  <string name="content_search_no_results_description">Spróbuj innych słów kluczowych lub sprawdź pisownię.</string>
+  <string name="content_search_no_results_set_up_description">Przeszukano tylko tematy i nadawców. Włącz wyszukiwanie zawartości, aby wyszukiwać także wewnątrz wiadomości.</string>
   <string name="content_search_no_results_learn_more">Dowiedz się więcej…</string>
-  <string name="content_search_no_results_set_up_action">Set up content search</string>
+  <string name="content_search_no_results_set_up_action">Skonfiguruj wyszukiwanie zawartości</string>
   <string name="content_search_failed_title">Wyszukiwanie nie powiodło się</string>
   <string name="content_search_failed_description">Coś poszło nie tak. Spróbuj ponownie.</string>
   <string name="content_search_failed_retry">Spróbuj ponownie</string>
-  <string name="content_search_set_up_banner_title">Search inside emails too</string>
-  <string name="content_search_set_up_banner_description">Search the full text of your emails, not just senders and subjects.</string>
-  <string name="content_search_set_up_banner_turn_on">Set up now</string>
+  <string name="content_search_set_up_banner_title">Szukaj także w wiadomościach</string>
+  <string name="content_search_set_up_banner_description">Przeszukuj pełną treść wiadomości, a nie tylko nadawców i tematy.</string>
+  <string name="content_search_set_up_banner_turn_on">Skonfiguruj teraz</string>
   <string name="content_search_set_up_banner_not_now">Nie teraz</string>
-  <string name="content_search_indexing_complete_banner_title">All done!</string>
-  <string name="content_search_indexing_complete_banner_description">Content search is now on, for every email — past and future.</string>
+  <string name="content_search_indexing_complete_banner_title">Wszystko gotowe!</string>
+  <string name="content_search_indexing_complete_banner_description">Wyszukiwanie zawartości jest teraz włączone dla wszystkich wiadomości – przeszłych i przyszłych.</string>
   <string name="content_search_indexing_complete_banner_got_it">Ok</string>
   <string name="content_search_placeholder_text">Szukaj</string>
   <string name="content_search_clear_query_content_description">Wyczyść zapytanie</string>
   <string name="content_search_close_content_description">Zamknij wyszukiwanie</string>
-  <string name="content_search_first_run_description">Type anything to search privately…</string>
+  <string name="content_search_first_run_description">Wpisz cokolwiek, aby wyszukiwać prywatnie…</string>
   <string name="content_search_results_searching">Wyszukiwanie…</string>
   <plurals name="content_search_results_title_with_count">
     <item quantity="one">%1$d wynik</item>
@@ -59,11 +59,11 @@
     <item quantity="many">%1$d wyników</item>
     <item quantity="other">%1$d wyniku</item>
   </plurals>
-  <string name="content_search_min_query_length_notice">Type 3 or more characters to see all results.</string>
+  <string name="content_search_min_query_length_notice">Wpisz co najmniej 3 znaki, aby zobaczyć wszystkie wyniki.</string>
   <!-- Search history -->
   <string name="content_search_recent_searches_title">Ostatnie wyszukiwania</string>
   <string name="content_search_clear_recent_searches">Wyczyść wszystko</string>
-  <string name="content_search_previously_found_title">Previously found</string>
+  <string name="content_search_previously_found_title">Znalezione wcześniej</string>
   <string name="content_search_dismiss_recent_search_content_description">Usuń „%1$s” z ostatnich wyszukiwań</string>
   <!-- Indexing progress -->
   <string name="content_search_indexing_progress">Indeksowanie wiadomości • %1$d%%</string>
@@ -72,7 +72,7 @@
   <string name="content_search_indexing_interrupted_content_description">Indeksowanie przerwane, %1$d%%</string>
   <!-- Selection mode -->
   <string name="content_search_delete_dialog_title">Usunąć trwale?</string>
-  <string name="content_search_delete_dialog_message">These messages will be permanently deleted. This action cannot be undone.</string>
+  <string name="content_search_delete_dialog_message">Te wiadomości zostaną trwale usunięte. Tej czynności nie można cofnąć.</string>
   <string name="content_search_delete_dialog_confirm">Usuń</string>
   <string name="content_search_delete_dialog_cancel">Anuluj</string>
 </resources>

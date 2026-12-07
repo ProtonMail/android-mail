@@ -66,8 +66,8 @@
   <string name="byoe_spotlight_permissions_note">Prossimo passaggio: concedi tutte le autorizzazioni. Proton non chiederà mai il permesso di modificare o eliminare nulla nel tuo account di Gmail</string>
   <!-- BYOE intro and spotlight, Treatment 2 copy -->
   <string name="byoe_spotlight_treatment2_subtitle">Connetti il tuo account Gmail e al resto penseremo noi.</string>
-  <string name="byoe_spotlight_treatment2_benefit_gmail_address">Ricevi e scrivi nel tuo indirizzo Gmail. Tutto direttamente da Proton Mail.</string>
-  <string name="byoe_spotlight_treatment2_benefit_no_edit">Il tuo account Gmail non verrà modificato né eliminato.</string>
+  <string name="byoe_spotlight_treatment2_benefit_gmail_address">Ricevi e scrivi nel tuo indirizzo Gmail. Tutto direttamente da Proton Mail</string>
+  <string name="byoe_spotlight_treatment2_benefit_no_edit">Il tuo account Gmail non verrà modificato né eliminato</string>
   <string name="byoe_spotlight_treatment2_benefit_disconnect">Disconnettiti in qualsiasi momento in tutta sicurezza</string>
   <string name="byoe_spotlight_treatment2_permissions_note">Prossimo passaggio: Google ti chiederà di concedere tutte le autorizzazioni. Concedile tutte per permettere che la connessione funzioni.</string>
 </resources>

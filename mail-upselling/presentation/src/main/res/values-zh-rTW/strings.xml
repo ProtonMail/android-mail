@@ -131,7 +131,11 @@
   <string name="upselling_onboarding_choose_plan">選擇您的方案</string>
   <string name="upselling_onboarding_choose_plan_monthly">每月</string>
   <string name="upselling_onboarding_choose_plan_yearly">每年</string>
+  <string name="upselling_onboarding_choose_plan_yearly_discount">Yearly (%d%% off)</string>
   <string name="upselling_onboarding_best_value">最佳值</string>
+  <string name="upselling_onboarding_recommended">推薦</string>
+  <string name="upselling_onboarding_first_month">第一個月</string>
+  <string name="upselling_onboarding_intro_renewal">之後每個月 %s。任何時候都可以取消。</string>
   <string name="upselling_onboarding_yearly_savings">按年付費，節省 %s</string>
   <string name="upselling_onboarding_entitlements_show_more">顯示更多</string>
   <string name="upselling_onboarding_entitlements_show_less">顯示較少</string>

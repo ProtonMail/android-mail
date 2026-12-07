@@ -131,7 +131,11 @@
   <string name="upselling_onboarding_choose_plan">Vyberte svůj tarif</string>
   <string name="upselling_onboarding_choose_plan_monthly">Měsíční</string>
   <string name="upselling_onboarding_choose_plan_yearly">Roční</string>
+  <string name="upselling_onboarding_choose_plan_yearly_discount">Ročně (sleva %d%%)</string>
   <string name="upselling_onboarding_best_value">Nejvýhodnější</string>
+  <string name="upselling_onboarding_recommended">Doporučeno</string>
+  <string name="upselling_onboarding_first_month">první měsíc</string>
+  <string name="upselling_onboarding_intro_renewal">Poté %s měsíčně. Zrušit lze kdykoli.</string>
   <string name="upselling_onboarding_yearly_savings">Plaťte ročně a ušetřete %s</string>
   <string name="upselling_onboarding_entitlements_show_more">Zobrazit více</string>
   <string name="upselling_onboarding_entitlements_show_less">Zobrazit méně</string>

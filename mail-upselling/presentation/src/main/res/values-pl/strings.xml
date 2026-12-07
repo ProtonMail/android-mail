@@ -131,7 +131,11 @@
   <string name="upselling_onboarding_choose_plan">Wybierz plan</string>
   <string name="upselling_onboarding_choose_plan_monthly">Miesięcznie</string>
   <string name="upselling_onboarding_choose_plan_yearly">Rocznie</string>
+  <string name="upselling_onboarding_choose_plan_yearly_discount">Yearly (%d%% off)</string>
   <string name="upselling_onboarding_best_value">Najlepsza oferta</string>
+  <string name="upselling_onboarding_recommended">Recommended</string>
+  <string name="upselling_onboarding_first_month">first month</string>
+  <string name="upselling_onboarding_intro_renewal">Then %s per month. Cancel anytime.</string>
   <string name="upselling_onboarding_yearly_savings">Zapłać rocznie i oszczędź %s</string>
   <string name="upselling_onboarding_entitlements_show_more">Pokaż więcej</string>
   <string name="upselling_onboarding_entitlements_show_less">Pokaż mniej</string>

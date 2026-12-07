@@ -5,14 +5,14 @@
   <string name="mail_settings_content_search_learn_more">Lue lisää…</string>
   <string name="mail_settings_content_search_toggle_title">Sähköpostien sisältöhaku</string>
   <string name="mail_settings_content_search_mobile_data_title">Salli lataaminen mobiiliverkon välityksellä</string>
-  <string name="mail_settings_content_search_mobile_data_hint">Download continues over mobile data if Wi-Fi is lost.</string>
+  <string name="mail_settings_content_search_mobile_data_hint">Lataus jatkuu mobiilidatan kautta, jos Wi-Fi-yhteys katkeaa.</string>
   <string name="mail_settings_content_search_syncing_status">Valmistellaan %1$d%%…</string>
   <string name="mail_settings_content_search_preparing_status">Valmistellaan…</string>
   <string name="mail_settings_content_search_waiting_for_wifi_status">Odotetaan Wi-Fi-yhteyttä</string>
-  <string name="mail_settings_content_search_failed_status">Something went wrong while preparing email content search.</string>
+  <string name="mail_settings_content_search_failed_status">Jokin meni vikaan sähköpostien sisältöhakua valmisteltaessa.</string>
   <string name="mail_settings_content_search_failed_retry">Yritä uudelleen</string>
   <string name="mail_settings_content_search_update_error">Jotain meni pieleen. Yritä uudelleen.</string>
-  <string name="mail_settings_content_search_retry_error">Unable to prepare email content search.</string>
+  <string name="mail_settings_content_search_retry_error">Sähköpostien sisältöhakua ei voitu valmistella.</string>
   <string name="mail_settings_content_search_indexing_section">Indeksoidaan</string>
   <string name="mail_settings_content_search_indexing_percentage">%1$s %%</string>
   <string name="mail_settings_content_search_indexing_in_progress">Käynnissä</string>
@@ -20,44 +20,44 @@
   <string name="mail_settings_content_search_indexing_paused">Pysäytetty</string>
   <string name="mail_settings_content_search_indexing_pause">Pysäytä</string>
   <string name="mail_settings_content_search_indexing_resume">Jatka</string>
-  <string name="mail_settings_content_search_indexing_description">Recent emails are indexed first. All indexed messages are searchable while indexing is ongoing.</string>
+  <string name="mail_settings_content_search_indexing_description">Uusimmat sähköpostit indeksoidaan ensin. Kaikki indeksoidut viestit ovat haettavissa indeksoinnin aikana.</string>
   <string name="mail_settings_content_search_on_this_device_section">Tällä laitteella</string>
   <string name="mail_settings_content_search_index_size">Indeksin koko</string>
   <string name="mail_settings_content_search_clear_data_button">Tyhjennä paikallinen hakuindeksi</string>
   <string name="mail_settings_content_search_clear_data_description">Paikallisten hakutietojen tyhjentäminen poistaa viestien sisällön haun käytöstä. Voit ottaa sen takaisin käyttöön milloin tahansa.</string>
   <string name="mail_settings_content_search_clear_data_dialog_title">Tyhjennä paikallinen hakuindeksi</string>
-  <string name="mail_settings_content_search_clear_data_dialog_message">The search data on this device will be removed. You will need to download it again to search email content.</string>
+  <string name="mail_settings_content_search_clear_data_dialog_message">Tämän laitteen hakutiedot poistetaan. Sinun on ladattava ne uudelleen, jotta voit hakea sähköpostien sisältöä.</string>
   <string name="mail_settings_content_search_clear_data_dialog_confirm">Tyhjennä tiedot</string>
   <string name="content_search_bottomsheet_title">Mobiilidatan käyttö</string>
-  <string name="content_search_bottomsheet_description">Your emails will be downloaded to enable private search.</string>
+  <string name="content_search_bottomsheet_description">Sähköpostisi ladataan, jotta voit käyttää yksityistä hakua.</string>
   <string name="content_search_bottomsheet_start_indexing">Aloita indeksointi</string>
   <string name="content_search_bottomsheet_mobile_data_title">Käytä mobiilidataa</string>
   <!-- Content search screen -->
   <string name="content_search_no_results_title_for_query">Ei tuloksia haulla \"%1$s\"</string>
   <string name="content_search_no_results_description">Kokeile eri hakusanoja tai tarkista oikeinkirjoitus.</string>
-  <string name="content_search_no_results_set_up_description">We only searched subjects and senders. Enable content search to search inside emails too.</string>
+  <string name="content_search_no_results_set_up_description">Haku kohdistui vain aiheisiin ja lähettäjiin. Ota sisältöhaku käyttöön, jotta voit hakea myös sähköpostien sisällöstä.</string>
   <string name="content_search_no_results_learn_more">Lue lisää…</string>
   <string name="content_search_no_results_set_up_action">Määritä sisältöhaku</string>
   <string name="content_search_failed_title">Haku epäonnistui</string>
-  <string name="content_search_failed_description">Something went wrong. Please try again.</string>
+  <string name="content_search_failed_description">Jokin meni vikaan. Yritä uudelleen.</string>
   <string name="content_search_failed_retry">Yritä uudelleen</string>
   <string name="content_search_set_up_banner_title">Hae myös sähköpostien sisällöstä</string>
-  <string name="content_search_set_up_banner_description">Search the full text of your emails, not just senders and subjects.</string>
+  <string name="content_search_set_up_banner_description">Hae sähköpostien koko tekstistä, ei vain lähettäjistä ja aiheista.</string>
   <string name="content_search_set_up_banner_turn_on">Määritä nyt</string>
   <string name="content_search_set_up_banner_not_now">Ei nyt</string>
   <string name="content_search_indexing_complete_banner_title">Kaikki valmista!</string>
-  <string name="content_search_indexing_complete_banner_description">Content search is now on, for every email — past and future.</string>
+  <string name="content_search_indexing_complete_banner_description">Sisältöhaku on nyt käytössä kaikissa sähköposteissa, sekä aiemmissa että tulevissa.</string>
   <string name="content_search_indexing_complete_banner_got_it">Selvä</string>
   <string name="content_search_placeholder_text">Etsi</string>
   <string name="content_search_clear_query_content_description">Tyhjennä hakusanat</string>
   <string name="content_search_close_content_description">Sulje haku</string>
-  <string name="content_search_first_run_description">Type anything to search privately…</string>
+  <string name="content_search_first_run_description">Kirjoita mitä tahansa hakeaksesi yksityisesti…</string>
   <string name="content_search_results_searching">Haetaan…</string>
   <plurals name="content_search_results_title_with_count">
     <item quantity="one">%1$d Tulos</item>
     <item quantity="other">%1$d Tulosta</item>
   </plurals>
-  <string name="content_search_min_query_length_notice">Type 3 or more characters to see all results.</string>
+  <string name="content_search_min_query_length_notice">Kirjoita vähintään 3 merkkiä, niin näet kaikki tulokset.</string>
   <!-- Search history -->
   <string name="content_search_recent_searches_title">Viimeisimmät sähköpostihaut</string>
   <string name="content_search_clear_recent_searches">Tyhjennä kaikki</string>
@@ -70,7 +70,7 @@
   <string name="content_search_indexing_interrupted_content_description">Indeksointi keskeytyi, %1$d%%</string>
   <!-- Selection mode -->
   <string name="content_search_delete_dialog_title">Poistetaanko pysyvästi?</string>
-  <string name="content_search_delete_dialog_message">These messages will be permanently deleted. This action cannot be undone.</string>
+  <string name="content_search_delete_dialog_message">Nämä viestit poistetaan pysyvästi. Tätä toimintoa ei voi kumota.</string>
   <string name="content_search_delete_dialog_confirm">Poista</string>
   <string name="content_search_delete_dialog_cancel">Peruuta</string>
 </resources>

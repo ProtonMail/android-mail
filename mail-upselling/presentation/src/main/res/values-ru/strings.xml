@@ -131,7 +131,11 @@
   <string name="upselling_onboarding_choose_plan">Выберите свой тариф</string>
   <string name="upselling_onboarding_choose_plan_monthly">Ежемесячно</string>
   <string name="upselling_onboarding_choose_plan_yearly">Ежегодно</string>
+  <string name="upselling_onboarding_choose_plan_yearly_discount">Yearly (%d%% off)</string>
   <string name="upselling_onboarding_best_value">Лучшая цена</string>
+  <string name="upselling_onboarding_recommended">Recommended</string>
+  <string name="upselling_onboarding_first_month">first month</string>
+  <string name="upselling_onboarding_intro_renewal">Then %s per month. Cancel anytime.</string>
   <string name="upselling_onboarding_yearly_savings">Оплачивайте ежегодно и экономьте %s</string>
   <string name="upselling_onboarding_entitlements_show_more">Показать больше</string>
   <string name="upselling_onboarding_entitlements_show_less">Свернуть</string>

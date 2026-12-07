@@ -131,7 +131,11 @@
   <string name="upselling_onboarding_choose_plan">Vælg dit abonnement</string>
   <string name="upselling_onboarding_choose_plan_monthly">Månedligt</string>
   <string name="upselling_onboarding_choose_plan_yearly">Årligt</string>
+  <string name="upselling_onboarding_choose_plan_yearly_discount">Årligt (%d%% rabat)</string>
   <string name="upselling_onboarding_best_value">Bedste tilbud</string>
+  <string name="upselling_onboarding_recommended">Anbefalet</string>
+  <string name="upselling_onboarding_first_month">første måned</string>
+  <string name="upselling_onboarding_intro_renewal">Derefter %s per måned. Annuller når som helst.</string>
   <string name="upselling_onboarding_yearly_savings">Betal årligt, og spar %s</string>
   <string name="upselling_onboarding_entitlements_show_more">Vis mere</string>
   <string name="upselling_onboarding_entitlements_show_less">Vis mindre</string>

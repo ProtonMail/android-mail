@@ -116,12 +116,12 @@
   <string name="upselling_comparison_table_folders_labels">文件夹和标签</string>
   <string name="upselling_comparison_table_premium_products">高级 VPN、密码管理器和云存储</string>
   <string name="upselling_comparison_table_dark_web_monitoring">暗网监测</string>
-  <string name="upselling_comparison_table_premium_access">Premium access to Mail, VPN, Drive, Pass, and Calendar</string>
-  <string name="upselling_comparison_table_unlimited_aliases">Unlimited aliases to hide your identity</string>
+  <string name="upselling_comparison_table_premium_access">尊享 Mail, VPN, Drive, Pass, 和 Calendar</string>
+  <string name="upselling_comparison_table_unlimited_aliases">无限别名，助您隐藏身份</string>
   <string name="upselling_comparison_table_ultrafast_vpn">覆盖 110 多个国家/地区的超快 VPN</string>
   <string name="upselling_comparison_table_password_manager">加密的密码管理器</string>
   <string name="upselling_comparison_table_threat_protection">高级威胁保护</string>
-  <string name="upselling_comparison_table_unlimited_folders_filters_labels">Unlimited folders, filters, labels</string>
+  <string name="upselling_comparison_table_unlimited_folders_filters_labels">文件夹、筛选器、标签均无数量限制</string>
   <string name="upselling_comparison_table_gmail_connections">Gmail 连接数</string>
   <!-- Rectangular plan buttons -->
   <string name="upselling_select_plan">选择套餐</string>
@@ -131,7 +131,11 @@
   <string name="upselling_onboarding_choose_plan">选择您的套餐</string>
   <string name="upselling_onboarding_choose_plan_monthly">每月</string>
   <string name="upselling_onboarding_choose_plan_yearly">每年</string>
+  <string name="upselling_onboarding_choose_plan_yearly_discount">Yearly (%d%% off)</string>
   <string name="upselling_onboarding_best_value">超值</string>
+  <string name="upselling_onboarding_recommended">Recommended</string>
+  <string name="upselling_onboarding_first_month">first month</string>
+  <string name="upselling_onboarding_intro_renewal">Then %s per month. Cancel anytime.</string>
   <string name="upselling_onboarding_yearly_savings">按年付款，节省 %s</string>
   <string name="upselling_onboarding_entitlements_show_more">显示更多</string>
   <string name="upselling_onboarding_entitlements_show_less">显示更少</string>

@@ -45,7 +45,7 @@
   <string name="upselling_monthly_to_yearly_subtitle">%s için indirim alın</string>
   <string name="upselling_monthly_to_yearly_you_currently_pay">Şu anda ödediğiniz</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">12 aylık tarife</string>
-  <string name="upselling_monthly_to_yearly_cta">%s tasarruf et</string>
+  <string name="upselling_monthly_to_yearly_cta">%s kazanın</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
   <string name="upselling_pu_generic_title">Proton Unlimited ile çevrim içi gizliliğinizi bir adım öteye taşıyın</string>
   <string name="upselling_pu_threat_protection_title">Proton Sentinel ile hesabınızı tehditlere karşı koruyun</string>
@@ -131,7 +131,11 @@
   <string name="upselling_onboarding_choose_plan">Tarifenizi seçin</string>
   <string name="upselling_onboarding_choose_plan_monthly">Aylık</string>
   <string name="upselling_onboarding_choose_plan_yearly">Yıllık</string>
+  <string name="upselling_onboarding_choose_plan_yearly_discount">Yıllık (%%%d indirim)</string>
   <string name="upselling_onboarding_best_value">En iyi değer</string>
+  <string name="upselling_onboarding_recommended">Önerilen</string>
+  <string name="upselling_onboarding_first_month">ilk ay</string>
+  <string name="upselling_onboarding_intro_renewal">Ardından ayda %s. İstediğiniz zaman iptal edebilirsiniz.</string>
   <string name="upselling_onboarding_yearly_savings">Yıllık ödeyin ve %s kazanın</string>
   <string name="upselling_onboarding_entitlements_show_more">Daha fazla görüntüle</string>
   <string name="upselling_onboarding_entitlements_show_less">Daha az görüntüle</string>

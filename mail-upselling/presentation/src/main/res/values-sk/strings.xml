@@ -131,7 +131,11 @@
   <string name="upselling_onboarding_choose_plan">Vyberte svoj plán</string>
   <string name="upselling_onboarding_choose_plan_monthly">Mesačne</string>
   <string name="upselling_onboarding_choose_plan_yearly">Ročne</string>
+  <string name="upselling_onboarding_choose_plan_yearly_discount">Ročne (zľava %d %%)</string>
   <string name="upselling_onboarding_best_value">Najlepšia ponuka</string>
+  <string name="upselling_onboarding_recommended">Odporúčané</string>
+  <string name="upselling_onboarding_first_month">prvý mesiac</string>
+  <string name="upselling_onboarding_intro_renewal">Potom %s mesačne. Zrušiť môžete kedykoľvek.</string>
   <string name="upselling_onboarding_yearly_savings">Plaťte ročne a ušetrite %s</string>
   <string name="upselling_onboarding_entitlements_show_more">Zobraziť viac</string>
   <string name="upselling_onboarding_entitlements_show_less">Zobraziť menej</string>

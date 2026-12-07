@@ -131,7 +131,11 @@
   <string name="upselling_onboarding_choose_plan">Επιλέξτε το πλάνο σας</string>
   <string name="upselling_onboarding_choose_plan_monthly">Μηνιαίως</string>
   <string name="upselling_onboarding_choose_plan_yearly">Ετησίως</string>
+  <string name="upselling_onboarding_choose_plan_yearly_discount">Ετήσια (%d%% έκπτωση)</string>
   <string name="upselling_onboarding_best_value">Βέλτιστη προσφορά</string>
+  <string name="upselling_onboarding_recommended">Προτεινόμενο</string>
+  <string name="upselling_onboarding_first_month">πρώτο μήνα</string>
+  <string name="upselling_onboarding_intro_renewal">Στη συνέχεια, %s τον μήνα. Ακυρώστε ανά πάσα στιγμή.</string>
   <string name="upselling_onboarding_yearly_savings">Πληρώστε ετησίως και εξοικονομήστε %s</string>
   <string name="upselling_onboarding_entitlements_show_more">Εμφάνιση περισσότερων</string>
   <string name="upselling_onboarding_entitlements_show_less">Εμφάνιση λιγότερων</string>

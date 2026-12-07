@@ -23,7 +23,7 @@
   <string name="login_help_other_issues">Outros problemas de acesso</string>
   <string name="login_help_contact_needed">Ainda precisa de ajuda? Contacte-nos diretamente.</string>
   <string name="login_help_customer_support">Apoio ao cliente</string>
-  <string name="login_help_sign_in_with_qr_code">Iniciar sessão com um código QR</string>
+  <string name="login_help_sign_in_with_qr_code">Iniciar sessão com código QR</string>
   <string name="welcome_subtitle_mail">Privacidade. Segurança. Conveniência. E-mail encriptado que lhe dá controle total dos seus dados pessoais.</string>
   <string name="welcome_sign_in">Iniciar sessão</string>
   <string name="welcome_sign_up">Criar uma conta</string>

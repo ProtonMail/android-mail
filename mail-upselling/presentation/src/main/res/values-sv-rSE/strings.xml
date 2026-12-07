@@ -45,7 +45,7 @@
   <string name="upselling_monthly_to_yearly_subtitle">Lås in en rabatt på %s</string>
   <string name="upselling_monthly_to_yearly_you_currently_pay">Du betalar för närvarande</string>
   <string name="upselling_monthly_to_yearly_yearly_plan">12-månaderspaket</string>
-  <string name="upselling_monthly_to_yearly_cta">Få %s rabatt</string>
+  <string name="upselling_monthly_to_yearly_cta">Spara %s</string>
   <!-- Upselling: Plus to Unlimited themed titles -->
   <string name="upselling_pu_generic_title">Ta din integritet online ett steg längre med Proton Unlimited</string>
   <string name="upselling_pu_threat_protection_title">Skydda ditt konto från hot med Proton Sentinel</string>
@@ -131,7 +131,11 @@
   <string name="upselling_onboarding_choose_plan">Välj ditt paket</string>
   <string name="upselling_onboarding_choose_plan_monthly">Månadsvis</string>
   <string name="upselling_onboarding_choose_plan_yearly">Årsvis</string>
+  <string name="upselling_onboarding_choose_plan_yearly_discount">Årligen (%d%% rabatt)</string>
   <string name="upselling_onboarding_best_value">Bästa värde</string>
+  <string name="upselling_onboarding_recommended">Rekommenderad</string>
+  <string name="upselling_onboarding_first_month">första månaden</string>
+  <string name="upselling_onboarding_intro_renewal">Sedan %s per månad. Avbryt när som helst.</string>
   <string name="upselling_onboarding_yearly_savings">Betala årligen och spara %s</string>
   <string name="upselling_onboarding_entitlements_show_more">Visa mer</string>
   <string name="upselling_onboarding_entitlements_show_less">Visa mindre</string>
