@@ -44,7 +44,7 @@ internal class GmailConnectionUrlTest {
             appVersion = "android-mail@7.12.0",
             fork = fork,
             importEmails = true,
-            autoConnect = true
+            language = "de_DE"
         )
 
         // Then
@@ -52,7 +52,7 @@ internal class GmailConnectionUrlTest {
             "https://account.proton.me/lite?action=byoe-mobile&app-version=android-mail@7.12.0" +
                 "&autoconnect=1&importEmails=1" +
                 "&redirect=protonmail%3A%2F%2Fconnect-gmail%2Fcomplete" +
-                "#selector=selector&sk=key&pv=3&pt=default",
+                "#selector=selector&sk=key&pv=3&pt=default&language=de_DE",
             url
         )
     }
@@ -74,7 +74,7 @@ internal class GmailConnectionUrlTest {
             appVersion = "android-mail@7.12.0",
             fork = fork,
             importEmails = false,
-            autoConnect = true
+            language = "de_DE"
         )
 
         // Then
@@ -97,15 +97,15 @@ internal class GmailConnectionUrlTest {
             apiHost = "proton.me",
             appVersion = "android-mail@7.12.0",
             fork = fork,
-            importEmails = true,
-            autoConnect = false
+            importEmails = null,
+            language = "de_DE"
         )
 
         // Then
         assertEquals(
             "https://account.proton.me/lite?action=byoe-mobile&app-version=android-mail@7.12.0" +
                 "&redirect=protonmail%3A%2F%2Fconnect-gmail%2Fcomplete" +
-                "#selector=selector&sk=key&pv=3&pt=default",
+                "#selector=selector&sk=key&pv=3&pt=default&language=de_DE",
             url
         )
     }

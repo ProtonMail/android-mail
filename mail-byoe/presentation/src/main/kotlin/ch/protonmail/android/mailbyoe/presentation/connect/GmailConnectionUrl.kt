@@ -26,17 +26,20 @@ import java.net.URLEncoder
  * never sent to a server; the web app redeems it and uses the payload key to create the address keys.
  * The page returns to [GmailConnectionCallback.REDIRECT_URI] when it is done.
  *
- * With [autoConnect], the user has already chosen to connect in the app, so the page starts the Gmail sign-in on
- * its own, with [importEmails] as the choice of importing the existing emails. Without it, the page shows the Gmail
- * connection settings, where the user makes those choices.
+ * With [importEmails], the user has already chosen in the app to connect, with or without importing the existing
+ * emails, so the page starts the Gmail sign-in on its own. Without it, the page shows the Gmail connection settings,
+ * where the user makes those choices.
+ *
+ * The page is shown in [language], a web locale such as `de_DE`.
  */
 internal fun gmailConnectionUrl(
     apiHost: String,
     appVersion: String,
     fork: ForkWithKeyPayload,
-    importEmails: Boolean,
-    autoConnect: Boolean
+    importEmails: Boolean?,
+    language: String
 ): String = "https://account.$apiHost/lite?action=byoe-mobile&app-version=$appVersion" +
-    (if (autoConnect) "&autoconnect=1&importEmails=${if (importEmails) 1 else 0}" else "") +
+    (importEmails?.let { "&autoconnect=1&importEmails=${if (it) 1 else 0}" } ?: "") +
     "&redirect=${URLEncoder.encode(GmailConnectionCallback.REDIRECT_URI, Charsets.UTF_8.name())}" +
-    "#selector=${fork.selector.value}&sk=${fork.payloadKey}&pv=${fork.payloadVersion}&pt=${fork.payloadType}"
+    "#selector=${fork.selector.value}&sk=${fork.payloadKey}&pv=${fork.payloadVersion}&pt=${fork.payloadType}" +
+    "&language=$language"

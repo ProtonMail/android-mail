@@ -57,6 +57,7 @@ import io.mockk.mockk
 import io.mockk.unmockkAll
 import io.mockk.verify
 import kotlin.test.AfterTest
+import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -92,6 +93,10 @@ internal class GmailConnectionViewModelTest {
         every { this@mockk(UpsellingEntryPoint.Feature.ByoeConnectionLimit) } returns upsellingVisibility
     }
 
+    private val resolvedAppLocale = mockk<ResolvedAppLocale> {
+        every { this@mockk() } returns Locale.forLanguageTag("fr-FR")
+    }
+
     private val getGmailConnectionSettingsAccess = mockk<GetGmailConnectionSettingsAccess> {
         coEvery { this@mockk(any()) } returns GmailConnectionSettingsAccess.Full
     }
@@ -116,6 +121,7 @@ internal class GmailConnectionViewModelTest {
         GmailConnectionReducer(),
         observeUpsellingVisibility,
         getGmailConnectionSettingsAccess,
+        resolvedAppLocale,
         savedStateHandle
     )
 
@@ -135,9 +141,25 @@ internal class GmailConnectionViewModelTest {
             val url = state.openPage.consume().orEmpty()
             assertTrue(url.startsWith("https://account.proton.me/lite?action=byoe-mobile"))
             assertTrue(url.contains("&autoconnect=1&importEmails=1&"))
-            assertTrue(url.endsWith("#selector=selector&sk=key&pv=3&pt=default"))
+            assertTrue(url.endsWith("#selector=selector&sk=key&pv=3&pt=default&language=fr_FR"))
         }
     }
+
+    @Test
+    fun `given the app is shown in a language it has no translation for, when opened, then the page is in english`() =
+        runTest {
+            // Given
+            every { resolvedAppLocale() } returns Locale.forLanguageTag("ur-IN")
+
+            // When
+            val viewModel = viewModel()
+
+            // Then
+            viewModel.state.test {
+                val state = assertIs<GmailConnectionState.OpeningPage>(awaitItem())
+                assertTrue(state.openPage.consume().orEmpty().endsWith("&pt=default&language=en_US"))
+            }
+        }
 
     @Test
     fun `given the user turned off the import, when opened, then the page connects without importing`() = runTest {

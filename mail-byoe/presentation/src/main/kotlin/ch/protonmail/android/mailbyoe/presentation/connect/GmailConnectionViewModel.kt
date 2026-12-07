@@ -68,6 +68,7 @@ class GmailConnectionViewModel @Inject constructor(
     private val reducer: GmailConnectionReducer,
     private val observeUpsellingVisibility: ObserveUpsellingVisibility,
     private val getGmailConnectionSettingsAccess: GetGmailConnectionSettingsAccess,
+    private val resolvedAppLocale: ResolvedAppLocale,
     private val savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
@@ -136,14 +137,15 @@ class GmailConnectionViewModel @Inject constructor(
                 onPreparationFailed()
             },
             ifRight = { fork ->
+                val language = webLanguage(resolvedAppLocale())
                 val url = gmailConnectionUrl(
                     apiHost = apiEnvironment.host,
                     appVersion = BuildConfig.WEBVIEW_APP_VERSION,
                     fork = fork,
-                    importEmails = importEmails,
-                    autoConnect = autoConnect
+                    importEmails = importEmails.takeIf { autoConnect },
+                    language = language
                 )
-                Timber.d("byoe: opening the Gmail connection page on account.${apiEnvironment.host}")
+                Timber.d("byoe: opening the Gmail connection page on account.${apiEnvironment.host} in $language")
                 savedStateHandle[PAGE_PROGRESS_KEY] = PageProgress.Opened.name
                 emitNewStateFrom(GmailConnectionEvent.PageReady(url))
             }
