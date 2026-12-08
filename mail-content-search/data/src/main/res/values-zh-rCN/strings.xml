@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="content_search_notification_channel_name">Email content search indexing</string>
-  <string name="content_search_notification_channel_description">Shows progress while messages are indexed for email content search.</string>
-  <string name="content_search_notification_title">Preparing email content search</string>
+  <string name="content_search_notification_channel_name">电子邮件内容搜索索引</string>
+  <string name="content_search_notification_channel_description">在对邮件内容进行搜索索引时，显示进度。</string>
+  <string name="content_search_notification_title">准备进行电子邮件内容搜索</string>
   <!-- example format: test@proton.me · 10% -->
   <string name="content_search_notification_progress">%1$s · %2$s</string>
   <string name="content_search_notification_percentage">%1$d%%</string>
   <string name="content_search_notification_preparing">正在准备…</string>
-  <string name="content_search_notification_pause">Pause</string>
+  <string name="content_search_notification_pause">暂停</string>
 </resources>

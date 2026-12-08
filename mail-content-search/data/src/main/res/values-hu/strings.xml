@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="content_search_notification_channel_name">Email content search indexing</string>
-  <string name="content_search_notification_channel_description">Shows progress while messages are indexed for email content search.</string>
-  <string name="content_search_notification_title">Preparing email content search</string>
+  <string name="content_search_notification_channel_name">E-mail-tartalom keresési indexelése</string>
+  <string name="content_search_notification_channel_description">Az e-mail-tartalom kereséséhez szükséges üzenetek indexelése közben jelzi az előrehaladást.</string>
+  <string name="content_search_notification_title">E-mail-tartalom keresésének előkészítése</string>
   <!-- example format: test@proton.me · 10% -->
   <string name="content_search_notification_progress">%1$s · %2$s</string>
   <string name="content_search_notification_percentage">%1$d%%</string>
   <string name="content_search_notification_preparing">Előkészítés…</string>
-  <string name="content_search_notification_pause">Pause</string>
+  <string name="content_search_notification_pause">Szünet</string>
 </resources>

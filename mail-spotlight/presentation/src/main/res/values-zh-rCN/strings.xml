@@ -51,24 +51,24 @@
   <string name="spotlight_screen_category_view_button_try">是，立即整理</string>
   <string name="spotlight_screen_category_view_button_dismiss">保持收件箱原样</string>
   <!-- Content Search Spotlight -->
-  <string name="spotlight_screen_content_search_title">Search just got better.</string>
-  <string name="spotlight_screen_content_search_subtitle">Find what matters, without giving up your privacy.</string>
-  <string name="spotlight_screen_content_search_message_content_title">Every word, now searchable</string>
-  <string name="spotlight_screen_content_search_message_content_subtitle">Find emails by message content, not just subject or sender.</string>
-  <string name="spotlight_screen_content_search_encryption_title">Still end-to-end encrypted</string>
-  <string name="spotlight_screen_content_search_encryption_subtitle">Indexing happens on your device, encrypted with your key. Nothing is sent to Proton.</string>
-  <string name="spotlight_screen_content_search_recent_searches_title">Pick up where you left off</string>
-  <string name="spotlight_screen_content_search_recent_searches_subtitle">Quickly revisit recent searches and results. Stored on your device to preserve end-to-end encryption.</string>
+  <string name="spotlight_screen_content_search_title">搜索体验现已升级。</string>
+  <string name="spotlight_screen_content_search_subtitle">找到真正重要的内容，同时无需牺牲隐私。</string>
+  <string name="spotlight_screen_content_search_message_content_title">每一个词，现已可搜索</string>
+  <string name="spotlight_screen_content_search_message_content_subtitle">根据邮件内容（而非仅凭主题或发件人）来查找邮件。</string>
+  <string name="spotlight_screen_content_search_encryption_title">依然采用端到端加密</string>
+  <string name="spotlight_screen_content_search_encryption_subtitle">索引过程在您的设备上进行，并使用您的密钥进行加密。没有任何数据会被发送至 Proton。</string>
+  <string name="spotlight_screen_content_search_recent_searches_title">从上次中断的地方继续</string>
+  <string name="spotlight_screen_content_search_recent_searches_subtitle">快速回顾近期的搜索记录及结果。数据存储在您的设备上，以确保端到端加密。</string>
   <string name="spotlight_screen_whats_new_pill">What’s new</string>
-  <string name="spotlight_screen_content_search_button_continue">Continue</string>
-  <string name="spotlight_screen_content_search_button_turn_on">Turn on</string>
-  <string name="spotlight_screen_content_search_button_not_now">Not now</string>
+  <string name="spotlight_screen_content_search_button_continue">继续</string>
+  <string name="spotlight_screen_content_search_button_turn_on">打开</string>
+  <string name="spotlight_screen_content_search_button_not_now">以后再说</string>
   <!-- How email content search works -->
-  <string name="spotlight_screen_content_search_how_it_works_title">How content search works</string>
-  <string name="spotlight_screen_content_search_how_it_works_download_title">Your emails download to this phone</string>
-  <string name="spotlight_screen_content_search_how_it_works_download_subtitle">To search your email content, Proton Mail securely downloads a copy to this device.</string>
-  <string name="spotlight_screen_content_search_how_it_works_index_title">A private index is built on-device</string>
-  <string name="spotlight_screen_content_search_how_it_works_index_subtitle">A lightweight search index is created locally on your device. Think of it as a map to find the messages you’re looking for.</string>
-  <string name="spotlight_screen_content_search_how_it_works_search_now_title">We\'ll index in the background</string>
-  <string name="spotlight_screen_content_search_how_it_works_search_now_subtitle">Indexing your emails will take some time, but you can keep using mail as usual while we work in the background.</string>
+  <string name="spotlight_screen_content_search_how_it_works_title">内容搜索的工作原理</string>
+  <string name="spotlight_screen_content_search_how_it_works_download_title">您的电子邮件会下载到这部手机上。</string>
+  <string name="spotlight_screen_content_search_how_it_works_download_subtitle">为了让您能够搜索邮件内容，Proton Mail 会将一份副本安全地下载到此设备上。</string>
+  <string name="spotlight_screen_content_search_how_it_works_index_title">在设备端构建私有索引</string>
+  <string name="spotlight_screen_content_search_how_it_works_index_subtitle">系统会在您的设备本地创建一个轻量级搜索索引。您可以将其想象成一张地图，用来帮助您找到想要查找的消息。</string>
+  <string name="spotlight_screen_content_search_how_it_works_search_now_title">我们将在后台进行索引。</string>
+  <string name="spotlight_screen_content_search_how_it_works_search_now_subtitle">建立电子邮件索引需要一定时间，但在我们在后台进行处理的同时，您可以照常使用邮件功能。</string>
 </resources>

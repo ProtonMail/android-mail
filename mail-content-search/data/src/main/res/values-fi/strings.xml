@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="content_search_notification_channel_name">Email content search indexing</string>
-  <string name="content_search_notification_channel_description">Shows progress while messages are indexed for email content search.</string>
-  <string name="content_search_notification_title">Preparing email content search</string>
+  <string name="content_search_notification_channel_name">Sähköpostin sisältöhaun indeksointi</string>
+  <string name="content_search_notification_channel_description">Näyttää edistymisen, kun viestejä indeksoidaan sähköpostin sisältöhakua varten.</string>
+  <string name="content_search_notification_title">Valmistellaan sähköpostin sisältöhakua</string>
   <!-- example format: test@proton.me · 10% -->
   <string name="content_search_notification_progress">%1$s · %2$s</string>
   <string name="content_search_notification_percentage">%1$d%%</string>
