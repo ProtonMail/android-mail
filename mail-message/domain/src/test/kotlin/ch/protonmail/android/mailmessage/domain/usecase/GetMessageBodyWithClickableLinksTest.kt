@@ -193,6 +193,36 @@ class GetMessageBodyWithClickableLinksTest(
                 """
                     |src=" https://website.com/www.why.com/senp.png;
                 """.trimMargin()
+            ),
+            TestInput(
+                """
+                    |<a href="
+                    |
+                    |
+                    |
+                    |https://custcomm.dhl.de/go/2/ABC.html?piececode=123
+                    |" target="_blank" style="color:#fff;"><span>Track</span></a>
+                """.trimMargin(),
+                """
+                    |<a href="
+                    |
+                    |
+                    |
+                    |https://custcomm.dhl.de/go/2/ABC.html?piececode=123
+                    |" target="_blank" style="color:#fff;"><span>Track</span></a>
+                """.trimMargin()
+            ),
+            TestInput(
+                """
+                    |<!--[if mso]><v:roundrect href="
+                    |  https://proton.me/
+                    |" arcsize="40%"><![endif]-->
+                """.trimMargin(),
+                """
+                    |<!--[if mso]><v:roundrect href="
+                    |  https://proton.me/
+                    |" arcsize="40%"><![endif]-->
+                """.trimMargin()
             )
         )
 
